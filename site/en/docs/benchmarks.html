@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · Oxact Docs</title>
+<meta name="description" content="Five local rounds on December 18, 2026. Separate rendering, load limits and bytes delivered to the browser.">
+<link rel="alternate" hreflang="pt" href="../../docs/benchmarks">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/benchmarks" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/benchmarks#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks" aria-current="page">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Rendering</p>
+    <h1>Benchmarks</h1>
+    <p class="descricao">Five local rounds on December 18, 2026. Separate rendering, load limits and bytes delivered to the browser.</p>
+    <article class="prosa">
+<h2 id="uncached-interactive-table"><a class="ancora" href="#uncached-interactive-table" aria-label="Link para esta seção">#</a>Uncached interactive table</h2>
+<p><strong>Round 2</strong> compared six frameworks, running Oxact in two modes. Classic SSR and Server Components use different hydration protocols. Each table reports medians of three runs per target. Throughput counts completed responses per second. The p99 is the time by which 99% of HTML responses finished. RSS is resident memory under load.</p>
+<div class="tabela medidas" role="region" aria-label="SSR" tabindex="0"><table>
+    <caption>SSR · 2026-12-18 · C32</caption>
+    <thead><tr><th scope="col">Framework</th><th scope="col">req/s</th><th scope="col">p99 (ms)</th><th scope="col">RSS (MiB)</th><th scope="col">JS gzip (B)</th></tr></thead>
+    <tbody><tr><th scope="row">Oxact</th><td>705</td><td>77.95</td><td>122.0</td><td>76,104</td></tr><tr><th scope="row">Rex Pages 0.20.2</th><td>584</td><td>64.19</td><td>124.1</td><td>71,876</td></tr><tr><th scope="row">RustJX 0.3.1</th><td>90</td><td>390.40</td><td>79.5</td><td>75,234</td></tr><tr><th scope="row">Next.RS 0.3.0</th><td>19</td><td>1,818.62</td><td>34.0</td><td>72,812</td></tr></tbody></table></div>
+<div class="tabela medidas" role="region" aria-label="RSC" tabindex="0"><table>
+    <caption>RSC · 2026-12-18 · C32</caption>
+    <thead><tr><th scope="col">Framework</th><th scope="col">req/s</th><th scope="col">p99 (ms)</th><th scope="col">RSS (MiB)</th><th scope="col">JS gzip (B)</th></tr></thead>
+    <tbody><tr><th scope="row">Oxact</th><td>428</td><td>135.04</td><td>147.0</td><td>77,368</td></tr><tr><th scope="row">Rari 0.18.4</th><td>336</td><td>137.34</td><td>171.7</td><td>104,284</td></tr><tr><th scope="row">Next.js 16.4.6</th><td>215</td><td>218.11</td><td>387.2</td><td>135,744</td></tr></tbody></table></div>
+<p>Oxact SSR completed more requests per second at this load. Rex had lower p99 and shipped 4,228 fewer JS bytes. Next.RS used less memory at lower throughput. Oxact and Rari had similar RSC p99 values. Three repetitions on a shared machine cannot establish a general ranking.</p>
+<h3 id="method-and-reproduction"><a class="ancora" href="#method-and-reproduction" aria-label="Link para esta seção">#</a>Method and reproduction</h3>
+<ul><li>Oxact base <code>28ddc08</code> with local changes from rounds one and two. React 19.3.1, dynamic Next.js App Router, Next.RS Forge and Rex Pages. Production Linux x86-64, Ryzen 7 5700X3D. Run one server at a time on logical CPU 2 with the load generator on CPUs 4 and 5. Affinity did not isolate the physical core.</li><li>Reuse <code>benchmarks/capacity/Table.tsx</code> and <code>layout.css</code>. Data is constant at module scope. Each response renders 300 rows with a varying timestamp. No database or external waits. Check all 1,500 cells, links, the initial screenshot, filtering, both sort directions, empty state and reset in the same document.</li><li>Restart each process, settle for 3 s, issue 15 probes, warm up for 3 s and measure for 8 s with 32 local connections and uncompressed HTML. Check errors and integrity. Sum process group RSS every 200 ms. Shared memory pages may count more than once.</li><li>Separately run three cold Chromium visits. Compress each initial external JS file with gzip level 6 and sum the bytes. This column excludes HTML, inline scripts and inline Flight. Local interactions downloaded no extra JS. Login, actions and SQLite were <a href="migrar-do-next">tested separately</a>.</li><li><code>benchmarks/capacity/README.md</code> reproduces the round 3 Oxact capacity protocol. To repeat round 2, use the parameters above and adapt each framework entry point. The homepage summary comes from <code>site/src/interactive.json</code>.</li></ul>
+<h2 id="reading-interaction-and-isr"><a class="ancora" href="#reading-interaction-and-isr" aria-label="Link para esta seção">#</a>Reading, interaction and ISR</h2>
+<p>In <strong>round 1</strong>, the read-only route loaded no executable JS in either SSR or RSC. For the interactive table, external gzip JS fell from 77,791 to 76,814 B in SSR and from 77,560 to 77,345 B in RSC. Round 2 reached 76,104 and 77,368 B respectively. RSC grew by 23 B after prefetch changes. The <a href="so-o-necessario">build budget</a> may include potential groups and use Brotli.</p>
+<p>With public ISR and <code>revalidate: 600</code>, round 2 measured 26,936 req/s in SSR and 26,207 in RSC. The timestamp stayed stable and the response header confirmed a cache hit. These hits served ready-made HTML. No cross-framework cache comparison was made. Keep private responses out of this scenario.</p>
+<h2 id="variability-and-decision"><a class="ancora" href="#variability-and-decision" aria-label="Link para esta seção">#</a>Variability and decision</h2>
+<ul><li><strong>Round 3.</strong> At four concurrent requests (C4), Oxact SSR reached 504 req/s (441–772) and Rex 637 (547–646). At 10 req/s scheduled, p99 from scheduled time was 4.67 and 8.31 ms. With 60 requests per window, p99 equals the maximum. The generator's 32 in-flight cap limited interpretation of ramps.</li><li><strong>Round 4.</strong> With more generator capacity, alternating order and 6 s C4 windows, medians were 715 and 606 req/s before optimization. Sibling CPU activity varied with throughput. Warmup and order changed too. These runs cannot isolate a single cause.</li><li><strong>Round 5.</strong> Over 12 alternating pairs at 400 req/s for 6 s, unfiltered median p99 was 5.045 ms on the original and 5.194 ms after removing an HTML copy. Four Rex references yielded 10.827 ms. The generator dropped two scheduled requests. All 67,198 sent requests succeeded.</li><li>The predefined filter required, among other criteria, average sibling activity up to 15%, peaks up to 30% and zero loss. One pair passed at 400 req/s (4.956 and 4.967 ms), none at C4 and no Rex windows. Six pairs per phase were required to evaluate a 5% margin. The buffer change remains under review. Evidence is insufficient for a gain or regression.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="desempenho"><span>Previous</span><b>Performance</b></a><a class="prox" href="configuracao"><span>Next</span><b>Configuration</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/benchmarks.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#uncached-interactive-table">Uncached interactive table</a></li><li class="n3"><a href="#method-and-reproduction">Method and reproduction</a></li><li class="n2"><a href="#reading-interaction-and-isr">Reading, interaction and ISR</a></li><li class="n2"><a href="#variability-and-decision">Variability and decision</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

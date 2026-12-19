@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project files · Oxact Docs</title>
+<meta name="description" content="The role of each special file and folder in app/, of vite.config.ts and of the package.json scripts.">
+<link rel="alternate" hreflang="pt" href="../../docs/estrutura">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/estrutura" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/estrutura#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura" aria-current="page">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Get started</p>
+    <h1>Project files</h1>
+    <p class="descricao">The role of each special file and folder in app/, of vite.config.ts and of the package.json scripts.</p>
+    <article class="prosa">
+<p>On this page you see what each file in an app does. Click a file in the tree to read its role and an example snippet.</p>
+<div data-widget="arvore"></div>
+<h2 id="the-app-folder"><a class="ancora" href="#the-app-folder" aria-label="Link para esta seção">#</a>The <code>app/</code> folder</h2>
+<p>Each folder in <code>app/</code> is a URL segment. A folder becomes a route when it has a <code>page.tsx</code>. Special files can end in <code>.tsx</code>, <code>.ts</code>, <code>.jsx</code> or <code>.js</code>. Any other file is a regular module: it can sit next to the page without becoming a route.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">app/
+├── layout.tsx            # required: renders &lt;html&gt;
+├── page.tsx              # /
+├── not-found.tsx         # 404 page
+├── error.tsx             # rendering error in the browser
+├── globals.css
+├── _db/                  # private folder: not a route
+│   └── index.ts
+├── (marketing)/          # group: not part of the URL
+│   └── precos/page.tsx   # /precos
+└── tarefas/
+    ├── layout.tsx        # wraps /tarefas and its subfolders
+    ├── loading.tsx       # Suspense fallback
+    ├── page.tsx          # /tarefas
+    ├── page.server.ts    # loader, cache and hydrate (server only)
+    ├── actions.ts        # &quot;use server&quot;
+    └── [id]/page.tsx     # /tarefas/42</code></pre></div>
+<h3 id="layout-tsx"><a class="ancora" href="#layout-tsx" aria-label="Link para esta seção">#</a><code>layout.tsx</code></h3>
+<p>Wraps the pages in its folder and subfolders. It receives <code>children</code> and <code>params</code>. The <code>app/</code> layout is required and renders <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>: without it the build fails.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/layout.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { <span class="tk-k">type</span> LayoutProps, Link } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-s">&quot;./globals.css&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> metadata = { title: <span class="tk-s">&quot;My app&quot;</span> };
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">RootLayout</span>({ children }: LayoutProps) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">html</span> <span class="tk-a">lang</span>=<span class="tk-s">&quot;en&quot;</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">head</span><span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">meta</span> <span class="tk-a">charSet</span>=<span class="tk-s">&quot;utf-8&quot;</span> <span class="tk-o">/&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">meta</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;viewport&quot;</span> <span class="tk-a">content</span>=<span class="tk-s">&quot;width=device-width, initial-scale=1&quot;</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">head</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">body</span><span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">nav</span><span class="tk-o">&gt;</span>
+          <span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/&quot;</span><span class="tk-o">&gt;</span>Home&lt;/Link<span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;/</span><span class="tk-t">nav</span><span class="tk-o">&gt;</span>
+        {children}
+      <span class="tk-o">&lt;/</span><span class="tk-t">body</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">html</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<h3 id="page-tsx"><a class="ancora" href="#page-tsx" aria-label="Link para esta seção">#</a><code>page.tsx</code></h3>
+<p>The route's page. It exports a <code>default</code> component that receives <code>params</code>, <code>searchParams</code> (a <code>URLSearchParams</code>) and <code>data</code> (whatever the loader returned). This code ships to both the server and the browser.</p>
+<h3 id="page-server-ts"><a class="ancora" href="#page-server-ts" aria-label="Link para esta seção">#</a><code>page.server.ts</code></h3>
+<p>Exists only on the server: the browser never imports this file. It can export:</p>
+<div class="tabela"><table><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><code>loader</code></td><td>Function that fetches the page's data. Receives <code>params</code>, <code>searchParams</code>, <code>url</code> and <code>session</code>. See <a href="dados">Data and database</a>.</td></tr><tr><td><code>cache</code></td><td>Turns on ISR: <code>{ revalidate: 30, tags: [&quot;tarefas&quot;] }</code>. See <a href="cache">Cache and ISR</a>.</td></tr><tr><td><code>hydrate</code></td><td><code>false</code> makes the page ship with HTML and CSS only, no JS.</td></tr></tbody></table></div>
+<h3 id="actions-ts-with-use-server"><a class="ancora" href="#actions-ts-with-use-server" aria-label="Link para esta seção">#</a><code>actions.ts</code> with <code>&quot;use server&quot;</code></h3>
+<p>A file that starts with <code>&quot;use server&quot;</code> defines server actions. Each export must be created with <code>action()</code>, with a Zod schema and a policy. In the browser, the file becomes a stub that sends a <code>POST</code> to the server: its code and its imports (database, secrets) never reach the client. The name <code>actions.ts</code> is just a convention; what matters is the directive. See <a href="actions">Server actions</a>.</p>
+<h3 id="loading-tsx"><a class="ancora" href="#loading-tsx" aria-label="Link para esta seção">#</a><code>loading.tsx</code></h3>
+<p>Becomes the <code>fallback</code> of a <code>&lt;Suspense&gt;</code> around the folder's content, inside its layout. It shows while something below suspends, for example a component that calls <code>use(promise)</code>. During SSR, the fallback HTML goes out first and the content arrives later, in the same stream.</p>
+<h3 id="error-tsx"><a class="ancora" href="#error-tsx" aria-label="Link para esta seção">#</a><code>error.tsx</code></h3>
+<p>The folder's error boundary, in the browser. It receives <code>error</code> and <code>reset</code>. It handles rendering errors during client-side navigation and after hydration. During SSR, an error outside a <code>loading.tsx</code> (or <code>&lt;Suspense&gt;</code>) responds with <code>500</code> and a default error page.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/error.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> <span class="tk-k">type</span> { ErrorProps } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Erro</span>({ error, reset }: ErrorProps) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">h1</span><span class="tk-o">&gt;</span>Something went wrong&lt;/h1<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>{error.message}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">onClick</span>={reset}<span class="tk-o">&gt;</span>Try again&lt;/button<span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<h3 id="not-found-tsx"><a class="ancora" href="#not-found-tsx" aria-label="Link para esta seção">#</a><code>not-found.tsx</code></h3>
+<p>The 404 page. Only the root file (<code>app/not-found.tsx</code>) is used. It shows when no route matches the URL or when the page or the loader calls <code>notFound()</code>. Without this file, the framework shows a plain 404 page.</p>
+<h3 id="globals-css"><a class="ancora" href="#globals-css" aria-label="Link para esta seção">#</a><code>globals.css</code></h3>
+<p>CSS imported by the root layout. Any CSS imported by a route file goes into the <code>&lt;head&gt;</code> already during SSR, including CSS imported by the route's components. See <a href="estilos">Styles and assets</a>.</p>
+<h3 id="private-folders-x"><a class="ancora" href="#private-folders-x" aria-label="Link para esta seção">#</a>Private folders <code>_x</code></h3>
+<p>Folders that start with <code>_</code> don't become routes. Use them for shared code: <code>_components/</code>, <code>_db/</code>, <code>_lib/</code>. Folders that start with <code>.</code> and <code>node_modules</code> are also ignored.</p>
+<h3 id="groups-x"><a class="ancora" href="#groups-x" aria-label="Link para esta seção">#</a>Groups <code>(x)</code></h3>
+<p>A folder in parentheses organizes routes without being part of the URL: <code>app/(marketing)/precos/page.tsx</code> responds at <code>/precos</code>. The group can have its own <code>layout.tsx</code>.</p>
+<h2 id="vite-config-ts"><a class="ancora" href="#vite-config-ts" aria-label="Link para esta seção">#</a><code>vite.config.ts</code></h2>
+<p>The app is a Vite project. The <code>oxact()</code> plugin reads <code>app/</code> and generates the route table and the client and server entry points. You don't write any bootstrap code.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">vite.config.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { oxact } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/vite&quot;</span>;
+<span class="tk-k">import</span> react <span class="tk-k">from</span> <span class="tk-s">&quot;@vitejs/plugin-react&quot;</span>;
+<span class="tk-k">import</span> { defineConfig } <span class="tk-k">from</span> <span class="tk-s">&quot;vite&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineConfig</span>({
+  plugins: [<span class="tk-f">react</span>(), <span class="tk-f">oxact</span>()],
+});</code></pre></div>
+<p>The plugin accepts one option, <code>appDir</code>, to use a different routes folder instead of <code>app</code>. Other Vite plugins go in the same list, such as the Tailwind one (see <a href="estilos">Styles and assets</a>).</p>
+<h2 id="package-json"><a class="ancora" href="#package-json" aria-label="Link para esta seção">#</a><code>package.json</code></h2>
+<p>Use the scripts in the generated app. The CLI does not read <code>.env</code> files. Set <a href="configuracao">environment variables</a> in your shell.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span><span class="tk-n">DATABASE_URL</span>=sqlite:app.db npm run dev
+<span class="tk-p">$ </span>npm run build
+<span class="tk-p">$ </span>npm run build:binary
+<span class="tk-p">$ </span>npm start</code></pre></div>
+<p>The template's dependencies:</p>
+<div class="tabela"><table><thead><tr><th>Package</th><th>What for</th></tr></thead><tbody><tr><td><code>@oxact/client</code></td><td>Page API: <code>Link</code>, hooks, <code>notFound</code>, <code>redirect</code>, types</td></tr><tr><td><code>@oxact/server</code></td><td>Server: <code>action</code>, <code>db</code>, <code>cache</code>, <code>revalidateTag</code></td></tr><tr><td><code>@oxact/router</code></td><td>Routing and navigation (used by <code>client</code>)</td></tr><tr><td><code>@oxact/vite</code></td><td>Vite plugin</td></tr><tr><td><code>@oxact/cli</code></td><td>The Oxact command and the platform binary</td></tr><tr><td><code>react</code>, <code>react-dom</code>, <code>zod</code></td><td>React 19 and the action schemas</td></tr></tbody></table></div>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="tutorial"><span>Previous</span><b>Tutorial</b></a><a class="prox" href="migrar-do-next"><span>Next</span><b>Migrate from Next.js</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/estrutura.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#the-app-folder">The app/ folder</a></li><li class="n3"><a href="#layout-tsx">layout.tsx</a></li><li class="n3"><a href="#page-tsx">page.tsx</a></li><li class="n3"><a href="#page-server-ts">page.server.ts</a></li><li class="n3"><a href="#actions-ts-with-use-server">actions.ts with &quot;use server&quot;</a></li><li class="n3"><a href="#loading-tsx">loading.tsx</a></li><li class="n3"><a href="#error-tsx">error.tsx</a></li><li class="n3"><a href="#not-found-tsx">not-found.tsx</a></li><li class="n3"><a href="#globals-css">globals.css</a></li><li class="n3"><a href="#private-folders-x">Private folders _x</a></li><li class="n3"><a href="#groups-x">Groups (x)</a></li><li class="n2"><a href="#vite-config-ts">vite.config.ts</a></li><li class="n2"><a href="#package-json">package.json</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

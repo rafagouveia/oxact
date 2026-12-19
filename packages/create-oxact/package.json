@@ -1,0 +1,21 @@
+{
+  "name": "create-oxact",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "Cria um app oxact: npm create oxact@latest meu-app",
+  "type": "module",
+  "bin": {
+    "create-oxact": "bin/create.js"
+  },
+  "files": [
+    "bin",
+    "template"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}

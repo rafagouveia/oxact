@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:02.770
+Three hundred people in a directory.
+
+00:00:03.080 --> 00:00:04.300
+If you’re just reading,
+
+00:00:04.340 --> 00:00:06.770
+why download code for interactions?
+
+00:00:07.030 --> 00:00:10.000
+Here, the server sends the complete page,
+
+00:00:10.040 --> 00:00:11.620
+without any JavaScript.
+
+00:00:11.820 --> 00:00:13.840
+Now open the interactive version.
+
+00:00:14.040 --> 00:00:16.280
+Search for Ana, sort by points,
+
+00:00:16.320 --> 00:00:18.800
+and open the top scorer’s profile.
+
+00:00:18.990 --> 00:00:22.080
+Both searching and sorting happened in your browser,
+
+00:00:22.120 --> 00:00:24.180
+without downloading any more code.
+
+00:00:24.480 --> 00:00:25.770
+You write React.
+
+00:00:25.810 --> 00:00:27.700
+The server runs on Rust.
+
+00:00:27.910 --> 00:00:28.880
+Oxact.
+
+00:00:28.940 --> 00:00:30.860
+Just what each page needs.

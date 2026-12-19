@@ -1,0 +1,23 @@
+{
+  "name": "@oxact/cli-linux-arm64-gnu",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "Binário do oxact para linux/arm64.",
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "files": [
+    "bin"
+  ],
+  "preferUnplugged": true
+}

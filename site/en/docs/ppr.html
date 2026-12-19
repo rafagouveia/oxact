@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPR · Oxact Docs</title>
+<meta name="description" content="The page shell leaves Rust's cache on the first byte, even for signed-in users; only the holes run per request. Plus traffic-guided cache warming after a restart.">
+<link rel="alternate" hreflang="pt" href="../../docs/ppr">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/ppr" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/ppr#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr" aria-current="page">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Rendering</p>
+    <h1>PPR</h1>
+    <p class="descricao">The page shell leaves Rust's cache on the first byte, even for signed-in users; only the holes run per request. Plus traffic-guided cache warming after a restart.</p>
+    <article class="prosa">
+<p>A page with PPR (<em>partial prerendering</em>) has two parts:</p>
+<ul><li>the <strong>shell</strong>: everything that is the same for everyone (layout, navigation, the product list, the footer). It is prerendered once, <strong>without the session or headers</strong>, and kept in Rust's cache;</li><li>the <strong>holes</strong>: the <code>&lt;Suspense&gt;</code> boundaries that read the request (session, <code>cookies()</code>, <code>headers()</code>, <code>connection()</code>) or a <code>&lt;Dynamic&gt;</code>. They run on every request.</li></ul>
+<p>On each request, Rust sends the shell on the first byte, without running JS, and in parallel asks the isolate for the holes only, which arrive in the same stream.</p>
+<h2 id="turning-it-on-for-a-route"><a class="ancora" href="#turning-it-on-for-a-route" aria-label="Link para esta seção">#</a>Turning it on for a route</h2>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-27-t0" aria-controls="abas-27-p0" aria-selected="true" data-valor="app/vitrine/page.server.ts">app/vitrine/page.server.ts</button><button type="button" role="tab" id="abas-27-t1" aria-controls="abas-27-p1" aria-selected="false" data-valor="app/vitrine/page.tsx">app/vitrine/page.tsx</button></div><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><div class="aba-painel" role="tabpanel" id="abas-27-p0" aria-labelledby="abas-27-t0"><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> ppr = <span class="tk-k">true</span>;
+<span class="tk-c">// Optional: lifetime, tags and query of the shell (without it, it lasts until a revalidate).</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> cache = { revalidate: <span class="tk-n">3600</span>, tags: [<span class="tk-s">&quot;vitrine&quot;</span>] };
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">return</span> { products: <span class="tk-k">await</span> <span class="tk-f">listProducts</span>() }; <span class="tk-c">// runs in the prerender, without a session</span>
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-27-p1" aria-labelledby="abas-27-t1" hidden><pre><code class="lang-tsx"><span class="tk-k">import</span> { Dynamic, useSession } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Shop</span>({ data }: PageProps&lt;Data<span class="tk-o">&gt;</span>) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">List</span> <span class="tk-a">products</span>={data.products} <span class="tk-o">/&gt;</span>          {<span class="tk-c">/* shell */</span>}
+      <span class="tk-o">&lt;</span><span class="tk-t">Dynamic</span> <span class="tk-a">fallback</span>={<span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>loading…<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>}<span class="tk-o">&gt;</span>       {<span class="tk-c">/* hole */</span>}
+        <span class="tk-o">&lt;</span><span class="tk-t">Greeting</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">Dynamic</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}
+
+<span class="tk-k">function</span> <span class="tk-f">Greeting</span>() {
+  <span class="tk-k">const</span> session = <span class="tk-f">useSession</span>();
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>{session ? <span class="tk-s">`Hi, ${session.user}`</span> : <span class="tk-s">&quot;Hi, visitor&quot;</span>}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>;
+}</code></pre></div></div>
+<h2 id="how-holes-are-marked"><a class="ancora" href="#how-holes-are-marked" aria-label="Link para esta seção">#</a>How holes are marked</h2>
+<div class="tabela"><table><thead><tr><th>In the shell (prerender)</th><th>What happens</th></tr></thead><tbody><tr><td><code>useSession()</code>, <code>headers()</code>, <code>cookies()</code>, <code>connection()</code> in a component</td><td>the nearest <code>&lt;Suspense&gt;</code>/<code>&lt;Dynamic&gt;</code> becomes a hole</td></tr><tr><td><code>&lt;Dynamic fallback&gt;…&lt;/Dynamic&gt;</code></td><td>an explicit hole, reading nothing</td></tr><tr><td><code>&lt;Suspense&gt;</code> waiting on I/O (fetch, database)</td><td>a hole (the prerender doesn't wait for I/O)</td></tr><tr><td><code>cache.wrap</code>, <code>&quot;use cache&quot;</code>, <code>&lt;Cached&gt;</code></td><td>goes into the shell (the prerender waits for the computation and renders again)</td></tr><tr><td>reading the request <strong>outside</strong> any <code>&lt;Suspense&gt;</code></td><td><strong>build error</strong>: the shell doesn't complete</td></tr><tr><td><code>headers()</code>/<code>cookies()</code> in the <strong>loader</strong> or <code>generateMetadata</code></td><td><strong>error</strong>: they run in the prerender</td></tr></tbody></table></div>
+<p>The <code>&lt;Suspense&gt;</code> fallback is part of the shell, so it can't read the request either. A common pattern is the user badge in the layout:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/layout.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-o">&lt;</span><span class="tk-t">Dynamic</span> <span class="tk-a">fallback</span>={<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/account&quot;</span><span class="tk-o">&gt;</span>Sign <span class="tk-k">in</span>&lt;/Link<span class="tk-o">&gt;</span>}<span class="tk-o">&gt;</span>
+  <span class="tk-o">&lt;</span><span class="tk-t">UserBadge</span> <span class="tk-o">/&gt;</span>
+<span class="tk-o">&lt;/</span><span class="tk-t">Dynamic</span><span class="tk-o">&gt;</span></code></pre></div>
+<p>On routes without <code>ppr</code>, <code>&lt;Dynamic&gt;</code> is a plain <code>&lt;Suspense&gt;</code>: it renders right away.</p>
+<h2 id="security-the-shell-never-sees-the-request"><a class="ancora" href="#security-the-shell-never-sees-the-request" aria-label="Link para esta seção">#</a>Security: the shell never sees the request</h2>
+<p>The prerender only receives the canonical URL (query parameters outside <code>cache.query</code> are dropped), the nonce marker and the client modules. There is no session, cookie or header to leak, even if the code tries to read them: whatever reads them becomes a hole. <code>tests/smoke/ppr.mjs</code> checks that the shell is byte-for-byte identical with and without a session, cookie and header.</p>
+<p><strong>CSP</strong>: the shell is shared, the nonce isn't. The prerender uses a random marker, and Rust swaps it for each response's nonce while sending.</p>
+<h2 id="cache-invalidation-and-headers"><a class="ancora" href="#cache-invalidation-and-headers" aria-label="Link para esta seção">#</a>Cache, invalidation and headers</h2>
+<ul><li><code>revalidateTag(&quot;vitrine&quot;)</code> and <code>revalidatePath(&quot;/vitrine&quot;)</code> drop the shell, as with ISR. The next request goes through SSR (MISS) and the shell is rebuilt in the background.</li><li>The response with holes is <code>private, no-store</code>, with <code>x-oxact-cache: HIT|STALE|MISS</code> and <code>x-oxact-ppr: resume</code>.</li><li>The <code>Link</code> header (preload for CSS, fonts and the <code>priority</code> image) comes from the shell.</li><li>Streaming compression covers the shell and the holes together.</li><li><code>npm run build</code> prerenders the shell of every <code>ppr</code> route to check it; the cached shell is created on the first request (or by warming).</li><li>In <code>npm run dev</code>, every request runs the prerender and the resume (nothing is cached), and <code>x-oxact-cache</code> is <code>DEV</code>.</li></ul>
+<h2 id="limits"><a class="ancora" href="#limits" aria-label="Link para esta seção">#</a>Limits</h2>
+<ul><li>In RSC mode (<code>rsc: true</code>), <code>ppr</code> is a build error.</li><li><code>notFound()</code>/<code>redirect()</code> inside a hole don't change the status (the shell has already been sent).</li><li>A page reading <code>searchParams</code> outside the <code>cache.query</code> list only sees the list.</li><li>A <code>&lt;Script&gt;</code> registered inside a hole doesn't make it into the <code>&lt;head&gt;</code>.</li></ul>
+<h2 id="traffic-guided-cache-warming"><a class="ancora" href="#traffic-guided-cache-warming" aria-label="Link para esta seção">#</a>Traffic-guided cache warming</h2>
+<p>After a restart, ISR pages and shells start cold. With <code>server.warm</code>, the binary counts hits on cacheable URLs (ISR, SSG or PPR), writes the most requested ones to <code>warm.json</code> and, on the next boot, renders them <strong>before listening on the port</strong>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">oxact.config.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineConfig</span>({
+  server: {
+    warm: { dir: <span class="tk-s">&quot;.oxact&quot;</span>, top: <span class="tk-n">100</span>, interval: <span class="tk-n">60</span>, budgetMs: <span class="tk-n">10000</span> },
+  },
+});</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Option</th><th>Default</th><th></th></tr></thead><tbody><tr><td><code>dir</code></td><td><code>.oxact</code></td><td>where <code>warm.json</code> lives (<code>OXACT_WARM_DIR</code> overrides it and turns warming on)</td></tr><tr><td><code>top</code></td><td>100</td><td>how many URLs to record and warm (<code>OXACT_WARM_TOP</code> overrides it)</td></tr><tr><td><code>interval</code></td><td>60</td><td>seconds between writes (SIGTERM also writes)</td></tr><tr><td><code>budgetMs</code></td><td>10000</td><td>cap on warming at boot; <code>0</code> warms in the background</td></tr><tr><td><code>record</code></td><td><code>true</code></td><td><code>false</code>: only warms, doesn't count or write</td></tr></tbody></table></div>
+<ul><li>Only requests <strong>without a session</strong> count, and only the <strong>canonical</strong> URL (query parameters outside the route's <code>cache.query</code> are already gone).</li><li>Memory is bounded: at most <code>8 × top</code> counters; when full, counters are halved and cold URLs are dropped.</li><li>Warming goes through the whole edge (config rules, proxy, policies) as an anonymous request.</li><li><code>npm run build -- --warm warm.json</code> does the same at build time: cacheable URLs from the file go into the executable and the first request is already a HIT.</li></ul>
+<p>Numbers (TTFB, CPU per request and HIT rate after a restart) are in <code>docs/BENCHMARKS.md#ppr-e-aquecimento-fase-15</code>.</p>
+<h2 id="with-the-rest-of-oxact"><a class="ancora" href="#with-the-rest-of-oxact" aria-label="Link para esta seção">#</a>With the rest of Oxact</h2>
+<p>The reasoning behind the choices is in <code>docs/adr/0017-ppr-nativo.md</code>.</p>
+<ul><li><strong>Draft mode</strong> (<a href="cache#rascunho">preview</a>): in preview there's no PPR (the page is rendered whole, on the spot, and <code>private, no-store</code>), warming doesn't count the request and <code>&quot;use cache&quot;</code> computes on the spot without reading or writing the cache. <code>draftMode()</code> in the loader of a <code>ppr</code> route is <code>false</code> during the prerender.</li><li><strong>i18n</strong>: there's one shell per locale (the internal path already carries the locale, <code>/pt/vitrine</code>). <code>getLocale()</code> works in the shell, and <code>&quot;use cache&quot;</code> adds the locale to the key.</li><li><strong>Distributed cache</strong> (<a href="cache#across-replicas-and-restarts">Redis and disk</a>): the shell goes to L1 and L2 with the build hash, like ISR pages. Another replica (or the next boot, with disk) serves it without prerendering again, and the PPR route reaches it through the same channel as ISR routes. <code>revalidateTag</code> propagates between replicas.</li><li><strong>Zero-downtime restart</strong> (<code>--handoff</code>): the old instance writes <code>warm.json</code> and sends the hot URLs over the control socket; the new one warms the cache with them before taking over (up to 20 s), while the old one keeps serving.</li><li><strong>Sessions</strong> with sliding renewal: the renewal <code>Set-Cookie</code> goes out in the headers, before the shell; the holes see the same session.</li><li><strong>OpenTelemetry</strong>: <code>ppr shell</code> spans (with <code>HIT</code>, <code>STALE</code>, <code>MISS</code> or <code>DEV</code>) and <code>ppr resume</code> spans (until the last chunk of the holes), children of the request.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="cache"><span>Previous</span><b>Cache</b></a><a class="prox" href="ssg"><span>Next</span><b>Static pages</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/ppr.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#turning-it-on-for-a-route">Turning it on for a route</a></li><li class="n2"><a href="#how-holes-are-marked">How holes are marked</a></li><li class="n2"><a href="#security-the-shell-never-sees-the-request">Security: the shell never sees the request</a></li><li class="n2"><a href="#cache-invalidation-and-headers">Cache, invalidation and headers</a></li><li class="n2"><a href="#limits">Limits</a></li><li class="n2"><a href="#traffic-guided-cache-warming">Traffic-guided cache warming</a></li><li class="n2"><a href="#with-the-rest-of-oxact">With the rest of Oxact</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

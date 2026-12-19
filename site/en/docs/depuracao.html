@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging · Oxact Docs</title>
+<meta name="description" content="Where the logs are, what each error means, and how to measure a page with curl and with the browser.">
+<link rel="alternate" hreflang="pt" href="../../docs/depuracao">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/depuracao" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/depuracao#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao" aria-current="page">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Production</p>
+    <h1>Debugging</h1>
+    <p class="descricao">Where the logs are, what each error means, and how to measure a page with curl and with the browser.</p>
+    <article class="prosa">
+<p>This page helps you find the cause of a problem: where to look at the logs, what each HTTP status means, why the build or hydration fails, and how to check whether a page came from the cache.</p>
+<h2 id="search-by-symptom"><a class="ancora" href="#search-by-symptom" aria-label="Link para esta seção">#</a>Search by symptom</h2>
+<p>Type the symptom or the HTTP status you're seeing.</p>
+<div data-widget="sintomas"></div>
+<h2 id="logs"><a class="ancora" href="#logs" aria-label="Link para esta seção">#</a>Logs</h2>
+<p>Everything goes to the process's terminal: in dev, the <code>npm run dev</code> terminal; in production, the executable's output (<code>journalctl</code> under systemd, <code>docker logs</code> in a container). There is no log file.</p>
+<p>There are two kinds of lines:</p>
+<ul><li><strong>Server logs</strong> (Rust), with time, level and source: ``<code>text 2026-11-20T11:56:56.655Z  INFO oxact_server::prod: isolates iniciados snapshot=true ms=12 2026-11-20T11:56:56.658Z  WARN oxact_server: OXACT_SECRET não definido: sessões não sobrevivem a um restart 2026-11-20T11:56:56.658Z  INFO oxact_server::inline_http: ouvindo em http://127.0.0.1:3000 (HTTP na thread de cada isolate) isolates=2 </code>``</li><li><strong><code>console.log</code> and <code>console.error</code> from server code</strong> (loaders, actions, components during SSR), printed as is. Render errors show up here with their stack trace.</li></ul>
+<p><code>RUST_LOG</code> controls the server logs. The default is <code>info</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span><span class="tk-n">RUST_LOG</span>=debug oxact start                 <span class="tk-c"> # everything, including each isolate starting and stopping</span>
+<span class="tk-p">$ </span><span class="tk-n">RUST_LOG</span>=warn ./app                             <span class="tk-c"> # warnings and errors only</span>
+<span class="tk-p">$ </span><span class="tk-n">RUST_LOG</span>=info,oxact_runtime=debug ./app     <span class="tk-c"> # debug for the JS runtime only</span></code></pre></div>
+<p>For logs without colors (to a file or a collector), set <code>NO_COLOR=1</code>.</p>
+<h3 id="common-messages"><a class="ancora" href="#common-messages" aria-label="Link para esta seção">#</a>Common messages</h3>
+<p>The server prints its messages in Portuguese. This table gives the meaning of each one.</p>
+<div class="tabela"><table><thead><tr><th>Log message</th><th>What it means</th></tr></thead><tbody><tr><td><code>OXACT_SECRET não definido: sessões não sobrevivem a um restart</code></td><td>The secret is missing; sessions use a random key. See <a href="configuracao">Configuration</a>.</td></tr><tr><td><code>falha no SSR</code></td><td>The render failed before the HTML went out. The response was a <code>500</code>.</td></tr><tr><td><code>erro durante o streaming do SSR</code></td><td>The render failed after the first byte. The connection is closed and the page is left incomplete.</td></tr><tr><td><code>status/headers definidos depois do primeiro byte: ignorados</code></td><td>A status or header arrived too late; the <code>200</code> status had already been sent.</td></tr><tr><td><code>JS preso sem devolver o controle: isolate interrompido</code></td><td>Synchronous JS ran for more than 5 s straight.</td></tr><tr><td><code>limite de heap atingido: isolate interrompido</code></td><td>The isolate went over 512 MiB of memory.</td></tr><tr><td><code>recriando isolate</code></td><td>After an interruption, the isolate starts again from the snapshot.</td></tr><tr><td><code>action app/…/actions.ts#nome falhou:</code></td><td>The action threw an error that isn't an <code>ActionError</code>. The client gets a <code>500</code> with <code>{ &quot;code&quot;: &quot;internal&quot; }</code>; the stack trace follows right below.</td></tr><tr><td><code>action falhou</code> / <code>loader falhou</code></td><td>The call into the isolate failed before reaching your code or in the middle of it (e.g. the isolate was interrupted).</td></tr><tr><td><code>ISR: regeneração falhou; a versão velha continua</code></td><td>The cached page couldn't be regenerated; the previous version stays up.</td></tr><tr><td><code>flags do V8 não reconhecidas</code></td><td>Some item in <code>OXACT_V8_FLAGS</code> doesn't exist.</td></tr><tr><td><code>unhandled promise rejection:</code></td><td>A promise rejected without a <code>catch</code>. The isolate keeps working.</td></tr><tr><td><code>o Vite encerrou</code></td><td>Dev only: the Vite process exited. See its error right above.</td></tr></tbody></table></div>
+<h2 id="ssr-errors"><a class="ancora" href="#ssr-errors" aria-label="Link para esta seção">#</a>SSR errors</h2>
+<p>An error while rendering a page never shows details to the user:</p>
+<ul><li><strong>Error in the page, a layout or the <code>loader</code>:</strong> status <code>500</code> with a generic page (&quot;Algo deu errado.&quot;, &quot;Something went wrong.&quot;). The stack trace goes to the log.</li><li><strong>Error inside a <code>Suspense</code> (<code>loading.tsx</code>):</strong> the HTML has already gone out with <code>200</code>. React sends the fallback and tries to render that part in the browser; there, the folder's <code>error.tsx</code> shows the error.</li><li><strong>Runtime failure before the HTML</strong> (isolate interrupted, timeout): status <code>500</code> with the text <code>Internal Server Error</code>, and the cause in the log as <code>falha no SSR</code>.</li></ul>
+<p><code>error.tsx</code> only acts in the browser. On the server, the error becomes the <code>500</code> above.</p>
+<p>In production the bundle is minified, so the stack trace points to positions in the bundle (<code>oxact:server:150:24474</code>). To see function and file names, reproduce the error in <code>npm run dev</code>.</p>
+<h2 id="dev-and-production"><a class="ancora" href="#dev-and-production" aria-label="Link para esta seção">#</a>Dev and production</h2>
+<p>Some things only happen in one of the modes:</p>
+<div class="tabela"><table><thead><tr><th></th><th><code>npm run dev</code></th><th>Production</th></tr></thead><tbody><tr><td>Isolates</td><td>1</td><td>one per core (<code>OXACT_WORKERS</code>)</td></tr><tr><td>ISR and <code>&lt;Cached&gt;</code></td><td>off: every page is rendered</td><td>on</td></tr><tr><td><code>x-oxact-cache</code> header</td><td>not present</td><td><code>HIT</code>, <code>STALE</code> or <code>MISS</code></td></tr><tr><td>Session cookie</td><td>without <code>Secure</code></td><td>with <code>Secure</code> (except with <code>--insecure-cookies</code>)</td></tr><tr><td>Client files</td><td>served by Vite</td><td>in memory, with brotli and gzip</td></tr><tr><td>Server bundle</td><td>separate modules, coming from Vite</td><td>one minified file, loaded from the snapshot</td></tr><tr><td>V8 snapshot</td><td>doesn't exist</td><td>generated at build time</td></tr></tbody></table></div>
+<p>If something works in dev and fails in production, the usual suspects are: module-level code that touches the database or the network (breaks the snapshot), a page that started coming from the cache (ISR), and <code>Secure</code> cookies over HTTP without TLS.</p>
+<h2 id="build-and-snapshot-errors"><a class="ancora" href="#build-and-snapshot-errors" aria-label="Link para esta seção">#</a>Build and snapshot errors</h2>
+<p><code>npm run build</code> runs Vite and then evaluates the server bundle in a V8 to generate the snapshot. At that point there is no database, cache or network. Module-level code that tries to use them breaks the build:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">não foi possível gerar o snapshot do V8 (exit status: …)</code></pre></div>
+<p>(&quot;could not generate the V8 snapshot&quot;.) The JS error appears right above that line. Fix it by moving the access into the <code>loader</code>, the action or a function they call:</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-32-t0" aria-controls="abas-32-p0" aria-selected="true" data-valor="Breaks the build">Breaks the build</button><button type="button" role="tab" id="abas-32-t1" aria-controls="abas-32-p1" aria-selected="false" data-valor="Works">Works</button></div><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><div class="aba-painel" role="tabpanel" id="abas-32-p0" aria-labelledby="abas-32-t0"><pre><code class="lang-ts"><span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+
+<span class="tk-c">// runs when the module is evaluated, during the build</span>
+<span class="tk-k">const</span> categorias = <span class="tk-k">await</span> db.<span class="tk-f">query</span>(<span class="tk-s">&quot;select * from categorias&quot;</span>);
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">return</span> { categorias };
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-32-p1" aria-labelledby="abas-32-t1" hidden><pre><code class="lang-ts"><span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">return</span> { categorias: <span class="tk-k">await</span> db.<span class="tk-f">query</span>(<span class="tk-s">&quot;select * from categorias&quot;</span>) };
+}</code></pre></div></div>
+<p><code>Intl</code> formatters at module level work: at build time they are created on demand.</p>
+<p>Other build errors:</p>
+<div class="tabela"><table><thead><tr><th>Message</th><th>Cause</th></tr></thead><tbody><tr><td><code>Vite não encontrado em …/node_modules/vite/bin/vite.js; rode o install da aplicação</code></td><td>The dependencies weren't installed.</td></tr><tr><td><code>nenhum runtime JavaScript encontrado: instale o Node 24+ ou o Bun</code></td><td>There is no <code>node</code> or <code>bun</code> on the <code>PATH</code>. Or point <code>OXACT_JS_RUNTIME</code> at one.</td></tr><tr><td><code>vite build falhou</code> / <code>vite build --ssr falhou</code></td><td>A Vite error; its message appears above.</td></tr><tr><td><code>o export &quot;x&quot; de um módulo &quot;use server&quot; precisa ser criado com action()</code></td><td>A <code>&quot;use server&quot;</code> file exports something that isn't <code>action(...)</code>.</td></tr><tr><td><code>o input da action precisa ser um schema Zod 4 (ou compatível com JSON Schema)</code></td><td>The <code>input</code> has no <code>toJSONSchema()</code>.</td></tr><tr><td><code>o manifest do cliente deve ter exatamente um entry</code></td><td><code>vite.config.ts</code> changed the client entry. Go back to using only <code>react()</code> and <code>oxact()</code>.</td></tr></tbody></table></div>
+<h2 id="hydration-errors"><a class="ancora" href="#hydration-errors" aria-label="Link para esta seção">#</a>Hydration errors</h2>
+<p>After SSR, React in the browser rebuilds the tree on top of the received HTML. If the result differs, React warns in the browser console and re-renders that part on the client.</p>
+<p>Common causes:</p>
+<ul><li>values that differ between server and browser: <code>Date.now()</code>, <code>Math.random()</code>, time zone and locale in <code>toLocaleString()</code>;</li><li>branches on <code>typeof window !== &quot;undefined&quot;</code> that change the HTML;</li><li>invalid HTML, such as a <code>&lt;div&gt;</code> inside a <code>&lt;p&gt;</code> or an <code>&lt;a&gt;</code> inside an <code>&lt;a&gt;</code>;</li><li>inside <code>&lt;Cached&gt;</code>: content that depends on the session or uses <code>useId</code>. The fragment comes from the cache, the same for everyone.</li></ul>
+<p>For values that only exist in the browser, render a neutral value on the server and swap it in a <code>useEffect</code>. Pages with <code>export const hydrate = false</code> in <code>page.server.ts</code> don't hydrate and don't have this problem.</p>
+<h2 id="interrupted-isolate"><a class="ancora" href="#interrupted-isolate" aria-label="Link para esta seção">#</a>Interrupted isolate</h2>
+<p>When JS runs for more than 5 s without yielding or goes over 512 MiB of memory, the isolate is interrupted. The requests in progress on it fail with:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">o isolate foi interrompido (tempo de CPU ou memória)</code></pre></div>
+<p>(&quot;the isolate was interrupted (CPU time or memory)&quot;.) A page responds <code>500</code> and an action responds <code>500</code> with <code>{ &quot;code&quot;: &quot;internal&quot; }</code>. The isolate is recreated from the snapshot right after.</p>
+<p>What to look for:</p>
+<ul><li>a long or infinite synchronous loop (processing thousands of rows, sorting large lists in the loader);</li><li>too much data loaded at once (a query without <code>limit</code>);</li><li>a cache in a module variable that grows forever.</li></ul>
+<p>Move heavy work to the database (filter, paginate, aggregate in SQL) and use <a href="cache">undefined</a> to avoid recomputing.</p>
+<p>A render that takes more than 30 s in total is canceled with <code>tempo da renderização esgotado</code> (&quot;render timed out&quot;), even without locking up the isolate (for example, while waiting on a slow API).</p>
+<h2 id="blocked-fetch"><a class="ancora" href="#blocked-fetch" aria-label="Link para esta seção">#</a>Blocked <code>fetch</code></h2>
+<p>Without the host in <code>OXACT_ALLOW_NET</code>, the server's <code>fetch</code> rejects with a permission error:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">Requires net access to &quot;api.exemplo.com:443&quot;, run again with the --allow-net flag</code></pre></div>
+<p>The message comes from Deno's permissions component; the right flag here is Oxact's:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>env <span class="tk-n">OXACT_ALLOW_NET</span>=api.exemplo.com oxact dev</code></pre></div>
+<p>The allowlist applies in dev too.</p>
+<h2 id="v8-flags"><a class="ancora" href="#v8-flags" aria-label="Link para esta seção">#</a>V8 flags</h2>
+<p><code>OXACT_V8_FLAGS</code> passes flags straight to V8, space-separated. It's useful for investigating memory and garbage collection:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>env <span class="tk-n">OXACT_V8_FLAGS</span>=<span class="tk-s">&quot;--trace-gc&quot;</span> ./app</code></pre></div>
+<p>Unknown flags produce the warning <code>flags do V8 não reconhecidas</code> and are ignored. Don't use them in production day to day: some make the server much slower.</p>
+<h2 id="measuring-with-curl"><a class="ancora" href="#measuring-with-curl" aria-label="Link para esta seção">#</a>Measuring with <code>curl</code></h2>
+<p><code>curl -I</code> shows only the headers. Send <code>accept-encoding</code> to see compression:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>curl <span class="tk-a">-sI</span> <span class="tk-a">-H</span> <span class="tk-s">'accept-encoding: br'</span> http://127.0.0.1:3000/tarefas
+<span class="tk-saida">HTTP/1.1 200 OK</span>
+<span class="tk-saida">content-type: text/html; charset=utf-8</span>
+<span class="tk-saida">vary: cookie</span>
+<span class="tk-saida">vary: accept-encoding</span>
+<span class="tk-saida">cache-control: public, max-age=0, s-maxage=30, stale-while-revalidate</span>
+<span class="tk-saida">x-oxact-cache: HIT</span>
+<span class="tk-saida">content-encoding: br</span>
+<span class="tk-saida">content-length: 791</span></code></pre></div>
+<p>Useful headers:</p>
+<div class="tabela"><table><thead><tr><th>Header</th><th>What it tells you</th></tr></thead><tbody><tr><td><code>x-oxact-cache</code></td><td><code>HIT</code>: came from the page cache. <code>STALE</code>: came from the expired cache and a regeneration started. <code>MISS</code>: rendered just now. Production only.</td></tr><tr><td><code>cache-control</code></td><td><code>public, … s-maxage=N</code> on an ISR page; <code>private, no-cache</code> on a page for a request with a session; <code>no-store</code> on errors and actions.</td></tr><tr><td><code>content-encoding</code></td><td><code>br</code> or <code>gzip</code> on files and cached pages. HTML rendered on the fly goes out uncompressed.</td></tr><tr><td><code>vary: cookie</code></td><td>Every page: the HTML may change with the session.</td></tr></tbody></table></div>
+<p>A page with a session never comes from the cache. To test ISR, use <code>curl</code> without a cookie or a private window.</p>
+<p>To measure timing:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>curl <span class="tk-a">-so</span> /dev/null <span class="tk-a">-w</span> <span class="tk-s">'TTFB %{time_starttransfer}s  total %{time_total}s\n'</span> http://127.0.0.1:3000/</code></pre></div>
+<h2 id="browser-network-panel"><a class="ancora" href="#browser-network-panel" aria-label="Link para esta seção">#</a>Browser Network panel</h2>
+<p>In the Network panel of the browser's dev tools:</p>
+<ul><li>the document request shows the same headers as above (<code>x-oxact-cache</code>, <code>cache-control</code>);</li><li>when navigating between pages with <code>&lt;Link&gt;</code>, data arrives through <code>GET /_oxact/data?url=…</code>. A <code>4xx</code> or <code>5xx</code> response there explains a navigation that turned into a full reload;</li><li>each action is a <code>POST /_oxact/action/&lt;id&gt;</code>. The response body carries <code>error.code</code> and, on <code>422</code>, the <code>issues</code> list;</li><li>under <strong>Timing</strong>, &quot;Waiting for server response&quot; is the time to first byte. With Suspense, the download continues while the rest of the HTML arrives.</li></ul>
+<h2 id="react-devtools"><a class="ancora" href="#react-devtools" aria-label="Link para esta seção">#</a>React DevTools</h2>
+<p>The React DevTools extension works with Oxact like in any React app: it inspects components, props, state and has the Profiler. Use it in <code>npm run dev</code>. In the production build React is minified and component names show up shortened.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="observabilidade"><span>Previous</span><b>Observability</b></a><a class="prox" href="cron"><span>Next</span><b>Scheduled tasks</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/depuracao.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#search-by-symptom">Search by symptom</a></li><li class="n2"><a href="#logs">Logs</a></li><li class="n3"><a href="#common-messages">Common messages</a></li><li class="n2"><a href="#ssr-errors">SSR errors</a></li><li class="n2"><a href="#dev-and-production">Dev and production</a></li><li class="n2"><a href="#build-and-snapshot-errors">Build and snapshot errors</a></li><li class="n2"><a href="#hydration-errors">Hydration errors</a></li><li class="n2"><a href="#interrupted-isolate">Interrupted isolate</a></li><li class="n2"><a href="#blocked-fetch">Blocked fetch</a></li><li class="n2"><a href="#v8-flags">V8 flags</a></li><li class="n2"><a href="#measuring-with-curl">Measuring with curl</a></li><li class="n2"><a href="#browser-network-panel">Browser Network panel</a></li><li class="n2"><a href="#react-devtools">React DevTools</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

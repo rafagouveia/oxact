@@ -1,0 +1,196 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, testes)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: rr
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+      # CacheStore no Redis: duas réplicas no mesmo Redis (pub/sub, ISR).
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 2s --health-retries 30
+    env:
+      OXACT_TEST_POSTGRES: postgres://postgres:rr@127.0.0.1:5432/postgres
+      OXACT_TEST_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  smoke:
+    name: Fumaça (hidratação e HMR)
+    runs-on: ubuntu-latest
+    # Réplicas no mesmo Redis: WebSocket, revogação de sessão e cron (Fase
+    # 15A). O fase15d.mjs confere, com duas réplicas no mesmo Redis, que o
+    # draft mode não toca o L2 e que cada locale é outra chave na propagação.
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 2s --health-retries 30
+    env:
+      OXACT_TEST_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Pacotes TS (tipos estritos + JS publicável)
+        run: node scripts/build-packages.mjs
+      - name: Testes unitários de JS
+        run: node --test tests/unit/*.test.mjs
+      - run: cargo build -p oxact-cli
+      - name: Build (Vite + snapshot + pré-compressão) e orçamento de tamanho
+        run: |
+          ./target/debug/oxact build --app examples/hello --binary "$RUNNER_TEMP/hello-app" --analyze
+          node scripts/budgets.mjs examples/hello/dist
+      - name: Produção — binário único
+        working-directory: ${{ runner.temp }}
+        run: |
+          DATABASE_URL="sqlite:$RUNNER_TEMP/prod.db" OXACT_SECRET="$(openssl rand -base64 48)" PORT=3000 \
+            ./hello-app --insecure-cookies &
+          for i in $(seq 1 50); do curl -fs -o /dev/null http://127.0.0.1:3000/ && break; sleep 0.2; done
+          node "$GITHUB_WORKSPACE/tests/smoke/hydration.mjs" "$(which google-chrome)" http://127.0.0.1:3000/
+          node "$GITHUB_WORKSPACE/tests/smoke/routes.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/actions.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/fragment.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/security.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/access.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/http.mjs" http://127.0.0.1:3000 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/assets.mjs" "$(which google-chrome)" http://127.0.0.1:3000 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/forms.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/vitals.mjs" "$(which google-chrome)" http://127.0.0.1:3000
+          node "$GITHUB_WORKSPACE/tests/smoke/ppr.mjs" "$(which google-chrome)" http://127.0.0.1:3000 prod
+          kill %1
+      - name: Produção — HTTP na thread dos isolates
+        working-directory: ${{ runner.temp }}
+        run: |
+          OXACT_HTTP=isolates DATABASE_URL="sqlite:$RUNNER_TEMP/prod2.db" OXACT_SECRET="$(openssl rand -base64 48)" PORT=3002 \
+            ./hello-app --insecure-cookies &
+          for i in $(seq 1 50); do curl -fs -o /dev/null http://127.0.0.1:3002/ && break; sleep 0.2; done
+          node "$GITHUB_WORKSPACE/tests/smoke/hydration.mjs" "$(which google-chrome)" http://127.0.0.1:3002/
+          node "$GITHUB_WORKSPACE/tests/smoke/routes.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/actions.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/fragment.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/security.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/access.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/http.mjs" http://127.0.0.1:3002 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/assets.mjs" "$(which google-chrome)" http://127.0.0.1:3002 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/forms.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/vitals.mjs" "$(which google-chrome)" http://127.0.0.1:3002
+          node "$GITHUB_WORKSPACE/tests/smoke/ppr.mjs" "$(which google-chrome)" http://127.0.0.1:3002 prod
+          kill %1
+      - name: Dev — HMR dentro do orçamento
+        run: |
+          DATABASE_URL="sqlite:$RUNNER_TEMP/dev.db" ./target/debug/oxact dev --app examples/hello --port 3001 &
+          for i in $(seq 1 100); do curl -fs -o /dev/null http://127.0.0.1:3001/ && break; sleep 0.2; done
+          node tests/smoke/routes.mjs "$(which google-chrome)" http://127.0.0.1:3001
+          node tests/smoke/actions.mjs "$(which google-chrome)" http://127.0.0.1:3001
+          node tests/smoke/fragment.mjs "$(which google-chrome)" http://127.0.0.1:3001
+          node tests/smoke/access.mjs "$(which google-chrome)" http://127.0.0.1:3001
+          node tests/smoke/http.mjs http://127.0.0.1:3001 dev
+          node tests/smoke/assets.mjs "$(which google-chrome)" http://127.0.0.1:3001 dev
+          node tests/smoke/forms.mjs "$(which google-chrome)" http://127.0.0.1:3001
+          node tests/smoke/ppr.mjs "$(which google-chrome)" http://127.0.0.1:3001 dev
+          node tests/smoke/mcp.mjs http://127.0.0.1:3001 "$(which google-chrome)"
+          node tests/smoke/hmr.mjs "$(which google-chrome)" http://127.0.0.1:3001/ examples/hello/app/page.tsx 10
+          kill %1
+      - name: Tailwind v4 (dev e build)
+        run: node tests/smoke/tailwind.mjs "$PWD/target/debug/oxact" 3410
+      - name: SSG (start, executável único e --static)
+        run: node tests/smoke/ssg.mjs "$PWD/target/debug/oxact" 3420
+      - name: PPR no build e aquecimento pelo tráfego (warm.json, restart, build --warm)
+        run: node tests/smoke/ppr-build.mjs "$PWD/target/debug/oxact" 3520
+      - name: SSG no modo RSC (HTML e Flight pré-renderizados)
+        run: node tests/smoke/ssg.mjs "$PWD/target/debug/oxact" 3430 rsc
+      - name: Fase 15D — slots, interceptação, i18n e draft mode (produção, dois modos de HTTP)
+        run: node tests/smoke/fase15d.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3440
+      - name: Fase 15D — em dev, no modo RSC e no RSC em dev
+        run: |
+          node tests/smoke/fase15d.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3450 dev
+          node tests/smoke/fase15d.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3460 rsc
+          node tests/smoke/fase15d.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3470 rsc-dev
+      - name: RSC (ADR-0014) — build, binário único e os dois modos de HTTP
+        run: |
+          ./target/debug/oxact build --app examples/rsc --binary "$RUNNER_TEMP/rsc-app"
+          cd "$RUNNER_TEMP"
+          OXACT_SECRET="$(openssl rand -base64 48)" PORT=3020 ./rsc-app --insecure-cookies &
+          for i in $(seq 1 50); do curl -fs -o /dev/null http://127.0.0.1:3020/ && break; sleep 0.2; done
+          node "$GITHUB_WORKSPACE/tests/smoke/rsc.mjs" "$(which google-chrome)" http://127.0.0.1:3020 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/forms.mjs" "$(which google-chrome)" http://127.0.0.1:3020
+          node "$GITHUB_WORKSPACE/tests/smoke/after.mjs" http://127.0.0.1:3020
+          kill %1
+          OXACT_HTTP=isolates OXACT_SECRET="$(openssl rand -base64 48)" PORT=3021 ./rsc-app --insecure-cookies &
+          for i in $(seq 1 50); do curl -fs -o /dev/null http://127.0.0.1:3021/ && break; sleep 0.2; done
+          node "$GITHUB_WORKSPACE/tests/smoke/rsc.mjs" "$(which google-chrome)" http://127.0.0.1:3021 prod
+          node "$GITHUB_WORKSPACE/tests/smoke/forms.mjs" "$(which google-chrome)" http://127.0.0.1:3021
+          node "$GITHUB_WORKSPACE/tests/smoke/after.mjs" http://127.0.0.1:3021
+          kill %1
+      - name: RSC (ADR-0014) — dev com HMR
+        run: |
+          ./target/debug/oxact dev --app examples/rsc --port 3022 &
+          for i in $(seq 1 150); do curl -fs -o /dev/null http://127.0.0.1:3022/ && break; sleep 0.2; done
+          node tests/smoke/rsc.mjs "$(which google-chrome)" http://127.0.0.1:3022 dev
+          node tests/smoke/forms.mjs "$(which google-chrome)" http://127.0.0.1:3022
+          node tests/smoke/after.mjs http://127.0.0.1:3022
+          node tests/smoke/rsc-hmr.mjs "$(which google-chrome)" http://127.0.0.1:3022/ examples/rsc
+          kill %1
+      - name: WebSocket, cron e sessão (rotação, renovação, revogação)
+        run: node tests/smoke/realtime.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3480
+      - name: Restart sem downtime sob carga (zero falhas)
+        run: node tests/smoke/handoff.mjs "$PWD/target/debug/oxact" 3490 3
+      - name: WebSocket, cron e sessão no modo RSC
+        run: node tests/smoke/realtime.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3500 rsc
+      - name: Réplicas no mesmo Redis (tópicos, revogação e cron)
+        run: node tests/smoke/replicas.mjs "$PWD/target/debug/oxact" redis://127.0.0.1:6379 3510
+      - name: Migração do Next (codemod, build e navegador)
+        run: node tests/migrate/run.mjs "$PWD/target/debug/oxact" "$(which google-chrome)" 3530
+
+  bench:
+    name: Benchmark (orçamento)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: BENCH_ONLY="oxact next" BENCH_ASSERT=1 benchmarks/run.sh 32 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark
+          path: benchmarks/results/

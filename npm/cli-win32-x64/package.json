@@ -1,0 +1,20 @@
+{
+  "name": "@oxact/cli-win32-x64",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "Binário do oxact para win32/x64.",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin"
+  ],
+  "preferUnplugged": true
+}

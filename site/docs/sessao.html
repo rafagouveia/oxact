@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessão e login · Oxact Docs</title>
+<meta name="description" content="Login e logout com session.signIn e signOut, o cookie assinado pelo Rust, senhas com Argon2id e policies por papel.">
+<link rel="alternate" hreflang="en" href="../en/docs/sessao">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/sessao" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/sessao#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao" aria-current="page">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Páginas e dados</p>
+    <h1>Sessão e login</h1>
+    <p class="descricao">Login e logout com session.signIn e signOut, o cookie assinado pelo Rust, senhas com Argon2id e policies por papel.</p>
+    <article class="prosa">
+<p>Nesta página você vai montar um login com senha, mostrar quem está logado e restringir actions por papel. A sessão é um cookie assinado pelo Rust; o JS só pede para criar ou apagar.</p>
+<h2 id="como-a-sessao-funciona"><a class="ancora" href="#como-a-sessao-funciona" aria-label="Link para esta seção">#</a>Como a sessão funciona</h2>
+<ul><li>Uma action chama <code>session.signIn(usuario, dados)</code>. O Rust assina a sessão e devolve o cookie <code>rr_session</code>.</li><li>Em toda requisição, o Rust confere a assinatura antes de qualquer JS. Cookie adulterado, malformado ou vencido conta como &quot;sem sessão&quot;.</li><li>A página lê a sessão com <code>useSession()</code>; o loader e a action recebem <code>session</code> já verificada.</li></ul>
+<p>O cookie sai com <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Path=/</code> e, em produção, <code>Secure</code>. A assinatura é HMAC-SHA256 e a sessão vale 7 dias.</p>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Assinada, não criptografada</span></div><p>O usuário consegue ler o conteúdo do cookie, mas não alterá-lo. Guarde em <code>data</code> só o que ele pode ver: nome, papéis, id. Nunca senha, token ou dado de outra pessoa.</p></aside>
+<p>O cookie inteiro precisa caber em cerca de 3,8 KB. Uma sessão maior que isso faz a action falhar com erro interno.</p>
+<h2 id="o-segredo-oxactsecret"><a class="ancora" href="#o-segredo-oxactsecret" aria-label="Link para esta seção">#</a>O segredo: <code>OXACT_SECRET</code></h2>
+<p>A chave de assinatura vem de <code>OXACT_SECRET</code>, com pelo menos 32 caracteres.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>openssl rand <span class="tk-a">-base64</span> 48</code></pre></div>
+<p>Sem ela, o servidor gera uma chave aleatória a cada início e avisa no log: as sessões não sobrevivem a um restart. Com mais de uma réplica, todas precisam do mesmo segredo.</p>
+<p>Em produção o cookie exige HTTPS (<code>Secure</code>). Para testar o build em HTTP local, use <code>--insecure-cookies</code>. Em <code>npm run dev</code> o cookie já sai sem <code>Secure</code>.</p>
+<h2 id="login-com-senha"><a class="ancora" href="#login-com-senha" aria-label="Link para esta seção">#</a>Login com senha</h2>
+<p>Guarde o hash da senha, nunca a senha. <code>hashPassword</code> e <code>verifyPassword</code> usam Argon2id, calculado em Rust fora do event loop: o isolate segue atendendo outras requisições enquanto o hash é calculado. <code>verifyPassword</code> devolve <code>false</code> para senha errada ou hash malformado.</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-6-t0" aria-controls="abas-6-p0" aria-selected="true" data-valor="app/conta/actions.ts">app/conta/actions.ts</button><button type="button" role="tab" id="abas-6-t1" aria-controls="abas-6-p1" aria-selected="false" data-valor="app/conta/page.tsx">app/conta/page.tsx</button><button type="button" role="tab" id="abas-6-t2" aria-controls="abas-6-p2" aria-selected="false" data-valor="app/conta/cadastro.ts">app/conta/cadastro.ts</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-6-p0" aria-labelledby="abas-6-t0"><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+
+<span class="tk-k">import</span> { ActionError, action, verifyPassword } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">interface</span> Usuario {
+  id: string;
+  nome: string;
+  hash: string;
+  papel: string;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> entrar = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({
+      usuario: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">1</span>).<span class="tk-f">max</span>(<span class="tk-n">50</span>),
+      senha: z.<span class="tk-f">string</span>().<span class="tk-f">min</span>(<span class="tk-n">1</span>).<span class="tk-f">max</span>(<span class="tk-n">200</span>),
+    }),
+    policy: <span class="tk-s">&quot;public&quot;</span>,
+    rateLimit: { max: <span class="tk-n">5</span>, perSeconds: <span class="tk-n">60</span> }, <span class="tk-c">// freia força bruta</span>
+  },
+  <span class="tk-k">async</span> ({ usuario, senha }, { session }) =&gt; {
+    <span class="tk-k">const</span> [conta] = <span class="tk-k">await</span> db.sql&lt;Usuario&gt;<span class="tk-s">`select id, nome, hash, papel from usuarios where id = ${usuario}`</span>;
+    <span class="tk-k">if</span> (!conta || !(<span class="tk-k">await</span> <span class="tk-f">verifyPassword</span>(senha, conta.hash))) {
+      <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-f">ActionError</span>(<span class="tk-s">&quot;usuário ou senha inválidos&quot;</span>);
+    }
+    session.<span class="tk-f">signIn</span>(conta.id, { nome: conta.nome, roles: [conta.papel] });
+    <span class="tk-k">return</span> { nome: conta.nome };
+  },
+);
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> sair = <span class="tk-f">action</span>({ input: z.<span class="tk-f">object</span>({}), policy: <span class="tk-s">&quot;authenticated&quot;</span> }, (_input, { session }) =&gt; {
+  session.<span class="tk-f">signOut</span>();
+});</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-6-p1" aria-labelledby="abas-6-t1" hidden><pre><code class="lang-tsx"><span class="tk-k">import</span> { isActionError, useSession } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+<span class="tk-k">import</span> { <span class="tk-k">type</span> FormEvent, useState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+<span class="tk-k">import</span> { entrar, sair } <span class="tk-k">from</span> <span class="tk-s">&quot;./actions&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Conta</span>() {
+  <span class="tk-k">const</span> session = <span class="tk-f">useSession</span>();
+  <span class="tk-k">const</span> [erro, setErro] = useState&lt;string | <span class="tk-k">null</span><span class="tk-o">&gt;</span>(<span class="tk-k">null</span>);
+
+  <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">onSubmit</span>(event: FormEvent&lt;HTMLFormElement<span class="tk-o">&gt;</span>) {
+    event.<span class="tk-f">preventDefault</span>();
+    <span class="tk-f">setErro</span>(<span class="tk-k">null</span>);
+    <span class="tk-k">try</span> {
+      <span class="tk-k">await</span> <span class="tk-f">entrar</span>(<span class="tk-k">new</span> <span class="tk-f">FormData</span>(event.currentTarget));
+    } <span class="tk-k">catch</span> (e) {
+      <span class="tk-f">setErro</span>(<span class="tk-f">isActionError</span>(e) ? e.message : <span class="tk-s">&quot;erro inesperado&quot;</span>);
+    }
+  }
+
+  <span class="tk-k">if</span> (session) {
+    <span class="tk-k">return</span> (
+      <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>Olá, {<span class="tk-f">String</span>(session.data.nome ?? session.user)}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">onClick</span>={() =<span class="tk-o">&gt;</span> <span class="tk-f">sair</span>({})}<span class="tk-o">&gt;</span>Sair&lt;/button<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+    );
+  }
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">form</span> <span class="tk-a">onSubmit</span>={onSubmit}<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;usuario&quot;</span> <span class="tk-a">autoComplete</span>=<span class="tk-s">&quot;username&quot;</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;senha&quot;</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;password&quot;</span> <span class="tk-a">autoComplete</span>=<span class="tk-s">&quot;current-password&quot;</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;submit&quot;</span><span class="tk-o">&gt;</span>Entrar&lt;/button<span class="tk-o">&gt;</span>
+      {erro ? <span class="tk-o">&lt;</span><span class="tk-t">p</span> <span class="tk-a">role</span>=<span class="tk-s">&quot;alert&quot;</span><span class="tk-o">&gt;</span>{erro}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span> : <span class="tk-k">null</span>}
+    <span class="tk-o">&lt;/</span><span class="tk-t">form</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-6-p2" aria-labelledby="abas-6-t2" hidden><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+
+<span class="tk-k">import</span> { action, hashPassword } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> cadastrar = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({ usuario: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">3</span>).<span class="tk-f">max</span>(<span class="tk-n">50</span>), nome: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">1</span>).<span class="tk-f">max</span>(<span class="tk-n">80</span>), senha: z.<span class="tk-f">string</span>().<span class="tk-f">min</span>(<span class="tk-n">12</span>).<span class="tk-f">max</span>(<span class="tk-n">200</span>) }),
+    policy: { roles: [<span class="tk-s">&quot;admin&quot;</span>] },
+  },
+  <span class="tk-k">async</span> ({ usuario, nome, senha }) =&gt; {
+    <span class="tk-k">const</span> hash = <span class="tk-k">await</span> <span class="tk-f">hashPassword</span>(senha);
+    <span class="tk-k">await</span> db.sql<span class="tk-s">`insert into usuarios (id, nome, hash, papel) values (${usuario}, ${nome}, ${hash}, ${&quot;leitor&quot;})`</span>;
+  },
+);</code></pre></div></div>
+<p>Repare em três detalhes:</p>
+<ul><li><code>entrar</code> recebe o <code>FormData</code> direto. Os dois campos são strings, então o schema bate.</li><li>A mensagem de erro é a mesma para usuário inexistente e senha errada.</li><li>Depois de <code>signIn</code> ou <code>signOut</code>, <code>useSession()</code> muda sozinho e os dados da rota são recarregados. Não há reload da página.</li></ul>
+<h2 id="lendo-a-sessao"><a class="ancora" href="#lendo-a-sessao" aria-label="Link para esta seção">#</a>Lendo a sessão</h2>
+<div class="tabela"><table><thead><tr><th>Onde</th><th>Como</th><th>Valor</th></tr></thead><tbody><tr><td>Componente</td><td><code>useSession()</code> de <code>@oxact/client</code></td><td><code>{ user, data }</code> ou <code>null</code></td></tr><tr><td>Loader</td><td><code>({ session }: LoaderArgs)</code></td><td><code>{ user, data }</code> ou <code>null</code></td></tr><tr><td>Action</td><td><code>(input, { session })</code></td><td><code>session.user</code> (ou <code>null</code>), <code>session.data</code>, <code>signIn()</code>, <code>signOut()</code></td></tr></tbody></table></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/painel/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { <span class="tk-k">type</span> LoaderArgs, redirect } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>({ session }: LoaderArgs) {
+  <span class="tk-k">if</span> (!session) <span class="tk-f">redirect</span>(<span class="tk-s">&quot;/conta&quot;</span>);
+  <span class="tk-k">return</span> { nome: <span class="tk-f">String</span>(session.data.nome ?? session.user) };
+}
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> Data = Awaited&lt;ReturnType&lt;<span class="tk-k">typeof</span> loader&gt;&gt;;</code></pre></div>
+<p>Esconder um botão com <code>useSession()</code> é só interface. Quem garante o acesso é a policy da action e a checagem no loader.</p>
+<h2 id="policies-por-papel"><a class="ancora" href="#policies-por-papel" aria-label="Link para esta seção">#</a>Policies por papel</h2>
+<p>A policy <code>{ roles: [...] }</code> lê a lista <code>roles</code> em <code>session.data</code>. Basta pelo menos um dos papéis da lista.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts">session.<span class="tk-f">signIn</span>(<span class="tk-s">&quot;ana&quot;</span>, { nome: <span class="tk-s">&quot;Ana&quot;</span>, roles: [<span class="tk-s">&quot;admin&quot;</span>, <span class="tk-s">&quot;estoque&quot;</span>] });</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Policy</th><th>Sem sessão</th><th>Com sessão, sem o papel</th><th>Com o papel</th></tr></thead><tbody><tr><td><code>&quot;public&quot;</code></td><td>passa</td><td>passa</td><td>passa</td></tr><tr><td><code>&quot;authenticated&quot;</code></td><td>401</td><td>passa</td><td>passa</td></tr><tr><td><code>{ roles: [&quot;admin&quot;] }</code></td><td>401</td><td>403</td><td>passa</td></tr></tbody></table></div>
+<p>Os papéis ficam no cookie até o próximo <code>signIn</code>. Se você tirar um papel de alguém no banco, a sessão atual continua com ele até sair ou vencer. Para ações sensíveis, confira também no banco dentro do handler.</p>
+<h2 id="revogar-sessoes"><a class="ancora" href="#revogar-sessoes" aria-label="Link para esta seção">#</a>Revogar sessões</h2>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/conta/actions.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts">session.<span class="tk-f">revoke</span>();            <span class="tk-c">// só esta sessão, no servidor: uma cópia do cookie também morre</span>
+session.<span class="tk-f">revokeAll</span>();         <span class="tk-c">// todas as sessões do usuário, em todos os dispositivos</span>
+session.<span class="tk-f">revokeAll</span>(<span class="tk-s">&quot;bia&quot;</span>);    <span class="tk-c">// as de outro usuário (ex.: numa action de admin)</span>
+session.<span class="tk-f">revokeAll</span>(); session.<span class="tk-f">signIn</span>(<span class="tk-s">&quot;ana&quot;</span>);  <span class="tk-c">// &quot;sair dos outros dispositivos&quot;</span></code></pre></div>
+<p>Fora de uma action (route handler, cron), use <code>revokeAllSessions(usuário)</code> de <code>@oxact/server/actions</code>.</p>
+<p>Cada login ganha um <code>sid</code> e a hora de emissão. A lista de revogação guarda os <code>sid</code> revogados e, por usuário, um &quot;revogado antes de&quot;. Cada entrada só vale enquanto a sessão revogada ainda valeria. Cookie revogado vale como &quot;sem sessão&quot;, é apagado na resposta seguinte e derruba com 1008 um <a href="route-handlers#websocket">WebSocket</a> aberto com ele.</p>
+<p>Onde a lista fica depende do <a href="cache#entre-replicas-e-restarts">cache</a>: com o padrão (memória), só no processo, e ela passa para a instância nova num <a href="deploy#restart-sem-downtime">restart com undefined</a>, mas um restart comum a perde; com disco, ela sobrevive a restart; com Redis, ela vale na hora em todas as réplicas (pub/sub) e sobrevive a restart. A consulta é sempre em memória: cada réplica mantém uma cópia, preenchida no boot.</p>
+<h2 id="trocar-o-segredo-sem-derrubar-ninguem"><a class="ancora" href="#trocar-o-segredo-sem-derrubar-ninguem" aria-label="Link para esta seção">#</a>Trocar o segredo sem derrubar ninguém</h2>
+<p>O cookie leva o <code>kid</code>, um identificador derivado da chave que o assinou. Para rotacionar:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>env <span class="tk-n">OXACT_SECRET</span>=<span class="tk-s">&quot;&lt;novo&gt;&quot;</span> <span class="tk-n">OXACT_PREVIOUS_SECRETS</span>=<span class="tk-s">&quot;&lt;antigo&gt;&quot;</span> oxact start</code></pre></div>
+<p>A chave nova assina; as antigas (até 8, separadas por vírgula) só verificam. O cookie de uma chave antiga continua valendo e volta assinado pela nova na próxima resposta. Depois do prazo da sessão (<code>--session-max-age</code>), tire o segredo antigo: o que sobrou assinado por ele deixa de valer.</p>
+<h2 id="prazo-e-renovacao"><a class="ancora" href="#prazo-e-renovacao" aria-label="Link para esta seção">#</a>Prazo e renovação</h2>
+<div class="tabela"><table><thead><tr><th>Flag</th><th>Variável</th><th>Efeito</th></tr></thead><tbody><tr><td><code>--session-max-age &lt;s&gt;</code></td><td><code>OXACT_SESSION_MAX_AGE</code></td><td>Tempo de vida da sessão (padrão: 7 dias).</td></tr><tr><td><code>--session-sliding</code></td><td><code>OXACT_SESSION_SLIDING</code></td><td>Passou da metade da vida, o cookie volta com o prazo inteiro (mesmo <code>sid</code>).</td></tr></tbody></table></div>
+<p>Sem rotação, renovação nem revogação, o servidor nem lê o cookie fora do que já lia.</p>
+<h2 id="sessao-e-cache"><a class="ancora" href="#sessao-e-cache" aria-label="Link para esta seção">#</a>Sessão e cache</h2>
+<p>Quem tem sessão nunca recebe nem gera página do ISR, e o HTML sai com <code>cache-control: private, no-cache</code>. Para acelerar páginas de quem está logado, use <code>&lt;Cached&gt;</code> nos trechos que são iguais para todos. Veja <a href="cache">Cache e ISR</a>.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="actions"><span>Anterior</span><b>Actions e formulários</b></a><a class="prox" href="seguranca"><span>Próxima</span><b>Segurança</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/sessao.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#como-a-sessao-funciona">Como a sessão funciona</a></li><li class="n2"><a href="#o-segredo-oxactsecret">O segredo: OXACT_SECRET</a></li><li class="n2"><a href="#login-com-senha">Login com senha</a></li><li class="n2"><a href="#lendo-a-sessao">Lendo a sessão</a></li><li class="n2"><a href="#policies-por-papel">Policies por papel</a></li><li class="n2"><a href="#revogar-sessoes">Revogar sessões</a></li><li class="n2"><a href="#trocar-o-segredo-sem-derrubar-ninguem">Trocar o segredo sem derrubar ninguém</a></li><li class="n2"><a href="#prazo-e-renovacao">Prazo e renovação</a></li><li class="n2"><a href="#sessao-e-cache">Sessão e cache</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

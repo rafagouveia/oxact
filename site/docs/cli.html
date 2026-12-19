@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI · Oxact Docs</title>
+<meta name="description" content="Referência dos comandos dev, build e start e do executável do app, com todas as flags e padrões.">
+<link rel="alternate" hreflang="en" href="../en/docs/cli">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/cli" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/cli#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli" aria-current="page">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Referência</p>
+    <h1>CLI</h1>
+    <p class="descricao">Referência dos comandos dev, build e start e do executável do app, com todas as flags e padrões.</p>
+    <article class="prosa">
+<p>Esta página lista cada comando do Oxact, cada flag com o seu padrão e a variável de ambiente equivalente, quando existe.</p>
+<h2 id="comandos-do-projeto"><a class="ancora" href="#comandos-do-projeto" aria-label="Link para esta seção">#</a>Comandos do projeto</h2>
+<p>Use a <a href="instalacao">instalação pelo clone</a> para incluir <code>oxact</code> no PATH. Dentro do aplicativo, o template oferece estes scripts.</p>
+<div class="codigo abas-codigo" data-grupo="pm"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-16-t0" aria-controls="abas-16-p0" aria-selected="true" data-valor="npm">npm</button><button type="button" role="tab" id="abas-16-t1" aria-controls="abas-16-p1" aria-selected="false" data-valor="pnpm">pnpm</button><button type="button" role="tab" id="abas-16-t2" aria-controls="abas-16-p2" aria-selected="false" data-valor="yarn">yarn</button><button type="button" role="tab" id="abas-16-t3" aria-controls="abas-16-p3" aria-selected="false" data-valor="bun">bun</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-16-p0" aria-labelledby="abas-16-t0"><pre><code class="lang-bash"><span class="tk-p">$ </span>npm run dev
+<span class="tk-p">$ </span>npm run build
+<span class="tk-p">$ </span>npm run build:binary
+<span class="tk-p">$ </span>npm run start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-16-p1" aria-labelledby="abas-16-t1" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>pnpm dev
+<span class="tk-p">$ </span>pnpm build
+<span class="tk-p">$ </span>pnpm build:binary
+<span class="tk-p">$ </span>pnpm start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-16-p2" aria-labelledby="abas-16-t2" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>yarn dev
+<span class="tk-p">$ </span>yarn build
+<span class="tk-p">$ </span>yarn build:binary
+<span class="tk-p">$ </span>yarn start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-16-p3" aria-labelledby="abas-16-t3" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>bun run dev
+<span class="tk-p">$ </span>bun run build
+<span class="tk-p">$ </span>bun run build:binary
+<span class="tk-p">$ </span>bun run start</code></pre></div></div>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact <span class="tk-a">--help</span>
+<span class="tk-p">$ </span>oxact <span class="tk-a">--version</span>
+<span class="tk-p">$ </span>oxact build <span class="tk-a">--help</span></code></pre></div>
+<h2 id="dev"><a class="ancora" href="#dev" aria-label="Link para esta seção">#</a><code>dev</code></h2>
+<p>Servidor de desenvolvimento com HMR. Sobe o Vite como processo filho (para transformar os módulos e cuidar do navegador) e faz o SSR no V8 do próprio Oxact.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact dev
+<span class="tk-p">$ </span>oxact dev <span class="tk-a">--port</span> 4000 <span class="tk-a">--app</span> ./site</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Flag</th><th>Variável</th><th>Padrão</th><th>Para quê</th></tr></thead><tbody><tr><td><code>--app &lt;pasta&gt;</code></td><td>—</td><td><code>.</code></td><td>Pasta da aplicação (onde ficam <code>package.json</code> e <code>vite.config.ts</code>).</td></tr><tr><td><code>--port &lt;porta&gt;</code></td><td>—</td><td><code>3000</code></td><td>Porta HTTP.</td></tr><tr><td><code>--host &lt;ip&gt;</code></td><td>—</td><td><code>127.0.0.1</code></td><td>Interface de rede.</td></tr><tr><td><code>--vite-port &lt;porta&gt;</code></td><td>—</td><td>uma porta livre</td><td>Porta interna do Vite. Livre por padrão, para rodar vários projetos ao mesmo tempo.</td></tr><tr><td><code>--allow-net &lt;hosts&gt;</code></td><td><code>OXACT_ALLOW_NET</code></td><td>nenhum host</td><td>Hosts que o <code>fetch</code> do servidor pode acessar, separados por vírgula. <code>*</code> libera todos.</td></tr><tr><td><code>--secret &lt;segredo&gt;</code></td><td><code>OXACT_SECRET</code></td><td>chave aleatória</td><td>Segredo das sessões (32+ caracteres).</td></tr><tr><td><code>--database-url &lt;url&gt;</code></td><td><code>DATABASE_URL</code></td><td>nenhum</td><td><code>sqlite:arquivo.db</code>, <code>postgres://…</code> ou <code>mysql://…</code>.</td></tr><tr><td><code>--client-entry &lt;id&gt;</code></td><td>—</td><td><code>/@oxact/entry-client</code></td><td>Entry do cliente na raiz do Vite. Só para casos avançados.</td></tr><tr><td><code>--server-entry &lt;id&gt;</code></td><td>—</td><td><code>/@oxact/entry-server</code></td><td>Entry do servidor na raiz do Vite. Só para casos avançados.</td></tr></tbody></table></div>
+<p>Em dev:</p>
+<ul><li><code>PORT</code> e <code>HOST</code> não são lidos; use <code>--port</code> e <code>--host</code>;</li><li>há um isolate só, os cookies saem sem <code>Secure</code> e não há ISR nem cache de fragmento;</li><li>o Vite roda com <code>OXACT_JS_RUNTIME</code>, senão <code>node</code>, senão <code>bun</code>;</li><li>se o Vite encerrar, o <code>npm run dev</code> encerra junto;</li><li><code>/_oxact/mcp</code> é um servidor MCP para agentes, só de localhost (veja <a href="agentes">Agentes e MCP</a>).</li></ul>
+<h2 id="build"><a class="ancora" href="#build" aria-label="Link para esta seção">#</a><code>build</code></h2>
+<p>Build de produção. Roda <code>vite build</code> (cliente) e <code>vite build --ssr</code> (servidor), gera o snapshot do V8 e pré-comprime os arquivos do cliente com brotli e gzip. O resultado fica em <code>dist/</code>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact build
+<span class="tk-p">$ </span>oxact build <span class="tk-a">--binary</span> dist/app</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Flag</th><th>Padrão</th><th>Para quê</th></tr></thead><tbody><tr><td><code>--app &lt;pasta&gt;</code></td><td><code>.</code></td><td>Pasta da aplicação.</td></tr><tr><td><code>--binary &lt;arquivo&gt;</code></td><td>não gera</td><td>Grava também um executável com o app inteiro neste caminho (um arquivo, não uma pasta).</td></tr><tr><td><code>--skip-vite</code></td><td>desligado</td><td>Usa o <code>dist/</code> que já existe em vez de rodar o Vite. Refaz só o snapshot, a compressão e o executável.</td></tr><tr><td><code>--native</code></td><td>desligado</td><td>Experimental: empacota com o Rolldown embutido, sem Node. Exige um binário compilado com <code>--features native</code>. Não combina com <code>--skip-vite</code>.</td></tr><tr><td><code>--analyze</code></td><td>desligado</td><td>Tabela do peso de cada rota (JS, CSS, fontes, imagens) e <code>dist/analyze.html</code> com cada módulo. Veja <a href="so-o-necessario">Só o necessário</a>.</td></tr><tr><td><code>--strict-budgets</code></td><td>desligado</td><td>Rota acima do orçamento vira erro (<code>OXACT_STRICT_BUDGETS=1</code>).</td></tr><tr><td><code>--static &lt;pasta&gt;</code></td><td>não exporta</td><td>Exporta um site estático (como o <code>output: 'export'</code> do Next). Falha, com a lista, se alguma rota precisar de servidor. Não combina com <code>--binary</code>. Veja <a href="ssg#site-estatico-build-static">Páginas estáticas</a>.</td></tr></tbody></table></div>
+<p>Além de <code>--strict-budgets</code>, o <code>build</code> lê <code>OXACT_AUTO_HYDRATE=0</code> (desliga a detecção de página sem JS); <code>OXACT_JS_RUNTIME</code> escolhe o runtime do Vite. Ao final, o build pré-renderiza as rotas estáticas (<a href="ssg">SSG</a>) com <code>DATABASE_URL</code> e <code>OXACT_ALLOW_NET</code>, se definidos, e grava um resumo em <code>dist/build-report.json</code> (o MCP do dev o lê). O build também gera as variantes das imagens usadas com <code>&lt;Image&gt;</code> (veja <a href="imagens">Imagens</a>). Ao terminar, mostra um resumo:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">build
+  bundle de servidor      548.9 KB
+  snapshot do V8         3939.4 KB  (130 ms)
+  cliente                 236.9 KB → 69.3 KB em brotli (22 arquivos, 281 ms)
+  executável               88.5 MB  dist/app
+  pronto em 0.5 s</code></pre></div>
+<p>Esse é o exemplo <code>hello</code> do repositório com <code>--skip-vite</code>; os números variam com o app.</p>
+<p>O que fica em <code>dist/</code>:</p>
+<div class="tabela"><table><thead><tr><th>Caminho</th><th>Conteúdo</th></tr></thead><tbody><tr><td><code>dist/client/</code></td><td>Arquivos do navegador, com <code>.br</code> e <code>.gz</code> ao lado de cada um, e o manifest do Vite em <code>.vite/manifest.json</code></td></tr><tr><td><code>dist/server/entry.js</code></td><td>Bundle de servidor, num arquivo só e minificado</td></tr><tr><td><code>dist/server/snapshot.bin</code></td><td>Snapshot do V8 com o bundle já avaliado</td></tr></tbody></table></div>
+<h2 id="start"><a class="ancora" href="#start" aria-label="Link para esta seção">#</a><code>start</code></h2>
+<p>Serve um build de produção a partir da pasta <code>dist/</code>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact start
+<span class="tk-p">$ </span><span class="tk-n">PORT</span>=8080 oxact start <span class="tk-a">--dist</span> build/dist</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Flag</th><th>Variável</th><th>Padrão</th><th>Para quê</th></tr></thead><tbody><tr><td><code>--dist &lt;pasta&gt;</code></td><td>—</td><td><code>dist</code></td><td>Pasta gerada pelo <code>npm run build</code>.</td></tr><tr><td><code>--port &lt;porta&gt;</code></td><td><code>PORT</code></td><td><code>3000</code></td><td>Porta HTTP.</td></tr><tr><td><code>--host &lt;ip&gt;</code></td><td><code>HOST</code></td><td><code>127.0.0.1</code></td><td>Interface de rede. <code>0.0.0.0</code> em contêiner.</td></tr><tr><td><code>--workers &lt;n&gt;</code></td><td><code>OXACT_WORKERS</code></td><td>núcleos disponíveis</td><td>Quantidade de isolates V8.</td></tr><tr><td><code>--allow-net &lt;hosts&gt;</code></td><td><code>OXACT_ALLOW_NET</code></td><td>nenhum host</td><td>Hosts liberados para o <code>fetch</code> do servidor.</td></tr><tr><td><code>--secret &lt;segredo&gt;</code></td><td><code>OXACT_SECRET</code></td><td>chave aleatória</td><td>Segredo das sessões (32+ caracteres).</td></tr><tr><td><code>--insecure-cookies</code></td><td>—</td><td>desligado</td><td>Cookie de sessão sem <code>Secure</code>, só para HTTP sem TLS.</td></tr><tr><td><code>--database-url &lt;url&gt;</code></td><td><code>DATABASE_URL</code></td><td>nenhum</td><td>Banco.</td></tr><tr><td><code>--http &lt;modo&gt;</code></td><td><code>OXACT_HTTP</code></td><td><code>auto</code></td><td><code>auto</code>, <code>isolates</code> ou <code>shared</code>. Veja <a href="configuracao">Configuração</a>.</td></tr><tr><td><code>--trusted-proxies &lt;cidrs&gt;</code></td><td><code>OXACT_TRUSTED_PROXIES</code></td><td>nenhum</td><td>Proxies cujo <code>X-Forwarded-For</code> vale para o IP do cliente.</td></tr><tr><td><code>--rate-limit &lt;máx/s&gt;</code></td><td><code>OXACT_RATE_LIMIT</code></td><td>desligado</td><td>Rate limit por IP em todas as rotas (ex.: <code>300/60</code>).</td></tr><tr><td><code>--compression &lt;on|off&gt;</code></td><td><code>OXACT_COMPRESSION</code></td><td><code>on</code></td><td>Compressão do HTML renderizado.</td></tr><tr><td><code>--compression-min-bytes &lt;n&gt;</code></td><td><code>OXACT_COMPRESSION_MIN_BYTES</code></td><td><code>1024</code></td><td>Abaixo disso, resposta completa sai sem compressão.</td></tr><tr><td><code>--csp &lt;modo&gt;</code></td><td><code>OXACT_CSP</code></td><td><code>strict</code></td><td><code>strict</code>, <code>report-only</code> ou <code>off</code>. Veja <a href="seguranca#content-security-policy-com-nonce">Segurança</a>.</td></tr><tr><td><code>--csp-policy &lt;política&gt;</code></td><td><code>OXACT_CSP_POLICY</code></td><td>política padrão</td><td>CSP própria; <code>{nonce}</code> vira o nonce.</td></tr><tr><td><code>--frame-options &lt;modo&gt;</code></td><td><code>OXACT_FRAME_OPTIONS</code></td><td><code>sameorigin</code></td><td><code>sameorigin</code>, <code>deny</code> ou <code>off</code>.</td></tr><tr><td><code>--hsts &lt;segundos&gt;</code></td><td><code>OXACT_HSTS</code></td><td>desligado</td><td>Envia <code>Strict-Transport-Security</code>.</td></tr><tr><td><code>--access-log &lt;off|json&gt;</code></td><td><code>OXACT_ACCESS_LOG</code></td><td><code>off</code></td><td>Log de acesso em JSON. Veja <a href="observabilidade#log-de-acesso">Observabilidade</a>.</td></tr><tr><td><code>--cache-store &lt;store&gt;</code></td><td><code>OXACT_CACHE_STORE</code></td><td><code>memory</code></td><td><code>memory</code>, <code>redis</code> ou <code>disk</code>. Veja <a href="cache#entre-replicas-e-restarts">Cache</a>.</td></tr><tr><td><code>--redis-url &lt;url&gt;</code></td><td><code>REDIS_URL</code></td><td>nenhum</td><td>Redis do cache compartilhado.</td></tr><tr><td><code>--cache-dir &lt;pasta&gt;</code></td><td><code>OXACT_CACHE_DIR</code></td><td>nenhuma</td><td>Cache em disco: o ISR sobrevive ao restart.</td></tr><tr><td><code>--cache-max-memory &lt;bytes&gt;</code></td><td><code>OXACT_CACHE_MAX_MEMORY</code></td><td>256 MiB</td><td>Limite do cache em memória.</td></tr><tr><td><code>--previous-secrets &lt;lista&gt;</code></td><td><code>OXACT_PREVIOUS_SECRETS</code></td><td>nenhum</td><td>Segredos antigos (vírgula): só verificam sessões. Veja <a href="sessao#trocar-o-segredo-sem-derrubar-ninguem">Sessão</a>.</td></tr><tr><td><code>--session-max-age &lt;s&gt;</code></td><td><code>OXACT_SESSION_MAX_AGE</code></td><td>7 dias</td><td>Tempo de vida da sessão.</td></tr><tr><td><code>--session-sliding</code></td><td><code>OXACT_SESSION_SLIDING</code></td><td>desligado</td><td>Renova o cookie depois da metade da vida.</td></tr><tr><td><code>--handoff</code></td><td><code>OXACT_HANDOFF</code></td><td>desligado</td><td>Restart sem downtime: assume os sockets de quem está no ar. Veja <a href="deploy#restart-sem-downtime">Deploy</a>.</td></tr><tr><td><code>--handoff-socket &lt;caminho&gt;</code></td><td><code>OXACT_HANDOFF_SOCKET</code></td><td><code>$TMPDIR/oxact-&lt;porta&gt;.sock</code></td><td>Socket de controle do handoff.</td></tr><tr><td><code>--cron &lt;on|off&gt;</code></td><td><code>OXACT_CRON</code></td><td><code>on</code></td><td>Tarefas de <code>app/cron/</code>. Veja <a href="cron">Cron</a>.</td></tr><tr><td><code>--cron-lock &lt;pasta&gt;</code></td><td><code>OXACT_CRON_LOCK</code></td><td>nenhum</td><td>Com várias réplicas, cada horário roda numa só.</td></tr></tbody></table></div>
+<p>A flag vence a variável. Se <code>dist/server/snapshot.bin</code> existir, os isolates sobem dele.</p>
+<h2 id="migrate"><a class="ancora" href="#migrate" aria-label="Link para esta seção">#</a><code>migrate</code></h2>
+<p>Migra um app Next.js (App Router). Por padrão só mostra o diff e o relatório; nada é gravado. Veja <a href="migrar-do-next">Migrar do Next.js</a>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact migrate ../next-app <span class="tk-a">--link</span> <span class="tk-s">&quot;$PWD&quot;</span>
+<span class="tk-p">$ </span>oxact migrate ../next-app <span class="tk-a">--link</span> <span class="tk-s">&quot;$PWD&quot;</span> <span class="tk-a">--out</span> ../pilot</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Flag</th><th>Para quê</th></tr></thead><tbody><tr><td><code>--link &lt;clone&gt;</code></td><td>Usa dependências do clone com pnpm.</td></tr><tr><td><code>--recipe &lt;json&gt;</code></td><td>Aplica o contrato SSR revisado em cópia nova. Recusa <code>--write</code> e <code>--rsc</code>.</td></tr><tr><td><code>--write</code></td><td>Grava na própria pasta (e o relatório em <code>MIGRACAO.md</code>).</td></tr><tr><td><code>--out &lt;pasta&gt;</code></td><td>Copia o app para uma pasta nova e migra a cópia.</td></tr><tr><td><code>--rsc</code></td><td>Modo React Server Components: páginas <code>async</code> ficam como estão.</td></tr><tr><td><code>--json</code></td><td>Relatório em JSON (para CI).</td></tr><tr><td><code>--no-diff</code></td><td>Só o relatório.</td></tr></tbody></table></div>
+<p>Sai com código 1 se houver bloqueios. O codemod é o pacote <code>@oxact/migrate</code> e roda no Node; no binário, <code>OXACT_MIGRATE</code> aponta para o script.</p>
+<h2 id="executavel-do-app"><a class="ancora" href="#executavel-do-app" aria-label="Link para esta seção">#</a>Executável do app</h2>
+<p>O arquivo gerado por <code>npm run build -- --binary</code> é o servidor do app. Ele aceita as mesmas opções do <code>npm start</code>, menos <code>--dist</code> (o app está dentro do arquivo), e não tem subcomandos:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--help</span>
+<span class="tk-p">$ </span>./app <span class="tk-a">--version</span>
+<span class="tk-p">$ </span>env <span class="tk-n">HOST</span>=0.0.0.0 <span class="tk-n">OXACT_SECRET</span>=... <span class="tk-n">DATABASE_URL</span>=sqlite:app.db ./app
+<span class="tk-p">$ </span>./app <span class="tk-a">--port</span> 8080 <span class="tk-a">--workers</span> 2 <span class="tk-a">--insecure-cookies</span></code></pre></div>
+<h2 id="outras-variaveis"><a class="ancora" href="#outras-variaveis" aria-label="Link para esta seção">#</a>Outras variáveis</h2>
+<p>Valem para todos os comandos:</p>
+<div class="tabela"><table><thead><tr><th>Variável</th><th>Para quê</th></tr></thead><tbody><tr><td><code>RUST_LOG</code></td><td>Nível dos logs (padrão <code>info</code>). Veja <a href="depuracao">Depurar e diagnosticar</a>.</td></tr><tr><td><code>OXACT_V8_FLAGS</code></td><td>Flags extras do V8, para diagnóstico.</td></tr><tr><td><code>TOKIO_WORKER_THREADS</code></td><td>Threads do runtime de I/O.</td></tr><tr><td><code>OXACT_JS_RUNTIME</code></td><td>Executável que roda o Vite (<code>dev</code> e <code>build</code>).</td></tr><tr><td><code>OXACT_IMAGE_CACHE_DIR</code></td><td>Pasta de cache em disco das imagens geradas em runtime pelo otimizador (<code>dev</code>, <code>start</code> e o executável).</td></tr><tr><td><code>OXACT_BINARY</code></td><td>Só no pacote npm: caminho de um binário Oxact para usar no lugar do pré-compilado (útil para testar um build local do framework).</td></tr></tbody></table></div>
+<p>O wrapper do npm repassa <code>SIGINT</code>, <code>SIGTERM</code> e <code>SIGHUP</code> ao binário e sai com o mesmo código de saída. Plataformas sem binário pré-compilado recebem <code>Oxact: plataforma &lt;sistema&gt;-&lt;arquitetura&gt; ainda não tem binário pré-compilado.</code></p>
+<h2 id="criar-um-app"><a class="ancora" href="#criar-um-app" aria-label="Link para esta seção">#</a>Criar um app</h2>
+<p>Use o gerador do clone com <code>--local</code> ou <code>--link</code>. Veja <a href="instalacao">Instalação</a>.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="agentes"><span>Anterior</span><b>Agentes (MCP)</b></a><a class="prox" href="api"><span>Próxima</span><b>API</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/cli.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#comandos-do-projeto">Comandos do projeto</a></li><li class="n2"><a href="#dev">dev</a></li><li class="n2"><a href="#build">build</a></li><li class="n2"><a href="#start">start</a></li><li class="n2"><a href="#migrate">migrate</a></li><li class="n2"><a href="#executavel-do-app">Executável do app</a></li><li class="n2"><a href="#outras-variaveis">Outras variáveis</a></li><li class="n2"><a href="#criar-um-app">Criar um app</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

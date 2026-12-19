@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotas · Oxact Docs</title>
+<meta name="description" content="Como as pastas de app/ viram URLs, a prioridade entre rotas, layouts, estados de carregamento e erro, quem pode ver cada rota, navegação e metadados.">
+<link rel="alternate" hreflang="en" href="../en/docs/rotas">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/rotas" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/rotas#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas" aria-current="page">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Páginas e dados</p>
+    <h1>Rotas</h1>
+    <p class="descricao">Como as pastas de app/ viram URLs, a prioridade entre rotas, layouts, estados de carregamento e erro, quem pode ver cada rota, navegação e metadados.</p>
+    <article class="prosa">
+<p>Nesta página você aprende a criar rotas com pastas, capturar partes da URL, aninhar layouts, navegar sem recarregar e responder 404 ou redirecionar.</p>
+<h2 id="convencoes"><a class="ancora" href="#convencoes" aria-label="Link para esta seção">#</a>Convenções</h2>
+<p>Cada pasta de <code>app/</code> é um segmento da URL. A pasta vira rota quando tem um <code>page.tsx</code>.</p>
+<div class="tabela"><table><thead><tr><th>Arquivo</th><th>Papel</th></tr></thead><tbody><tr><td><code>page.tsx</code></td><td>A página. Recebe <code>{ params, searchParams, data }</code>.</td></tr><tr><td><code>layout.tsx</code></td><td>Envolve as páginas da pasta e das subpastas. Recebe <code>{ params, children }</code>. O da raiz renderiza <code>&lt;html&gt;</code>. Pode exportar <code>policy</code>.</td></tr><tr><td><code>page.server.ts</code></td><td>Só no servidor: <code>loader</code>, <code>cache</code>, <code>hydrate</code>, <code>policy</code>, <code>metadata</code> e <code>generateMetadata</code>.</td></tr><tr><td><code>route.ts</code></td><td><a href="route-handlers">Route handler</a>: <code>GET</code>, <code>POST</code>... com <code>Request</code> e <code>Response</code>.</td></tr><tr><td><code>loading.tsx</code></td><td>Fallback de Suspense da pasta.</td></tr><tr><td><code>error.tsx</code></td><td>Fronteira de erro da pasta, no SSR e no navegador. Recebe <code>{ error, reset }</code>.</td></tr><tr><td><code>not-found.tsx</code></td><td>Página 404. Só a da raiz é usada.</td></tr><tr><td><code>forbidden.tsx</code>, <code>unauthorized.tsx</code></td><td>Páginas 403 e 401. Só as da raiz.</td></tr><tr><td><code>global-error.tsx</code></td><td>Erro quando nem o layout raiz renderiza. Desenha <code>&lt;html&gt;</code>.</td></tr><tr><td><code>proxy.ts</code></td><td>Na raiz de <code>app/</code>: roda antes da rota (<a href="proxy">proxy</a>).</td></tr><tr><td><code>sitemap.ts</code>, <code>robots.ts</code>, <code>manifest.ts</code></td><td>Na raiz: <code>/sitemap.xml</code>, <code>/robots.txt</code> e <code>/manifest.webmanifest</code> (<a href="metadata#sitemap-robots-e-manifest">metadata</a>).</td></tr></tbody></table></div>
+<div class="tabela"><table><thead><tr><th>Pasta</th><th>URL</th><th><code>params</code></th></tr></thead><tbody><tr><td><code>tarefas/</code></td><td><code>/tarefas</code></td><td><code>{}</code></td></tr><tr><td><code>tarefas/[id]/</code></td><td><code>/tarefas/42</code></td><td><code>{ id: &quot;42&quot; }</code></td></tr><tr><td><code>docs/[...slug]/</code></td><td><code>/docs/a/b</code></td><td><code>{ slug: [&quot;a&quot;, &quot;b&quot;] }</code></td></tr><tr><td><code>docs/[[...slug]]/</code></td><td><code>/docs</code> e <code>/docs/a/b</code></td><td><code>{ slug: [] }</code> e <code>{ slug: [&quot;a&quot;, &quot;b&quot;] }</code></td></tr><tr><td><code>(marketing)/precos/</code></td><td><code>/precos</code></td><td><code>{}</code></td></tr><tr><td><code>_components/</code></td><td>não vira rota</td><td></td></tr></tbody></table></div>
+<p>A <a href="estrutura">estrutura do projeto</a> explica cada arquivo com mais detalhe.</p>
+<h2 id="teste-uma-url"><a class="ancora" href="#teste-uma-url" aria-label="Link para esta seção">#</a>Teste uma URL</h2>
+<p>Digite uma URL e veja qual <code>page.tsx</code> responde, os <code>params</code> e a cadeia de layouts.</p>
+<div data-widget="rotas"></div>
+<h2 id="rotas-dinamicas"><a class="ancora" href="#rotas-dinamicas" aria-label="Link para esta seção">#</a>Rotas dinâmicas</h2>
+<p>Uma pasta entre colchetes captura um segmento. O nome entre colchetes vira a chave em <code>params</code>, sempre como string:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/[id]/page.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> <span class="tk-k">type</span> { PageProps } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Tarefa</span>({ params, searchParams }: PageProps) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">h1</span><span class="tk-o">&gt;</span>Tarefa {params.id}<span class="tk-o">&lt;/</span><span class="tk-t">h1</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>Aba: {searchParams.<span class="tk-f">get</span>(<span class="tk-s">&quot;aba&quot;</span>) ?? <span class="tk-s">&quot;resumo&quot;</span>}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<p>O valor chega decodificado: <code>/tarefas/caf%C3%A9</code> dá <code>params.id = &quot;café&quot;</code>. O nome precisa ser um identificador JavaScript (<code>[id]</code>, <code>[slug]</code>, <code>[user_id]</code>). Para converter e validar o valor, faça isso no loader e chame <code>notFound()</code> se ele não servir.</p>
+<h2 id="catch-all"><a class="ancora" href="#catch-all" aria-label="Link para esta seção">#</a>Catch-all</h2>
+<p><code>[...nome]</code> captura um ou mais segmentos, como lista:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/docs/[...slug]/page.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> <span class="tk-k">type</span> { PageProps } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Docs</span>({ params }: PageProps) {
+  <span class="tk-k">const</span> slug = params.slug <span class="tk-k">as</span> string[];
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">h1</span><span class="tk-o">&gt;</span>Docs: {slug.<span class="tk-f">join</span>(<span class="tk-s">&quot; / &quot;</span>)}<span class="tk-o">&lt;/</span><span class="tk-t">h1</span><span class="tk-o">&gt;</span>;
+}</code></pre></div>
+<p><code>/docs/guia/rotas</code> dá <code>slug = [&quot;guia&quot;, &quot;rotas&quot;]</code>. <code>/docs</code> sozinho não casa. O catch-all precisa ser o último segmento: <code>app/[...slug]/editar/page.tsx</code> falha no build.</p>
+<h2 id="catch-all-opcional"><a class="ancora" href="#catch-all-opcional" aria-label="Link para esta seção">#</a>Catch-all opcional</h2>
+<p><code>[[...nome]]</code> também casa com zero segmentos. <code>/docs</code> dá <code>slug = []</code>.</p>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Não combine com uma página na mesma pasta</span></div><p><code>app/docs/page.tsx</code> e <code>app/docs/[[...slug]]/page.tsx</code> juntos é erro de build: o catch-all opcional também responde por <code>/docs</code>, e as duas rotas casariam a mesma URL. Escolha um dos dois. O mesmo vale para <code>[id]</code> e <code>[slug]</code> na mesma pasta, e para <code>page.tsx</code> e <code>route.ts</code> juntos.</p></aside>
+<h2 id="grupos"><a class="ancora" href="#grupos" aria-label="Link para esta seção">#</a>Grupos</h2>
+<p>Uma pasta entre parênteses organiza rotas sem entrar na URL. O uso comum é dar um layout próprio a um conjunto de páginas:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">app/
+├── layout.tsx
+├── (marketing)/
+│   ├── layout.tsx        # só para /precos e /contato
+│   ├── precos/page.tsx   # /precos
+│   └── contato/page.tsx  # /contato
+└── tarefas/page.tsx      # /tarefas, sem o layout de (marketing)</code></pre></div>
+<p>Duas rotas que resultam na mesma URL, como <code>(a)/precos</code> e <code>(b)/precos</code>, fazem o build falhar com &quot;rotas em conflito&quot;.</p>
+<h2 id="pastas-privadas"><a class="ancora" href="#pastas-privadas" aria-label="Link para esta seção">#</a>Pastas privadas</h2>
+<p>Pastas que começam com <code>_</code> não viram rota, mesmo que tenham um <code>page.tsx</code>. Use para componentes e código compartilhado: <code>_components/</code>, <code>_db/</code>, <code>_lib/</code>. Pastas que começam com <code>.</code> e <code>node_modules</code> também são ignoradas.</p>
+<p>Arquivos comuns podem ficar ao lado da página sem pasta privada: <code>app/tarefas/nova-tarefa.tsx</code> não vira rota, porque só os nomes especiais contam.</p>
+<h2 id="prioridade-entre-rotas"><a class="ancora" href="#prioridade-entre-rotas" aria-label="Link para esta seção">#</a>Prioridade entre rotas</h2>
+<p>Quando mais de uma rota casa com a URL, vence a mais específica. A comparação é feita segmento a segmento, da esquerda para a direita:</p>
+<ol><li>estático (<code>novo</code>)</li><li>dinâmico (<code>[id]</code>)</li><li>catch-all (<code>[...slug]</code>)</li><li>catch-all opcional (<code>[[...slug]]</code>)</li></ol>
+<p>O primeiro segmento diferente decide. Com estas rotas:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">app/loja/novo/page.tsx
+app/loja/[id]/page.tsx
+app/[categoria]/promo/page.tsx</code></pre></div>
+<div class="tabela"><table><thead><tr><th>URL</th><th>Rota</th><th>Por quê</th></tr></thead><tbody><tr><td><code>/loja/novo</code></td><td><code>loja/novo</code></td><td>No 2º segmento, estático vence dinâmico.</td></tr><tr><td><code>/loja/7</code></td><td><code>loja/[id]</code></td><td>Só ela casa.</td></tr><tr><td><code>/loja/promo</code></td><td><code>loja/[id]</code></td><td>No 1º segmento, <code>loja</code> (estático) vence <code>[categoria]</code>.</td></tr><tr><td><code>/roupas/promo</code></td><td><code>[categoria]/promo</code></td><td>Só ela casa.</td></tr></tbody></table></div>
+<p>Duas rotas com a mesma forma, como <code>app/[id]/page.tsx</code> e <code>app/[slug]/page.tsx</code>, fazem o build falhar com &quot;rotas em conflito&quot;. Uma barra no fim é ignorada: <code>/tarefas/</code> responde como <code>/tarefas</code>.</p>
+<h2 id="layouts-aninhados"><a class="ancora" href="#layouts-aninhados" aria-label="Link para esta seção">#</a>Layouts aninhados</h2>
+<p>Cada pasta pode ter um <code>layout.tsx</code>. Uma página fica dentro de todos os layouts do caminho, da raiz até a pasta dela:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">app/layout.tsx                  ← envolve tudo
+app/tarefas/layout.tsx          ← envolve /tarefas e /tarefas/[id]
+app/tarefas/[id]/page.tsx</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/layout.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { <span class="tk-k">type</span> LayoutProps, Link } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">TarefasLayout</span>({ children }: LayoutProps) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">section</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/tarefas&quot;</span><span class="tk-o">&gt;</span>Todas&lt;/Link<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>
+      {children}
+    <span class="tk-o">&lt;/</span><span class="tk-t">section</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<p>Todo layout recebe os <code>params</code> da rota. Só o layout raiz renderiza <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> e <code>&lt;body&gt;</code>.</p>
+<h2 id="carregamento-erro-e-404"><a class="ancora" href="#carregamento-erro-e-404" aria-label="Link para esta seção">#</a>Carregamento, erro e 404</h2>
+<p>Em cada pasta, a ordem é: layout, por fora; dentro dele, a fronteira do <code>error.tsx</code>; dentro dela, o <code>&lt;Suspense&gt;</code> do <code>loading.tsx</code>; dentro dele, o resto (subpastas e a página).</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">&lt;Layout&gt;
+  &lt;ErrorBoundary fallback={Error}&gt;
+    &lt;Suspense fallback={&lt;Loading /&gt;}&gt;
+      …subpastas e página</code></pre></div>
+<p>Consequências práticas:</p>
+<ul><li><code>loading.tsx</code> aparece enquanto algo abaixo dele suspende (por exemplo um componente com <code>use(promessa)</code>). No SSR, o fallback sai no primeiro pedaço do HTML e o conteúdo chega depois, no mesmo streaming. O loader termina antes da renderização, então ele não mostra o <code>loading.tsx</code>.</li><li><code>error.tsx</code> não pega erros do <code>layout.tsx</code> da mesma pasta. Para isso, use o <code>error.tsx</code> da pasta de cima.</li><li><code>error.tsx</code> vale também no SSR: um erro no loader ou fora de um <code>&lt;Suspense&gt;</code> responde <code>500</code> com o <code>error.tsx</code> mais próximo da página, dentro dos layouts de cima. Se ele também falhar, vale o de cima, depois o <code>global-error.tsx</code>. O navegador hidrata a mesma página, e <code>reset()</code> recarrega.</li><li>Em produção, <code>error.message</code> é genérico (<code>Internal Server Error</code>) e <code>error.digest</code> é o código que aparece no log do servidor; em dev, a mensagem é a real.</li><li><code>not-found.tsx</code> só vale na raiz. Aparece quando nenhuma rota casa ou quando algo chama <code>notFound()</code>, sempre com status <code>404</code>. <code>forbidden.tsx</code> e <code>unauthorized.tsx</code> funcionam igual, com <code>403</code> e <code>401</code>.</li><li>Sem esses arquivos, o framework mostra páginas neutras, em inglês. Para mudar o texto ou o idioma, crie o arquivo.</li></ul>
+<h2 id="navegacao"><a class="ancora" href="#navegacao" aria-label="Link para esta seção">#</a>Navegação</h2>
+<p><code>Link</code> é um <code>&lt;a&gt;</code> que navega sem recarregar a página:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { Link } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/tarefas/1&quot;</span><span class="tk-o">&gt;</span>Abrir&lt;/Link<span class="tk-o">&gt;</span>
+<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/entrar&quot;</span> replace<span class="tk-o">&gt;</span>Entrar&lt;/Link<span class="tk-o">&gt;</span>          {<span class="tk-c">/* substitui a entrada do histórico */</span>}
+<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/relatorio&quot;</span> <span class="tk-a">prefetch</span>={<span class="tk-k">false</span>}<span class="tk-o">&gt;</span>Relatório&lt;/Link<span class="tk-o">&gt;</span></code></pre></div>
+<ul><li>Ao passar o mouse ou focar, o <code>Link</code> já carrega os módulos da rota. Os dados não: eles só são buscados no clique.</li><li>Clique com Ctrl, Cmd, Shift ou Alt, <code>target</code> diferente de <code>_self</code>, <code>download</code> e links para outra origem seguem o comportamento normal do navegador.</li><li>Na navegação, o cliente carrega os módulos e os dados do loader e só então troca a URL e a tela. Depois rola para o topo, ou para o <code>#hash</code> da URL.</li><li>Se os dados falharem (status 500, por exemplo), o navegador carrega a URL inteira e o servidor responde.</li></ul>
+<p>Para navegar pelo código, use os hooks:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_components/busca.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { useParams, usePathname, useRouter, useSearchParams } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">Busca</span>() {
+  <span class="tk-k">const</span> router = <span class="tk-f">useRouter</span>();
+  <span class="tk-k">const</span> pathname = <span class="tk-f">usePathname</span>();           <span class="tk-c">// &quot;/tarefas&quot;</span>
+  <span class="tk-k">const</span> params = useParams&lt;{ id: string }<span class="tk-o">&gt;</span>();
+  <span class="tk-k">const</span> searchParams = <span class="tk-f">useSearchParams</span>();   <span class="tk-c">// URLSearchParams</span>
+
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">input</span>
+      <span class="tk-a">defaultValue</span>={searchParams.<span class="tk-f">get</span>(<span class="tk-s">&quot;q&quot;</span>) ?? <span class="tk-s">&quot;&quot;</span>}
+      <span class="tk-a">onChange</span>={(e) =<span class="tk-o">&gt;</span> router.<span class="tk-f">replace</span>(<span class="tk-s">`${pathname}?q=${encodeURIComponent(e.target.value)}`</span>)}
+    <span class="tk-o">/&gt;</span>
+  );
+}</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Método de <code>useRouter()</code></th><th>O que faz</th></tr></thead><tbody><tr><td><code>push(href)</code></td><td>Navega e empilha no histórico.</td></tr><tr><td><code>replace(href)</code></td><td>Navega e substitui a entrada atual.</td></tr><tr><td><code>back()</code></td><td>Volta uma entrada (<code>history.back()</code>).</td></tr><tr><td><code>prefetch(href)</code></td><td>Carrega os módulos da rota antes do clique.</td></tr><tr><td><code>refresh()</code></td><td>Busca de novo os dados da rota atual.</td></tr></tbody></table></div>
+<p>Depois de toda action bem-sucedida, o framework já chama o equivalente ao <code>refresh()</code>: os dados da página se atualizam sozinhos.</p>
+<h2 id="rotas-tipadas"><a class="ancora" href="#rotas-tipadas" aria-label="Link para esta seção">#</a>Rotas tipadas</h2>
+<p>O plugin do Vite gera <code>.oxact/routes.d.ts</code> com a união das rotas de <code>app/</code> e os parâmetros de cada uma. Com o arquivo no <code>tsconfig.json</code> (o <code>create-oxact</code> já inclui), um <code>href</code> errado vira erro do <code>tsc</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">tsconfig.json</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-json">{ <span class="tk-a">&quot;include&quot;</span>: [<span class="tk-s">&quot;app&quot;</span>, <span class="tk-s">&quot;vite.config.ts&quot;</span>, <span class="tk-s">&quot;.oxact/*.d.ts&quot;</span>] }</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="lang">tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/tarefas/1&quot;</span><span class="tk-o">&gt;</span>ok&lt;/Link<span class="tk-o">&gt;</span>
+<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/tarefa/1&quot;</span><span class="tk-o">&gt;</span>erro: não existe&lt;/Link<span class="tk-o">&gt;</span>        {<span class="tk-c">/* Type '&quot;/tarefa/1&quot;' is not assignable… */</span>}
+router.<span class="tk-f">push</span>(<span class="tk-s">`/tarefas/${id}?aba=historico`</span>);           <span class="tk-c">// ok: query e #hash são livres</span>
+<span class="tk-f">redirect</span>(<span class="tk-s">&quot;https://exemplo.com&quot;</span>);                       <span class="tk-c">// ok: endereço externo</span></code></pre></div>
+<ul><li>Valem para <code>Link href</code>, <code>router.push</code>/<code>replace</code>/<code>prefetch</code>, <code>redirect()</code> e <code>&lt;Form action&gt;</code>.</li><li><code>PageProps&lt;&quot;/tarefas/[id]&quot;&gt;</code> tipa <code>params</code> (<code>{ id: string }</code>; catch-all é <code>string[]</code>) e infere <code>data</code> do <code>loader</code> do <code>page.server.ts</code> da rota. <code>PageProps&lt;Dados&gt;</code> continua funcionando.</li><li><code>usePathname()</code> devolve uma rota do app, então `<code> </code>${usePathname()}?q=…<code> </code>` também é um destino válido.</li><li>Um destino montado em tempo de execução (vindo de uma API, por exemplo) passa por <code>href(&quot;/qualquer&quot;)</code>, de <code>@oxact/client</code>.</li><li>O arquivo é regravado no <code>npm run dev</code> quando uma rota é criada ou removida, e em todo build. Não o versione (o <code>create-oxact</code> já põe <code>.oxact/</code> no <code>.gitignore</code>). Para desligar: <code>oxact({ typedRoutes: false })</code>.</li></ul>
+<h2 id="notfound-forbidden-unauthorized-e-redirect"><a class="ancora" href="#notfound-forbidden-unauthorized-e-redirect" aria-label="Link para esta seção">#</a><code>notFound()</code>, <code>forbidden()</code>, <code>unauthorized()</code> e <code>redirect()</code></h2>
+<p>Interrompem a renderização. Funcionam na página, nos componentes dela, no loader e nos route handlers:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/[id]/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { <span class="tk-k">type</span> LoaderArgs, notFound, redirect } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>({ params, session }: LoaderArgs) {
+  <span class="tk-k">if</span> (!session) <span class="tk-f">redirect</span>(<span class="tk-s">&quot;/entrar&quot;</span>);
+  <span class="tk-k">const</span> id = <span class="tk-f">Number</span>(params.id);
+  <span class="tk-k">if</span> (!Number.<span class="tk-f">isInteger</span>(id)) <span class="tk-f">notFound</span>();
+  <span class="tk-k">return</span> { id };
+}</code></pre></div>
+<ul><li><code>notFound()</code> responde <code>404</code> com o <code>app/not-found.tsx</code>.</li><li><code>forbidden()</code> responde <code>403</code> com o <code>app/forbidden.tsx</code>; <code>unauthorized()</code>, <code>401</code> com o <code>app/unauthorized.tsx</code>.</li><li><code>redirect(url, status?)</code> responde <code>307</code> por padrão. Aceita <code>301</code>, <code>302</code>, <code>303</code>, <code>307</code> e <code>308</code>. Na navegação no cliente, o router vai para o destino.</li><li>Dentro de um <code>loading.tsx</code>, o status ainda sai certo se o sinal chegar antes do primeiro byte.</li></ul>
+<h2 id="quem-pode-ver-policy"><a class="ancora" href="#quem-pode-ver-policy" aria-label="Link para esta seção">#</a>Quem pode ver: <code>policy</code></h2>
+<p>Uma <code>policy</code> num layout protege a pasta inteira. Ela é checada <strong>no Rust, antes de qualquer JS da rota</strong>: o loader e a página nem rodam.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/admin/layout.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> <span class="tk-k">type</span> { RoutePolicy } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> policy: RoutePolicy = { <span class="tk-k">type</span>: <span class="tk-s">&quot;roles&quot;</span>, roles: [<span class="tk-s">&quot;admin&quot;</span>] };</code></pre></div>
+<ul><li>Sem sessão: <code>401</code> com o <code>unauthorized.tsx</code>. Com <code>redirect: &quot;/entrar&quot;</code> na policy, um <code>307</code> para lá.</li><li>Com sessão, mas sem o papel: <code>403</code> com o <code>forbidden.tsx</code>.</li><li>Os tipos são os das <a href="actions">actions</a>: <code>public</code>, <code>authenticated</code> e <code>roles</code>.</li><li>As policies se somam do layout raiz até a rota. Um <code>page.server.ts</code> ou um <code>route.ts</code> também pode exportar a sua.</li><li>Vale na carga, na navegação no cliente e nos route handlers da pasta.</li></ul>
+<h2 id="metadados"><a class="ancora" href="#metadados" aria-label="Link para esta seção">#</a>Metadados</h2>
+<p>Exporte <code>metadata</code> em <code>layout.tsx</code>, <code>page.tsx</code> ou <code>page.server.ts</code>, ou <code>generateMetadata</code> para calcular com os dados do loader:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/layout.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">export</span> <span class="tk-k">const</span> metadata = { title: { <span class="tk-k">default</span>: <span class="tk-s">&quot;Loja&quot;</span>, template: <span class="tk-s">&quot;%s · Loja&quot;</span> } };</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/page.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">export</span> <span class="tk-k">const</span> metadata = { title: <span class="tk-s">&quot;Tarefas&quot;</span>, description: <span class="tk-s">&quot;Suas tarefas.&quot;</span> };</code></pre></div>
+<p>O título da página vira <code>Tarefas · Loja</code>. Open Graph, canonical, ícones e o resto estão em <a href="metadata">metadata</a>.</p>
+<h2 id="pagina-sem-javascript"><a class="ancora" href="#pagina-sem-javascript" aria-label="Link para esta seção">#</a>Página sem JavaScript</h2>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/sobre/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> hydrate = <span class="tk-k">false</span>;</code></pre></div>
+<p>A página sai só com HTML e CSS, sem nenhum script. Os <code>Link</code> viram links comuns, com navegação normal do navegador. Serve para páginas de conteúdo e de marketing. Em <code>npm run dev</code> a página continua com JS, para o HMR funcionar; o efeito aparece no build.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="migrar-do-next"><span>Anterior</span><b>Migrar do Next.js</b></a><a class="prox" href="dados"><span>Próxima</span><b>Banco de dados</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/rotas.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#convencoes">Convenções</a></li><li class="n2"><a href="#teste-uma-url">Teste uma URL</a></li><li class="n2"><a href="#rotas-dinamicas">Rotas dinâmicas</a></li><li class="n2"><a href="#catch-all">Catch-all</a></li><li class="n2"><a href="#catch-all-opcional">Catch-all opcional</a></li><li class="n2"><a href="#grupos">Grupos</a></li><li class="n2"><a href="#pastas-privadas">Pastas privadas</a></li><li class="n2"><a href="#prioridade-entre-rotas">Prioridade entre rotas</a></li><li class="n2"><a href="#layouts-aninhados">Layouts aninhados</a></li><li class="n2"><a href="#carregamento-erro-e-404">Carregamento, erro e 404</a></li><li class="n2"><a href="#navegacao">Navegação</a></li><li class="n2"><a href="#rotas-tipadas">Rotas tipadas</a></li><li class="n2"><a href="#notfound-forbidden-unauthorized-e-redirect">notFound(), forbidden(), unauthorized() e redirect()</a></li><li class="n2"><a href="#quem-pode-ver-policy">Quem pode ver: policy</a></li><li class="n2"><a href="#metadados">Metadados</a></li><li class="n2"><a href="#pagina-sem-javascript">Página sem JavaScript</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

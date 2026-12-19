@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliotecas · Oxact Docs</title>
+<meta name="description" content="Quais bibliotecas e APIs rodam no servidor do Oxact e o que usar no lugar do que não roda.">
+<link rel="alternate" hreflang="en" href="../en/docs/compatibilidade">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/compatibilidade" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/compatibilidade#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade" aria-current="page">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Referência</p>
+    <h1>Bibliotecas</h1>
+    <p class="descricao">Quais bibliotecas e APIs rodam no servidor do Oxact e o que usar no lugar do que não roda.</p>
+    <article class="prosa">
+<p>Esta página responde &quot;essa biblioteca funciona aqui?&quot;. Ela traz a regra geral, a tabela do que já foi testado e as alternativas para o que não roda.</p>
+<h2 id="a-regra-geral"><a class="ancora" href="#a-regra-geral" aria-label="Link para esta seção">#</a>A regra geral</h2>
+<p>O código de servidor roda num V8 embutido, <strong>sem Node</strong>. O que existe são as APIs Web padronizadas pelo WinterTC (o mesmo conjunto que Cloudflare Workers, Deno e Vercel Edge oferecem): <code>fetch</code>, <code>Request</code>, <code>Response</code>, streams, <code>URL</code>, Web Crypto.</p>
+<aside class="destaque dica"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Regra prática</span></div><p>Se a biblioteca roda no Cloudflare Workers, ela tende a rodar aqui. Se ela pede <code>fs</code>, <code>net</code>, <code>child_process</code> ou um módulo nativo (<code>.node</code>), não roda.</p></aside>
+<p>No navegador nada muda: o código do cliente é React comum, empacotado pelo Vite.</p>
+<h2 id="apis-disponiveis-no-servidor"><a class="ancora" href="#apis-disponiveis-no-servidor" aria-label="Link para esta seção">#</a>APIs disponíveis no servidor</h2>
+<div class="tabela"><table><thead><tr><th>Grupo</th><th>Globais</th></tr></thead><tbody><tr><td>Rede</td><td><code>fetch</code>, <code>Request</code>, <code>Response</code>, <code>Headers</code>, <code>FormData</code> (o <code>fetch</code> só alcança os hosts de <code>OXACT_ALLOW_NET</code>)</td></tr><tr><td>Streams</td><td><code>ReadableStream</code>, <code>WritableStream</code>, <code>TransformStream</code> e afins</td></tr><tr><td>Texto e dados</td><td><code>TextEncoder</code>, <code>TextDecoder</code>, <code>TextEncoderStream</code>, <code>TextDecoderStream</code>, <code>atob</code>, <code>btoa</code>, <code>structuredClone</code>, <code>Blob</code>, <code>File</code></td></tr><tr><td>URL</td><td><code>URL</code>, <code>URLSearchParams</code></td></tr><tr><td>Criptografia</td><td><code>crypto.subtle</code>, <code>crypto.randomUUID()</code>, <code>crypto.getRandomValues()</code></td></tr><tr><td>Eventos e cancelamento</td><td><code>Event</code>, <code>EventTarget</code>, <code>CustomEvent</code>, <code>AbortController</code>, <code>AbortSignal</code>, <code>DOMException</code></td></tr><tr><td>Tempo</td><td><code>setTimeout</code>, <code>setInterval</code>, <code>clearTimeout</code>, <code>clearInterval</code>, <code>performance</code></td></tr><tr><td>Internacionalização</td><td><code>Intl</code> completo, com os dados ICU embutidos (pt-BR e os demais idiomas)</td></tr><tr><td>Outros</td><td><code>console</code> (saída no terminal do processo)</td></tr></tbody></table></div>
+<p>Não existem <code>process</code>, <code>Buffer</code>, <code>require</code>, <code>__dirname</code>, <code>setImmediate</code> nem <code>WebSocket</code>. A ausência é proposital: muitas bibliotecas detectam o Node por essas globais e trocariam para um caminho que não funciona aqui.</p>
+<h2 id="tabela-de-compatibilidade"><a class="ancora" href="#tabela-de-compatibilidade" aria-label="Link para esta seção">#</a>Tabela de compatibilidade</h2>
+<div class="tabela"><table><thead><tr><th>Ferramenta</th><th>Situação</th><th>Como usar</th></tr></thead><tbody><tr><td>React 19 (Suspense, <code>use</code>, transitions)</td><td>✅ testado</td><td>SSR em streaming e hidratação</td></tr><tr><td>Zod 4</td><td>✅ testado</td><td>schemas das actions</td></tr><tr><td>SQLite</td><td>✅ testado</td><td><code>DATABASE_URL=sqlite:</code></td></tr><tr><td>Postgres</td><td>✅ testado (camada Rust e ops)</td><td><code>DATABASE_URL=postgres://</code></td></tr><tr><td>MySQL / MariaDB</td><td>⚠️ compila, sem teste com servidor</td><td><code>DATABASE_URL=mysql://</code></td></tr><tr><td>Drizzle ORM</td><td>✅ testado (sqlite-proxy)</td><td><code>@oxact/server/drizzle</code></td></tr><tr><td>Kysely</td><td>✅ testado (SQLite, transações)</td><td><code>@oxact/server/kysely</code></td></tr><tr><td>Prisma</td><td>⏳ não suportado ainda</td><td>exige o query compiler em WASM no bundle</td></tr><tr><td>Tailwind v4, CSS Modules, CSS global</td><td>✅ testado (Tailwind com <code>@tailwindcss/vite</code>)</td><td>CSS no SSR em dev e produção, num <code>&lt;link&gt;</code> só</td></tr><tr><td>Bibliotecas de UI (shadcn/ui, Radix…)</td><td>✅ esperado</td><td>são React e CSS</td></tr><tr><td><code>fetch</code>, <code>Request</code>, <code>Response</code>, <code>Headers</code></td><td>✅ testado</td><td>liberar hosts em <code>OXACT_ALLOW_NET</code></td></tr><tr><td>Web Crypto (<code>crypto.subtle</code>, <code>randomUUID</code>)</td><td>✅ testado</td><td>global <code>crypto</code></td></tr><tr><td>SDKs com suporte a Workers (Stripe, OpenAI, Resend…)</td><td>⚠️ esperado</td><td>precisam do host liberado no <code>fetch</code></td></tr><tr><td><code>Intl</code> (pt-BR etc.)</td><td>✅ testado</td><td>dados ICU embutidos</td></tr><tr><td>APIs do Node (<code>fs</code>, <code>net</code>, <code>child_process</code>)</td><td>❌ por decisão</td><td>use as APIs do framework</td></tr><tr><td>Drivers JS de banco (<code>pg</code>, <code>postgres</code>, <code>mysql2</code>)</td><td>❌ por decisão</td><td>use <code>db</code> (driver em Rust)</td></tr><tr><td>Módulos nativos (<code>sharp</code>, <code>bcrypt</code>)</td><td>❌</td><td><code>hashPassword</code>/<code>verifyPassword</code> em Rust</td></tr></tbody></table></div>
+<p>✅ testado: há teste no repositório. ✅ esperado / ⚠️ esperado: segue a regra geral, sem teste próprio. ⚠️ compila: o código existe, sem teste contra um servidor real.</p>
+<h2 id="apis-do-next-js"><a class="ancora" href="#apis-do-next-js" aria-label="Link para esta seção">#</a>APIs do Next.js</h2>
+<p>Para migrar um app inteiro, rode <code>migrate &lt;pasta&gt;</code>: veja <a href="migrar-do-next">Migrar do Next.js</a>, com a tabela de cada API do <code>next/*</code>.</p>
+<div class="tabela"><table><thead><tr><th>API do Next</th><th>Situação</th><th>No Oxact</th></tr></thead><tbody><tr><td>Route handlers (<code>route.ts</code>)</td><td>✅ testado</td><td><a href="route-handlers">route handlers</a>, com streaming e SSE</td></tr><tr><td><code>next/headers</code> (<code>headers</code>, <code>cookies</code>, <code>connection</code>)</td><td>✅ testado</td><td><code>@oxact/server/headers</code>; no componente, só no SSR</td></tr><tr><td><code>middleware.ts</code> / <code>proxy.ts</code></td><td>✅ testado</td><td><a href="proxy">undefined</a> e <code>ProxyResponse</code>; não roda para arquivos estáticos</td></tr><tr><td><code>redirects</code>, <code>rewrites</code> e <code>headers</code> do <code>next.config</code></td><td>✅ testado</td><td><a href="configuracao#oxact-config-ts">undefined</a>, aplicado em Rust</td></tr><tr><td><code>metadata</code>, <code>generateMetadata</code>, <code>viewport</code></td><td>✅ testado</td><td><a href="metadata">metadata</a></td></tr><tr><td><code>sitemap.ts</code>, <code>robots.ts</code>, <code>manifest.ts</code></td><td>✅ testado</td><td>na raiz de <code>app/</code>, com cache</td></tr><tr><td><code>error.tsx</code>, <code>not-found.tsx</code>, <code>global-error.tsx</code></td><td>✅</td><td><code>error.tsx</code> também no SSR</td></tr><tr><td><code>forbidden()</code>, <code>unauthorized()</code></td><td>✅ testado</td><td>com <code>forbidden.tsx</code>/<code>unauthorized.tsx</code> e <code>policy</code> no Rust</td></tr><tr><td>React Server Components (<code>&quot;use client&quot;</code>, Server Components <code>async</code>)</td><td>✅ testado</td><td><a href="rsc">Server Components</a> com <code>rsc: true</code>, só no sentido servidor → cliente</td></tr><tr><td>Server Functions em Flight (<code>&quot;use server&quot;</code> inline, <code>&lt;form action&gt;</code> sem JS)</td><td>❌ por decisão</td><td><a href="actions">actions</a> em JSON, validadas em Rust</td></tr><tr><td>PPR / Cache Components</td><td>✅ testado</td><td><a href="ppr">undefined</a>: o shell sai do cache do Rust, os buracos rodam a cada requisição; não no modo RSC</td></tr><tr><td><code>&quot;use cache&quot;</code>, <code>cacheLife</code>, <code>cacheTag</code></td><td>✅ testado</td><td><a href="cache#use-cache">açúcar sobre undefined</a>; só funções do nível do módulo</td></tr><tr><td><code>unstable_cache</code>, <code>updateTag</code>, <code>refresh</code></td><td>❌ por decisão</td><td><a href="cache">undefined e undefined</a></td></tr><tr><td>Pré-renderização guiada por tráfego (TPR)</td><td>✅ testado</td><td><a href="ppr#aquecimento-pelo-trafego">undefined</a>, sem CDN</td></tr><tr><td><code>opengraph-image</code>, <code>icon.tsx</code> gerados</td><td>❌ ainda não</td><td></td></tr><tr><td><code>template.tsx</code></td><td>⚠️ pelo codemod</td><td>vira <code>layout.tsx</code> quando a pasta não tem um</td></tr><tr><td>Rotas paralelas e interceptadas</td><td>❌ ainda não</td><td></td></tr><tr><td><code>next/link</code>, <code>next/navigation</code>, <code>next/image</code>, <code>next/font</code>, <code>next/server</code>, <code>next/cache</code>...</td><td>✅ / ⚠️</td><td>a camada <code>@oxact/next</code> e o plugin <code>nextCompat()</code>: <a href="next-api">APIs do Next</a></td></tr></tbody></table></div>
+<h2 id="alternativas-para-o-que-nao-roda"><a class="ancora" href="#alternativas-para-o-que-nao-roda" aria-label="Link para esta seção">#</a>Alternativas para o que não roda</h2>
+<div class="tabela"><table><thead><tr><th>Você usaria</th><th>Use no Oxact</th></tr></thead><tbody><tr><td><code>pg</code>, <code>postgres</code>, <code>mysql2</code>, <code>better-sqlite3</code></td><td><a href="dados">undefined</a> de <code>@oxact/server/db</code>. Pool, TLS e credenciais ficam em Rust.</td></tr><tr><td>Prisma</td><td>Drizzle (<code>@oxact/server/drizzle</code>) ou Kysely (<code>@oxact/server/kysely</code>)</td></tr><tr><td><code>bcrypt</code>, <code>argon2</code> (nativos)</td><td><code>hashPassword</code> e <code>verifyPassword</code> de <code>@oxact/server/actions</code></td></tr><tr><td><code>crypto</code> do Node (<code>createHash</code>, <code>randomBytes</code>)</td><td><code>crypto.subtle.digest()</code>, <code>crypto.getRandomValues()</code></td></tr><tr><td><code>axios</code>, <code>node-fetch</code>, <code>got</code></td><td><code>fetch</code> global</td></tr><tr><td><code>Buffer</code></td><td><code>Uint8Array</code>, <code>TextEncoder</code>/<code>TextDecoder</code>, <code>atob</code>/<code>btoa</code></td></tr><tr><td><code>fs</code> para ler arquivos do projeto</td><td><code>import</code> de JSON ou com <code>?raw</code> (o Vite embute no bundle), ou guarde no banco</td></tr><tr><td><code>fs</code> para gravar arquivos</td><td>banco ou um serviço de armazenamento acessado por <code>fetch</code></td></tr><tr><td><code>process.env</code></td><td>não há em tempo de execução; veja abaixo</td></tr><tr><td>Redis como cache</td><td><a href="cache">undefined</a> de <code>@oxact/server/cache</code> (em memória, por processo)</td></tr><tr><td><code>cookie</code>, <code>express-session</code>, <code>iron-session</code></td><td>a <a href="sessao">sessão</a> do framework (<code>session.signIn</code>, <code>useSession</code>); para outros cookies, <code>cookies()</code> de <code>@oxact/server/headers</code></td></tr><tr><td><code>next/headers</code>, <code>NextResponse</code></td><td><code>@oxact/server/headers</code> e <code>ProxyResponse</code> de <code>@oxact/server/proxy</code> (ou <code>NextResponse</code> de <code>@oxact/next/server</code>)</td></tr><tr><td><code>sharp</code> (imagens)</td><td>gere as variantes no build ou use um serviço de imagens por <code>fetch</code></td></tr></tbody></table></div>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Variáveis de ambiente no código</span></div><p>O código do servidor não lê variáveis de ambiente em tempo de execução: não existe <code>process.env</code>. As variáveis da página <a href="configuracao">Configuração</a> configuram o framework. <code>process.env.NODE_ENV</code> é substituído por <code>&quot;production&quot;</code> no build.</p></aside>
+<h2 id="como-testar-uma-biblioteca"><a class="ancora" href="#como-testar-uma-biblioteca" aria-label="Link para esta seção">#</a>Como testar uma biblioteca</h2>
+<ol><li>Importe a biblioteca num <code>page.server.ts</code> ou numa action e chame a função que você vai usar.</li><li>Rode <code>npm run dev</code>. Se ela usa uma API do Node, o erro aparece no terminal (por exemplo, <code>process is not defined</code> ou <code>Buffer is not defined</code>).</li><li>Se ela faz chamadas de rede, libere o host em <code>OXACT_ALLOW_NET</code>.</li><li>Rode <code>npm run build</code>. Se ela faz algo no nível do módulo que precisa de rede, banco ou cache, o snapshot falha aqui. Veja <a href="depuracao">Depurar e diagnosticar</a>.</li></ol>
+<h2 id="plataformas"><a class="ancora" href="#plataformas" aria-label="Link para esta seção">#</a>Plataformas</h2>
+<p>O CLI tem binário pré-compilado para:</p>
+<ul><li>Linux x64 (glibc)</li><li>Linux arm64 (glibc)</li><li>macOS arm64</li></ul>
+<p>Testado de ponta a ponta em Linux x64. Para rodar o Vite no <code>dev</code> e no <code>build</code>, é preciso Node 24+ ou Bun.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="api"><span>Anterior</span><b>API</b></a><a class="prox" href="next-api"><span>Próxima</span><b>APIs do Next</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/compatibilidade.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#a-regra-geral">A regra geral</a></li><li class="n2"><a href="#apis-disponiveis-no-servidor">APIs disponíveis no servidor</a></li><li class="n2"><a href="#tabela-de-compatibilidade">Tabela de compatibilidade</a></li><li class="n2"><a href="#apis-do-next-js">APIs do Next.js</a></li><li class="n2"><a href="#alternativas-para-o-que-nao-roda">Alternativas para o que não roda</a></li><li class="n2"><a href="#como-testar-uma-biblioteca">Como testar uma biblioteca</a></li><li class="n2"><a href="#plataformas">Plataformas</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

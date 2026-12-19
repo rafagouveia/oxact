@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP APIs · Oxact Docs</title>
+<meta name="description" content="HTTP endpoints in route.ts with the Web Request and Response, streaming and SSE, with method, body, rate limit and CSRF checked in Rust.">
+<link rel="alternate" hreflang="pt" href="../../docs/route-handlers">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/route-handlers" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/route-handlers#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers" aria-current="page">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Pages and data</p>
+    <h1>HTTP APIs</h1>
+    <p class="descricao">HTTP endpoints in route.ts with the Web Request and Response, streaming and SSE, with method, body, rate limit and CSRF checked in Rust.</p>
+    <article class="prosa">
+<p>A <code>route.ts</code> in a folder of <code>app/</code> becomes an HTTP endpoint, as in Next. Use it for APIs, webhooks, OAuth and Server-Sent Events.</p>
+<h2 id="an-endpoint"><a class="ancora" href="#an-endpoint" aria-label="Link para esta seção">#</a>An endpoint</h2>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/api/eco/route.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { cookies, headers } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/headers&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">GET</span>(request: Request) {
+  <span class="tk-k">const</span> language = (<span class="tk-k">await</span> <span class="tk-f">headers</span>()).<span class="tk-f">get</span>(<span class="tk-s">&quot;accept-language&quot;</span>);
+  <span class="tk-k">return</span> Response.<span class="tk-f">json</span>({ q: <span class="tk-k">new</span> <span class="tk-f">URL</span>(request.url).searchParams.<span class="tk-f">get</span>(<span class="tk-s">&quot;q&quot;</span>), language });
+}
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">POST</span>(request: Request) {
+  <span class="tk-k">const</span> body = <span class="tk-k">await</span> request.<span class="tk-f">json</span>();
+  (<span class="tk-k">await</span> <span class="tk-f">cookies</span>()).<span class="tk-f">set</span>(<span class="tk-s">&quot;last&quot;</span>, <span class="tk-f">String</span>(body.id), { maxAge: <span class="tk-n">3600</span> });
+  <span class="tk-k">return</span> Response.<span class="tk-f">json</span>({ received: body }, { status: <span class="tk-n">201</span> });
+}</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>curl <span class="tk-a">-s</span> localhost:3000/api/eco?q=hi
+<span class="tk-saida">{&quot;q&quot;:&quot;hi&quot;,&quot;language&quot;:null}</span></code></pre></div>
+<ul><li>Each exported method (<code>GET</code>, <code>HEAD</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>OPTIONS</code>) receives the <code>Request</code> and a context with <code>params</code> (a promise, as in Next 15+). It returns a <code>Response</code>.</li><li><code>HEAD</code> uses <code>GET</code> when it doesn't exist. <code>OPTIONS</code> without a handler responds with <code>204</code> and the <code>Allow</code> header.</li><li>A method the file doesn't export responds with <code>405</code> and <code>Allow</code>, <strong>in Rust</strong>, without running JS.</li><li><code>page.tsx</code> and <code>route.ts</code> in the same folder is a build error.</li><li>Route handlers aren't part of the browser bundle.</li><li>Without <code>cache-control</code>, the response goes out with <code>no-store</code>.</li></ul>
+<h2 id="what-rust-checks-first"><a class="ancora" href="#what-rust-checks-first" aria-label="Link para esta seção">#</a>What Rust checks first</h2>
+<p>Nothing in <code>route.ts</code> runs until all of this passes:</p>
+<div class="tabela"><table><thead><tr><th>Check</th><th>Default</th><th>How to enable or change</th><th>Response</th></tr></thead><tbody><tr><td>Method</td><td>what the file exports</td><td>—</td><td><code>405</code></td></tr><tr><td>Policy of the layout and of the file</td><td>none</td><td><code>export const policy = { type: &quot;authenticated&quot; }</code></td><td><code>401</code>/<code>403</code></td></tr><tr><td>CSRF: same origin on <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code></td><td>off</td><td><code>export const csrf = true</code></td><td><code>403</code></td></tr><tr><td>Rate limit per IP</td><td>off</td><td><code>export const rateLimit = { max: 30, perSeconds: 60 }</code></td><td><code>429</code> with <code>Retry-After</code></td></tr><tr><td>Body size</td><td>1 MiB</td><td><code>export const bodyLimit = 5_000_000</code></td><td><code>413</code></td></tr><tr><td>Response duration</td><td>30 s</td><td><code>export const maxDuration = 3600</code> (up to 1 h)</td><td>connection closed</td></tr></tbody></table></div>
+<p>The rate limit IP only takes <code>X-Forwarded-For</code> from proxies listed in <code>trustedProxies</code>, in <a href="configuracao#oxact-config-ts">oxact.config.ts</a>. The defaults for every route handler live there too (<code>routeHandlers: { bodyLimit, rateLimit }</code>).</p>
+<h2 id="streaming-and-sse"><a class="ancora" href="#streaming-and-sse" aria-label="Link para esta seção">#</a>Streaming and SSE</h2>
+<p>The <code>Response</code> body goes out as the stream writes, with backpressure. Headers go out as soon as the handler returns the <code>Response</code>, without waiting for the first chunk:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/api/relogio/route.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> maxDuration = <span class="tk-n">600</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">GET</span>() {
+  <span class="tk-k">const</span> encoder = <span class="tk-k">new</span> <span class="tk-f">TextEncoder</span>();
+  <span class="tk-k">let</span> timer: ReturnType&lt;<span class="tk-k">typeof</span> setInterval&gt;;
+  <span class="tk-k">const</span> stream = <span class="tk-k">new</span> ReadableStream&lt;Uint8Array&gt;({
+    <span class="tk-f">start</span>(controller) {
+      timer = <span class="tk-f">setInterval</span>(() =&gt; controller.<span class="tk-f">enqueue</span>(encoder.<span class="tk-f">encode</span>(<span class="tk-s">`data: ${Date.now()}\n\n`</span>)), <span class="tk-n">1000</span>);
+    },
+    <span class="tk-f">cancel</span>() {
+      <span class="tk-f">clearInterval</span>(timer);
+    },
+  });
+  <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-f">Response</span>(stream, { headers: { <span class="tk-s">&quot;content-type&quot;</span>: <span class="tk-s">&quot;text/event-stream&quot;</span> } });
+}</code></pre></div>
+<p>When the client closes the connection (or <code>maxDuration</code> runs out), the stream is cancelled, <code>cancel()</code> runs and <code>request.signal</code> aborts.</p>
+<h2 id="cookies-and-headers"><a class="ancora" href="#cookies-and-headers" aria-label="Link para esta seção">#</a>Cookies and headers</h2>
+<ul><li><code>cookies().set(name, value, options)</code> and <code>cookies().delete(name)</code> set cookies. A <code>Set-Cookie</code> on the <code>Response</code> itself works too.</li><li>Both go through Rust, which builds the header: <code>HttpOnly</code> and <code>SameSite=Lax</code> by default, <code>Secure</code> like the session cookies, name, value and attributes validated (no injecting <code>; Domain=</code>), and the session cookie (<code>rr_session</code>) refused.</li><li>The handler picks the response headers: <code>content-type</code>, CORS, <code>etag</code>, <code>content-disposition</code>... The transport ones (<code>content-length</code>, <code>transfer-encoding</code>, <code>connection</code>) belong to the server.</li><li><code>headers()</code> returns the request headers without the session cookie.</li></ul>
+<h2 id="signals"><a class="ancora" href="#signals" aria-label="Link para esta seção">#</a>Signals</h2>
+<p><code>redirect()</code>, <code>notFound()</code>, <code>forbidden()</code> and <code>unauthorized()</code> work inside the handler and respond with <code>307</code>, <code>404</code>, <code>403</code> and <code>401</code>.</p>
+<h2 id="websocket"><a class="ancora" href="#websocket" aria-label="Link para esta seção">#</a>WebSocket</h2>
+<p>A <code>route.ts</code> that exports <code>WEBSOCKET</code> accepts WebSocket connections on the same URL. A plain <code>GET</code> still goes to the file's <code>GET</code>. Rust keeps the connections, the topics and <code>ws.data</code>; JS only runs on events. Design decisions are in <code>docs/adr/0016-websocket-cron-restart-e-sessao.md</code>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/api/chat/route.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { defineWebSocket, publish } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/websocket&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> policy = { <span class="tk-k">type</span>: <span class="tk-s">&quot;authenticated&quot;</span> } <span class="tk-k">as</span> <span class="tk-k">const</span>; <span class="tk-c">// applies to the upgrade</span>
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> WEBSOCKET = defineWebSocket&lt;{ name: string }&gt;({
+  <span class="tk-f">open</span>(ws) {
+    ws.data = { name: ws.session!.user }; <span class="tk-c">// kept in Rust between events</span>
+    ws.<span class="tk-f">subscribe</span>(<span class="tk-s">&quot;room&quot;</span>);
+  },
+  <span class="tk-f">message</span>(ws, message) {
+    <span class="tk-c">// a string, or a Uint8Array for binary messages</span>
+    ws.<span class="tk-f">publish</span>(<span class="tk-s">&quot;room&quot;</span>, <span class="tk-s">`${ws.data.name}: ${String(message)}`</span>); <span class="tk-c">// to the others</span>
+  },
+  <span class="tk-f">close</span>(ws, code) {
+    <span class="tk-f">publish</span>(<span class="tk-s">&quot;room&quot;</span>, <span class="tk-s">`${ws.data.name} left (${code})`</span>); <span class="tk-c">// to everyone</span>
+  },
+  <span class="tk-f">error</span>(ws, error) {
+    ws.<span class="tk-f">send</span>(<span class="tk-s">`error: ${(error as Error).message}`</span>); <span class="tk-c">// without error(), the connection closes with 1011</span>
+  },
+});</code></pre></div>
+<p>In the browser:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">const</span> ws = <span class="tk-k">new</span> <span class="tk-f">WebSocket</span>(<span class="tk-s">`${location.protocol === &quot;https:&quot; ? &quot;wss&quot; : &quot;ws&quot;}://${location.host}/api/chat`</span>);</code></pre></div>
+<h3 id="the-ws-object"><a class="ancora" href="#the-ws-object" aria-label="Link para esta seção">#</a>The <code>ws</code> object</h3>
+<div class="tabela"><table><thead><tr><th>Member</th><th>What it does</th></tr></thead><tbody><tr><td><code>ws.id</code></td><td>Connection id within the process</td></tr><tr><td><code>ws.url</code>, <code>ws.params</code></td><td>The upgrade URL and the route params</td></tr><tr><td><code>ws.session</code></td><td>The session when the connection opened</td></tr><tr><td><code>ws.protocol</code></td><td>The chosen subprotocol (<code>protocols</code>)</td></tr><tr><td><code>ws.data</code></td><td>Connection state: JSON up to 64 KiB, kept in Rust</td></tr><tr><td><code>ws.send(data)</code></td><td><code>false</code> if the connection is closed or its outgoing queue overflowed</td></tr><tr><td><code>ws.close(code?, reason?)</code></td><td>Closes the connection</td></tr><tr><td><code>ws.subscribe(topic)</code> / <code>ws.unsubscribe(topic)</code></td><td>Joins or leaves a topic</td></tr><tr><td><code>ws.publish(topic, data)</code></td><td>Sends to the other subscribers of the topic</td></tr></tbody></table></div>
+<p>Outside an event, <code>publish(topic, data)</code> and <code>subscribers(topic)</code>, from the same module, work in any server code: a route handler, an action or a cron task.</p>
+<h3 id="isolates"><a class="ancora" href="#isolates" aria-label="Link para esta seção">#</a>Isolates</h3>
+<p><strong>Any isolate serves any connection.</strong> So keep state in <code>ws.data</code> or in topics, never in a module variable: an isolate can be recreated, and in dev the module changes on every HMR.</p>
+<p>A connection's messages reach JS <strong>in order, one at a time</strong>. Each event has a deadline (<code>timeout</code>, 10 s by default); going past it closes the connection with 1011.</p>
+<h3 id="security-and-limits-in-rust"><a class="ancora" href="#security-and-limits-in-rust" aria-label="Link para esta seção">#</a>Security and limits (in Rust)</h3>
+<p><strong>Before the upgrade:</strong></p>
+<ul><li>a valid handshake;</li><li>the <strong>origin</strong>, which must be your own or one listed in <code>origins</code>, against cross-site WebSocket hijacking. Clients without <code>Origin</code> (not browsers) pass;</li><li>the route's <strong>policy</strong> (401 or 403);</li><li>the route's <code>rateLimit</code>, which applies to connections per IP (429);</li><li><code>maxConnectionsPerIp</code> (429) and <code>maxConnections</code> (503).</li></ul>
+<p><strong>After the upgrade:</strong></p>
+<div class="tabela"><table><thead><tr><th>Situation</th><th>Close</th></tr></thead><tbody><tr><td>Message or frame larger than <code>maxPayload</code></td><td>1009</td></tr><tr><td>More messages than <code>messageRateLimit</code></td><td>1008</td></tr><tr><td>Session revoked or expired (checked on every message)</td><td>1008</td></tr><tr><td>Outgoing queue above <code>backpressureLimit</code> (slow client)</td><td>1013</td></tr><tr><td>Nothing from the client for <code>idleTimeout</code> (the server sends pings)</td><td>1000</td></tr><tr><td>The server shutting down (SIGTERM or <code>--handoff</code>)</td><td>1001</td></tr></tbody></table></div>
+<div class="tabela"><table><thead><tr><th>Option</th><th>Default</th></tr></thead><tbody><tr><td><code>maxPayload</code></td><td>64 KiB</td></tr><tr><td><code>messageRateLimit</code></td><td>100 per second (<code>false</code> turns it off)</td></tr><tr><td><code>idleTimeout</code></td><td>120 s</td></tr><tr><td><code>timeout</code></td><td>10 s per event</td></tr><tr><td><code>maxConnectionsPerIp</code></td><td>128</td></tr><tr><td><code>maxConnections</code></td><td>10,000 (per route, per process)</td></tr><tr><td><code>backpressureLimit</code></td><td>1 MiB</td></tr><tr><td><code>origins</code></td><td>only your own origin (<code>&quot;*&quot;</code> allows any)</td></tr><tr><td><code>protocols</code></td><td>none</td></tr></tbody></table></div>
+<h3 id="i18n-and-draft-mode"><a class="ancora" href="#i18n-and-draft-mode" aria-label="Link para esta seção">#</a>i18n and draft mode</h3>
+<p>A <code>route.ts</code> with <code>WEBSOCKET</code> inside <code>app/[lang]/</code> goes through the same locale negotiation as pages, and through <code>app/proxy.ts</code> with the locale already decided. One difference: where a page would get a <code>307</code> (for example, <code>/pt/chat</code> when <code>pt</code> is the default), the upgrade goes straight to the route, because WebSocket clients don't follow redirects. In <code>open</code>, <code>getLocale()</code> and <code>draftMode().isEnabled</code> work as in a route handler. Internal headers sent by a client (<code>x-oxact-locale</code>, <code>x-oxact-draft</code>) are dropped first.</p>
+<h3 id="shutdown"><a class="ancora" href="#shutdown" aria-label="Link para esta seção">#</a>Shutdown</h3>
+<p>On SIGTERM (or when a new instance takes over with <code>--handoff</code>), every connection gets close 1001. The JS <code>close</code> handler runs, and the process waits up to 5 s before exiting.</p>
+<h3 id="current-limits"><a class="ancora" href="#current-limits" aria-label="Link para esta seção">#</a>Current limits</h3>
+<ul><li><strong>Topics cross replicas only with Redis.</strong> With the <a href="cache#across-replicas-and-restarts">Redis cache</a>, <code>publish</code> also reaches connections on the other replicas (pub/sub). The number it returns and <code>subscribers()</code> count only this process's connections. Without Redis, topics work within the process.</li><li><strong>Headers only on open.</strong> <code>headers()</code> and <code>cookies()</code> work in <code>open</code>, with the upgrade request's headers. They don't work in messages.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="seguranca"><span>Previous</span><b>Security</b></a><a class="prox" href="estilos"><span>Next</span><b>Styles</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/route-handlers.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#an-endpoint">An endpoint</a></li><li class="n2"><a href="#what-rust-checks-first">What Rust checks first</a></li><li class="n2"><a href="#streaming-and-sse">Streaming and SSE</a></li><li class="n2"><a href="#cookies-and-headers">Cookies and headers</a></li><li class="n2"><a href="#signals">Signals</a></li><li class="n2"><a href="#websocket">WebSocket</a></li><li class="n3"><a href="#the-ws-object">The ws object</a></li><li class="n3"><a href="#isolates">Isolates</a></li><li class="n3"><a href="#security-and-limits-in-rust">Security and limits (in Rust)</a></li><li class="n3"><a href="#i18n-and-draft-mode">i18n and draft mode</a></li><li class="n3"><a href="#shutdown">Shutdown</a></li><li class="n3"><a href="#current-limits">Current limits</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

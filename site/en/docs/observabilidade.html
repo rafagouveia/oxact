@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observability · Oxact Docs</title>
+<meta name="description" content="OpenTelemetry traces generated in Rust, a JSON access log, and work after the response with after().">
+<link rel="alternate" hreflang="pt" href="../../docs/observabilidade">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/observabilidade" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/observabilidade#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade" aria-current="page">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Production</p>
+    <h1>Observability</h1>
+    <p class="descricao">OpenTelemetry traces generated in Rust, a JSON access log, and work after the response with after().</p>
+    <article class="prosa">
+<p>On this page you will turn on OpenTelemetry traces, write an access log, and schedule work for after the response. Spans are created in Rust: the app installs no SDK.</p>
+<h2 id="turn-on-opentelemetry"><a class="ancora" href="#turn-on-opentelemetry" aria-label="Link para esta seção">#</a>Turn on OpenTelemetry</h2>
+<p>Point it at an OTLP/HTTP collector (OpenTelemetry Collector, Jaeger, Tempo, Honeycomb…):</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span><span class="tk-n">OTEL_EXPORTER_OTLP_ENDPOINT</span>=http://otel-collector:4318 <span class="tk-n">OTEL_SERVICE_NAME</span>=shop ./app</code></pre></div>
+<p>Or in the config. The <code>OTEL_*</code> variables win:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">oxact.config.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { defineConfig } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/vite&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineConfig</span>({
+  telemetry: {
+    endpoint: <span class="tk-s">&quot;http://otel-collector:4318&quot;</span>,
+    serviceName: <span class="tk-s">&quot;shop&quot;</span>,
+    headers: { <span class="tk-s">&quot;x-honeycomb-team&quot;</span>: process.env.HONEYCOMB_KEY ?? <span class="tk-s">&quot;&quot;</span> },
+    sampleRate: <span class="tk-n">0.1</span>,
+  },
+});</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td><td>Turns it on and sets the collector base (<code>/v1/traces</code> is appended).</td></tr><tr><td><code>OTEL_EXPORTER_OTLP_TRACES_ENDPOINT</code></td><td>Full URL for traces only.</td></tr><tr><td><code>OTEL_EXPORTER_OTLP_HEADERS</code></td><td><code>key=value,key2=value2</code>.</td></tr><tr><td><code>OTEL_SERVICE_NAME</code></td><td><code>service.name</code> (default Oxact).</td></tr><tr><td><code>OTEL_TRACES_SAMPLER_ARG</code></td><td>Sampled fraction, from 0 to 1.</td></tr><tr><td><code>OTEL_SDK_DISABLED=true</code></td><td>Turns it off, even with an endpoint.</td></tr></tbody></table></div>
+<p>The protocol is HTTP with protobuf; gRPC is not included. With a <code>traceparent</code> on the request, the caller's sampling decision wins. Spans are sent in batches, and whatever is left is flushed on shutdown.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Cost</span></div><p>When off, every point that would create a span reads a flag and moves on. The numbers are in the <a href="desempenho">performance guide</a>.</p></aside>
+<h2 id="the-spans"><a class="ancora" href="#the-spans" aria-label="Link para esta seção">#</a>The spans</h2>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">GET /tasks/[id]             request (server)
+├─ proxy proxy              app/proxy.ts
+├─ render                   SSR in the isolate (render rsc: Flight + HTML)
+│  ├─ SELECT postgresql     each db query (client)
+│  ├─ cache.get             shared cache
+│  ├─ GET                   outgoing fetch (client, carries the traceparent)
+│  └─ after                 the after() callbacks
+POST
+└─ action saveTask
+   ├─ security.csrf · security.policy · security.rate_limit · security.schema …
+   └─ js action saveTask
+GET /_oxact/rsc/tasks/[id]
+└─ rsc /tasks/[id]
+   └─ render flight         navigation in RSC mode
+GET /api/echo
+└─ route handler /api/echo
+   └─ handler
+GET /api/chat               WebSocket upgrade (server)
+└─ ws.upgrade api/chat      gate before the 101 (accepted or refused)
+ws.open · ws.message · ws.close /api/chat   one per event (root)
+└─ js oxact:ws
+cron clean-uploads          one run (root: ok, failed or timeout)
+└─ js oxact:cron
+handoff.take_over 0.0.0.0:3000   --handoff (inherited or fresh); handoff.drain on the old one</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Span</th><th>Main attributes</th></tr></thead><tbody><tr><td>Request</td><td><code>http.request.method</code>, <code>http.route</code>, <code>http.response.status_code</code>, <code>url.path</code>, <code>client.address</code> (real IP through trusted proxies), <code>user_agent.original</code>, <code>oxact.cache</code> (<code>HIT</code>, <code>STALE</code>, <code>MISS</code>), <code>oxact.ssr.first_byte_ms</code>; with i18n, <code>oxact.locale</code>, <code>oxact.i18n.outcome</code> (<code>pass</code>, <code>redirect</code>, <code>rewrite</code>), <code>oxact.i18n.source</code> (<code>cookie</code>, <code>accept-language</code>, <code>domain</code>, <code>path</code>, <code>default</code>, <code>plain</code>) and <code>oxact.i18n.location</code>; in preview, <code>oxact.draft = true</code></td></tr><tr><td>Database</td><td><code>db.system.name</code>, <code>db.operation.name</code>, <code>db.query.text</code> (parameterized SQL, no values)</td></tr><tr><td>Cache</td><td><code>oxact.cache.operation</code>, <code>oxact.cache.key</code>, <code>oxact.cache.hit</code></td></tr><tr><td><code>fetch</code></td><td><code>http.request.method</code>, <code>url.full</code> (no query or credentials), <code>server.address</code>, <code>http.response.status_code</code></td></tr><tr><td>Action step</td><td><code>oxact.gate</code>, <code>oxact.gate.outcome</code> (<code>pass</code> or <code>deny</code>)</td></tr></tbody></table></div>
+<p>The request span lasts until the last byte, streaming included. The incoming <code>traceparent</code> becomes its parent, and every server <code>fetch</code> passes the <code>traceparent</code> along.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>No AsyncLocalStorage</span></div><p>The isolate keeps the request id in V8's native async context, which follows <code>await</code>. The <code>db</code>, <code>cache</code> and <code>fetch</code> wrappers hand that id to Rust, which opens and closes the span.</p></aside>
+<h2 id="access-log"><a class="ancora" href="#access-log" aria-label="Link para esta seção">#</a>Access log</h2>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--access-log</span> json
+<span class="tk-saida">{&quot;ts&quot;:&quot;2026-11-21T20:43:47.259Z&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/&quot;,&quot;query&quot;:null,&quot;status&quot;:200,&quot;ms&quot;:3.17,&quot;bytes&quot;:2849,&quot;ip&quot;:&quot;203.0.113.7&quot;,&quot;ua&quot;:&quot;curl/8.18.0&quot;,&quot;cache&quot;:&quot;HIT&quot;,&quot;trace_id&quot;:&quot;21adc1bf…&quot;}</span></code></pre></div>
+<p>One line per request on standard output, written in batches by a separate thread. Server logs go to the same output as plain text; access lines are JSON objects. <code>ip</code> comes from the <a href="seguranca#client-ip-behind-a-proxy">trusted proxies</a>; <code>ms</code> runs until the last byte; <code>trace_id</code> shows up with OpenTelemetry on. <code>OXACT_ACCESS_LOG=json</code> works too.</p>
+<h2 id="after"><a class="ancora" href="#after" aria-label="Link para esta seção">#</a><code>after()</code></h2>
+<p>Schedules work for after the response has been fully sent:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/products/[id]/page.server.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { after } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/after&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>({ params }) {
+  <span class="tk-k">const</span> product = <span class="tk-k">await</span> <span class="tk-f">find</span>(params.id);
+  <span class="tk-f">after</span>(() =&gt; <span class="tk-f">recordVisit</span>(params.id));
+  <span class="tk-k">return</span> product;
+}</code></pre></div>
+<ul><li>Works in the page, the loader, <code>generateMetadata</code>, actions, route handlers and the proxy. Outside a request, it throws.</li><li>In pages and route handlers it runs after the last byte (or when the client disconnects). In actions and the proxy, as soon as the JS has answered.</li><li>Each batch gets 10 s; past that, the isolate stops waiting for it. Synchronous JS stays under the CPU watchdog.</li><li>Errors go to the log and to the <code>after</code> span, never to the response.</li><li><code>headers()</code> and <code>cookies()</code> keep working inside the callback wherever they already did. Calling <code>after</code> doesn't take the page out of ISR.</li></ul>
+<h2 id="not-there-yet"><a class="ancora" href="#not-there-yet" aria-label="Link para esta seção">#</a>Not there yet</h2>
+<ul><li><code>instrumentation.ts</code> (<code>register()</code> and <code>onRequestError</code>).</li><li>App-created spans with <code>@opentelemetry/api</code>.</li><li>Metrics and logs over OTLP, and the gRPC transport.</li><li>In <code>npm run dev</code>, the <code>telemetry</code> config section: use the environment variables.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="deploy"><span>Previous</span><b>Deploy</b></a><a class="prox" href="depuracao"><span>Next</span><b>Debugging</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/observabilidade.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#turn-on-opentelemetry">Turn on OpenTelemetry</a></li><li class="n2"><a href="#the-spans">The spans</a></li><li class="n2"><a href="#access-log">Access log</a></li><li class="n2"><a href="#after">after()</a></li><li class="n2"><a href="#not-there-yet">Not there yet</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

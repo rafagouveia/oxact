@@ -1,0 +1,38 @@
+[package]
+name = "oxact-cli"
+description = "CLI do framework: dev, build e start."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "oxact"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+mimalloc.workspace = true
+oxact-assets.workspace = true
+oxact-bundle.workspace = true
+oxact-native-build = { workspace = true, optional = true }
+oxact-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+oxact-server.workspace = true
+tokio.workspace = true
+oxact-telemetry.workspace = true
+tracing-subscriber.workspace = true
+
+[features]
+default = ["redis"]
+# Cache compartilhado no Redis (`CacheStore`, docs/guia/cache-distribuido.md).
+redis = ["oxact-server/redis"]
+# Experimental: `oxact build --native`, sem Node (Rolldown embutido).
+native = ["dep:oxact-native-build"]
+
+[lints]
+workspace = true

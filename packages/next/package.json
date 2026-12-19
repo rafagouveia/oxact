@@ -1,0 +1,121 @@
+{
+  "name": "@oxact/next",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "Camada de compatibilidade next/* do oxact: next/link, next/navigation, next/image, next/font... sobre as APIs nativas.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./link": "./src/link.tsx",
+    "./navigation": "./src/navigation.ts",
+    "./headers": "./src/headers.ts",
+    "./image": "./src/image.tsx",
+    "./script": "./src/script.tsx",
+    "./form": "./src/form.ts",
+    "./server": "./src/server.ts",
+    "./cache": "./src/cache.ts",
+    "./dynamic": "./src/dynamic.tsx",
+    "./web-vitals": "./src/web-vitals.ts",
+    "./font/google": "./src/font/google.ts",
+    "./font/local": "./src/font/local.ts",
+    "./compat": "./src/compat.ts",
+    "./transform": "./src/transform.ts",
+    "./vite": "./src/vite.ts",
+    "./page": "./src/page.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "vite": "^8.3.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@oxact/client": "workspace:*",
+    "@oxact/router": "workspace:*",
+    "@oxact/server": "workspace:*"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./link": {
+        "types": "./dist/link.d.ts",
+        "default": "./dist/link.js"
+      },
+      "./navigation": {
+        "types": "./dist/navigation.d.ts",
+        "default": "./dist/navigation.js"
+      },
+      "./headers": {
+        "types": "./dist/headers.d.ts",
+        "default": "./dist/headers.js"
+      },
+      "./image": {
+        "types": "./dist/image.d.ts",
+        "default": "./dist/image.js"
+      },
+      "./script": {
+        "types": "./dist/script.d.ts",
+        "default": "./dist/script.js"
+      },
+      "./form": {
+        "types": "./dist/form.d.ts",
+        "default": "./dist/form.js"
+      },
+      "./server": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "./cache": {
+        "types": "./dist/cache.d.ts",
+        "default": "./dist/cache.js"
+      },
+      "./dynamic": {
+        "types": "./dist/dynamic.d.ts",
+        "default": "./dist/dynamic.js"
+      },
+      "./web-vitals": {
+        "types": "./dist/web-vitals.d.ts",
+        "default": "./dist/web-vitals.js"
+      },
+      "./font/google": {
+        "types": "./dist/font/google.d.ts",
+        "default": "./dist/font/google.js"
+      },
+      "./font/local": {
+        "types": "./dist/font/local.d.ts",
+        "default": "./dist/font/local.js"
+      },
+      "./compat": {
+        "types": "./dist/compat.d.ts",
+        "default": "./dist/compat.js"
+      },
+      "./transform": {
+        "types": "./dist/transform.d.ts",
+        "default": "./dist/transform.js"
+      },
+      "./vite": {
+        "types": "./dist/vite.d.ts",
+        "default": "./dist/vite.js"
+      },
+      "./page": {
+        "types": "./dist/page.d.ts",
+        "default": "./dist/page.js"
+      }
+    }
+  }
+}

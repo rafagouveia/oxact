@@ -1,0 +1,580 @@
+{
+  "info": {
+    "date": "2026-11-22T05:53Z",
+    "load": "1.93 10.46 12.13",
+    "chrome": "Google Chrome for Testing 153.0.8010.12",
+    "viewport": "1280×800, DPR 1",
+    "compression": "gzip nível 9 e brotli q11 sobre o corpo cru"
+  },
+  "frameworks": {
+    "oxact": "oxact",
+    "oxact-rsc": "oxact (rsc: true)",
+    "next": "Next.js 16",
+    "vinext": "Vinext 1.4"
+  },
+  "routes": {
+    "/leve": "página estática quase vazia",
+    "/": "página pesada (tabela de 300 linhas), sem interação",
+    "/interativa": "página com um contador (ilha interativa)",
+    "/imagem": "capa de 2400×1600 (PNG de 7,1 MB) com o componente de imagem"
+  },
+  "pages": [
+    {
+      "framework": "oxact",
+      "route": "/leve",
+      "html": {
+        "raw": 500,
+        "gzip": 369,
+        "br": 292
+      },
+      "inlineScript": 236,
+      "js": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "oxact",
+      "route": "/",
+      "html": {
+        "raw": 79912,
+        "gzip": 5375,
+        "br": 2757
+      },
+      "inlineScript": 236,
+      "js": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "oxact",
+      "route": "/interativa",
+      "html": {
+        "raw": 2305,
+        "gzip": 1190,
+        "br": 955
+      },
+      "inlineScript": 0,
+      "js": {
+        "raw": 247772,
+        "gzip": 77552,
+        "br": 66859,
+        "files": 3
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 1618,
+        "gzip": 801,
+        "br": 664
+      },
+      "cssTotal": {
+        "raw": 1618,
+        "gzip": 801,
+        "br": 664
+      }
+    },
+    {
+      "framework": "oxact",
+      "route": "/imagem",
+      "html": {
+        "raw": 2066,
+        "gzip": 610,
+        "br": 473
+      },
+      "inlineScript": 236,
+      "js": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "oxact-rsc",
+      "route": "/leve",
+      "html": {
+        "raw": 500,
+        "gzip": 372,
+        "br": 292
+      },
+      "inlineScript": 236,
+      "js": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "oxact-rsc",
+      "route": "/",
+      "html": {
+        "raw": 79912,
+        "gzip": 5373,
+        "br": 2756
+      },
+      "inlineScript": 236,
+      "js": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "oxact-rsc",
+      "route": "/interativa",
+      "html": {
+        "raw": 2707,
+        "gzip": 1110,
+        "br": 892
+      },
+      "inlineScript": 1882,
+      "js": {
+        "raw": 247229,
+        "gzip": 76959,
+        "br": 66266,
+        "files": 2
+      },
+      "css": {
+        "raw": 1618,
+        "gzip": 801,
+        "br": 664,
+        "files": 1
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 1618,
+        "gzip": 801,
+        "br": 664
+      }
+    },
+    {
+      "framework": "next",
+      "route": "/leve",
+      "html": {
+        "raw": 5119,
+        "gzip": 1724,
+        "br": 1436
+      },
+      "inlineScript": 4214,
+      "js": {
+        "raw": 457213,
+        "gzip": 134726,
+        "br": 115126,
+        "files": 5
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "next",
+      "route": "/",
+      "html": {
+        "raw": 273481,
+        "gzip": 16139,
+        "br": 8273
+      },
+      "inlineScript": 193164,
+      "js": {
+        "raw": 457213,
+        "gzip": 134726,
+        "br": 115126,
+        "files": 5
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "next",
+      "route": "/interativa",
+      "html": {
+        "raw": 5645,
+        "gzip": 1888,
+        "br": 1577
+      },
+      "inlineScript": 4520,
+      "js": {
+        "raw": 457687,
+        "gzip": 135065,
+        "br": 115401,
+        "files": 6
+      },
+      "css": {
+        "raw": 1621,
+        "gzip": 798,
+        "br": 664,
+        "files": 1
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 1621,
+        "gzip": 798,
+        "br": 664
+      }
+    },
+    {
+      "framework": "next",
+      "route": "/imagem",
+      "html": {
+        "raw": 7698,
+        "gzip": 2317,
+        "br": 1978
+      },
+      "inlineScript": 4911,
+      "js": {
+        "raw": 472943,
+        "gzip": 140499,
+        "br": 120242,
+        "files": 6
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "vinext",
+      "route": "/leve",
+      "html": {
+        "raw": 8913,
+        "gzip": 2265,
+        "br": 1911
+      },
+      "inlineScript": 7818,
+      "js": {
+        "raw": 456285,
+        "gzip": 138538,
+        "br": 119929,
+        "files": 6
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "vinext",
+      "route": "/",
+      "html": {
+        "raw": 277873,
+        "gzip": 17171,
+        "br": 8692
+      },
+      "inlineScript": 197332,
+      "js": {
+        "raw": 456285,
+        "gzip": 138538,
+        "br": 119929,
+        "files": 6
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    },
+    {
+      "framework": "vinext",
+      "route": "/interativa",
+      "html": {
+        "raw": 9651,
+        "gzip": 2470,
+        "br": 2094
+      },
+      "inlineScript": 8214,
+      "js": {
+        "raw": 456742,
+        "gzip": 138858,
+        "br": 120200,
+        "files": 7
+      },
+      "css": {
+        "raw": 1621,
+        "gzip": 798,
+        "br": 664,
+        "files": 1
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 1621,
+        "gzip": 798,
+        "br": 664
+      }
+    },
+    {
+      "framework": "vinext",
+      "route": "/imagem",
+      "html": {
+        "raw": 11040,
+        "gzip": 2583,
+        "br": 2188
+      },
+      "inlineScript": 8076,
+      "js": {
+        "raw": 501514,
+        "gzip": 152941,
+        "br": 132991,
+        "files": 7
+      },
+      "css": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0,
+        "files": 0
+      },
+      "inlineStyle": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      },
+      "cssTotal": {
+        "raw": 0,
+        "gzip": 0,
+        "br": 0
+      }
+    }
+  ],
+  "images": [
+    {
+      "framework": "oxact",
+      "url": "/_oxact/image?url=%2Fassets%2Fhero-D5ejcCVk.png&w=828&q=75",
+      "width": 828,
+      "browser": {
+        "bytes": 12162,
+        "type": "image/avif"
+      },
+      "avif": {
+        "bytes": 11862,
+        "type": "image/avif"
+      },
+      "webp": {
+        "bytes": 43312,
+        "type": "image/webp"
+      },
+      "coldMs": [
+        1.8,
+        1.6,
+        1.5
+      ],
+      "warmMs": 1.48,
+      "originalBytes": 7296974,
+      "browserFirstMs": 1.6
+    },
+    {
+      "framework": "next",
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.23jnxg9ge-daa.png&w=828&q=75",
+      "width": 828,
+      "browser": {
+        "bytes": 43940,
+        "type": "image/webp"
+      },
+      "avif": {
+        "bytes": 43640,
+        "type": "image/webp"
+      },
+      "webp": {
+        "bytes": 43640,
+        "type": "image/webp"
+      },
+      "coldMs": [
+        168.8,
+        170.6,
+        170
+      ],
+      "warmMs": 2.24,
+      "originalBytes": 7296974,
+      "browserFirstMs": 171.5
+    },
+    {
+      "framework": "vinext",
+      "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.85cd7110.png&w=828&q=75",
+      "width": 828,
+      "browser": {
+        "bytes": 7297274,
+        "type": "image/png"
+      },
+      "avif": {
+        "bytes": 7296974,
+        "type": "image/png"
+      },
+      "webp": {
+        "bytes": 7296974,
+        "type": "image/png"
+      },
+      "coldMs": [
+        24.5,
+        24.7,
+        23.3
+      ],
+      "warmMs": 15.39,
+      "originalBytes": 7296974,
+      "browserFirstMs": 25.4
+    }
+  ]
+}

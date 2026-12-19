@@ -1,0 +1,37 @@
+/target
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# benchmarks
+benchmarks/*/app/*-page.tsx
+benchmarks/baseline/*-page.tsx
+benchmarks/baseline/estilo.css
+benchmarks/baseline/dist/
+benchmarks/react-router-app/build/
+benchmarks/react-router-app/.react-router/
+benchmarks/*/app/_img/
+.next/
+.vinext/
+next-env.d.ts
+
+# binários copiados para os pacotes npm
+npm/*/bin/oxact
+npm/*/bin/oxact.exe
+packages/*/dist/
+.wrangler/
+
+# Vídeo: intermediários da gravação (refeitos por site/src/video/gravar.mjs)
+site/src/video/audio/trilha-*.m4a
+site/src/video/audio/video-*.mp4
+
+# Gravações de teste do vídeo
+site/src/video/teste/
+
+# medição da Fase 12 (benchmarks/assets/pagina.mjs)
+examples/hello/app/bench-fotos/
+examples/hello/public/bench/
+.oxact/
+benchmarks/results/.hero.png
+benchmarks/*/app/estilo.css

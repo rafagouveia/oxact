@@ -1,0 +1,23 @@
+[package]
+name = "oxact-telemetry"
+description = "Logs, traces OpenTelemetry (OTLP) e log de acesso do oxact."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+http = "1"
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-opentelemetry = { version = "0.34", default-features = false }
+tracing-subscriber = { workspace = true, features = ["registry", "fmt", "env-filter"] }
+
+[lints]
+workspace = true

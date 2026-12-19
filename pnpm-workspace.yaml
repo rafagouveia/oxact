@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - npm/*
+  - examples/*
+  - benchmarks/oxact-app
+  - benchmarks/oxact-rsc-app
+  - benchmarks/next-app
+  - benchmarks/vinext-app
+  - benchmarks/next-ppr-app
+  - benchmarks/react-router-app
+  - benchmarks/baseline

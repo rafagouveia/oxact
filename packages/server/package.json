@@ -1,0 +1,103 @@
+{
+  "name": "@oxact/server",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./actions": "./src/actions.ts",
+    "./db": "./src/db.ts",
+    "./drizzle": "./src/drizzle.ts",
+    "./kysely": "./src/kysely.ts",
+    "./cache": "./src/cache.ts",
+    "./headers": "./src/headers.ts",
+    "./proxy": "./src/proxy.ts",
+    "./after": "./src/after.ts",
+    "./rsc-types": "./src/rsc-types.ts",
+    "./i18n": "./src/i18n.ts",
+    "./websocket": "./src/websocket.ts",
+    "./cron": "./src/cron.ts",
+    "./use-cache": "./src/use-cache.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "kysely": ">=0.28"
+  },
+  "dependencies": {
+    "@oxact/router": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "kysely": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./actions": {
+        "types": "./dist/actions.d.ts",
+        "default": "./dist/actions.js"
+      },
+      "./db": {
+        "types": "./dist/db.d.ts",
+        "default": "./dist/db.js"
+      },
+      "./drizzle": {
+        "types": "./dist/drizzle.d.ts",
+        "default": "./dist/drizzle.js"
+      },
+      "./kysely": {
+        "types": "./dist/kysely.d.ts",
+        "default": "./dist/kysely.js"
+      },
+      "./cache": {
+        "types": "./dist/cache.d.ts",
+        "default": "./dist/cache.js"
+      },
+      "./headers": {
+        "types": "./dist/headers.d.ts",
+        "default": "./dist/headers.js"
+      },
+      "./proxy": {
+        "types": "./dist/proxy.d.ts",
+        "default": "./dist/proxy.js"
+      },
+      "./after": {
+        "types": "./dist/after.d.ts",
+        "default": "./dist/after.js"
+      },
+      "./rsc-types": {
+        "types": "./dist/rsc-types.d.ts",
+        "default": "./dist/rsc-types.js"
+      },
+      "./i18n": {
+        "types": "./dist/i18n.d.ts",
+        "default": "./dist/i18n.js"
+      },
+      "./websocket": {
+        "types": "./dist/websocket.d.ts",
+        "default": "./dist/websocket.js"
+      },
+      "./cron": {
+        "types": "./dist/cron.d.ts",
+        "default": "./dist/cron.js"
+      },
+      "./use-cache": {
+        "types": "./dist/use-cache.d.ts",
+        "default": "./dist/use-cache.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@oxact/rsc",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "private": true,
+  "type": "module",
+  "description": "React Server Components no oxact, só no sentido servidor → cliente (ADR-0014).",
+  "exports": {
+    "./entry.rsc": "./src/entry.rsc.tsx",
+    "./entry.browser": "./src/entry.browser.tsx",
+    "./ssr": "./src/ssr.tsx",
+    "./client": "./src/client.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "@oxact/router": "workspace:*",
+    "@oxact/server": "workspace:*",
+    "@vitejs/plugin-rsc": "0.5.39"
+  },
+  "publishConfig": {
+    "exports": {
+      "./entry.rsc": {
+        "types": "./dist/entry.rsc.d.ts",
+        "default": "./dist/entry.rsc.js"
+      },
+      "./entry.browser": {
+        "types": "./dist/entry.browser.d.ts",
+        "default": "./dist/entry.browser.js"
+      },
+      "./ssr": {
+        "types": "./dist/ssr.d.ts",
+        "default": "./dist/ssr.js"
+      },
+      "./client": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

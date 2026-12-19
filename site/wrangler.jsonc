@@ -1,0 +1,14 @@
+// Site estático no Cloudflare Workers. Só /assets/video/* passa pelo worker.js
+// (respostas parciais para o player avançar ou retroceder); o resto são arquivos.
+// Publicar: node gerar.mjs && npx wrangler deploy
+{
+  "name": "oxact",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/assets/video/*"]
+  }
+}

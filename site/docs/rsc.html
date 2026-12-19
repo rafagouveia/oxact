@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Components (opcional) · Oxact Docs</title>
+<meta name="description" content="React Server Components só no sentido servidor → cliente, com rsc true. Só o que é &quot;use client&quot; vai ao navegador; as actions continuam JSON validado em Rust.">
+<link rel="alternate" hreflang="en" href="../en/docs/rsc">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/rsc" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/rsc#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc" aria-current="page">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Renderização</p>
+    <h1>Server Components (opcional)</h1>
+    <p class="descricao">React Server Components só no sentido servidor → cliente, com rsc true. Só o que é &quot;use client&quot; vai ao navegador; as actions continuam JSON validado em Rust.</p>
+    <article class="prosa">
+<p>O modo padrão do Oxact é SSR: a página roda no servidor e no navegador, e os dados vêm do loader. Server Components são um modo do app inteiro, desligado até você optar.</p>
+<p>Com ele ligado, layouts e páginas rodam só no servidor. O navegador baixa JavaScript apenas dos arquivos com <code>&quot;use client&quot;</code>. Uma página sem nenhum deles sai sem JS.</p>
+<p>As actions não mudam: continuam sendo JSON, e o Rust confere origem, sessão, permissão, limite e formato antes do seu código.</p>
+<h2 id="ligar"><a class="ancora" href="#ligar" aria-label="Link para esta seção">#</a>Ligar</h2>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">oxact.config.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { defineConfig } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/vite&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineConfig</span>({
+  rsc: <span class="tk-k">true</span>,
+});</code></pre></div>
+<p>Ou no plugin: <code>oxact({ rsc: true })</code> (vence a config). A flag vale para o app todo; sem ela, nada desse modo entra no bundle. Sem cache, gerar a página custa mais CPU do que o SSR: veja os números em <a href="benchmarks">Benchmarks</a>.</p>
+<p>O <code>npm run build</code>, o <code>npm start</code>, o executável único e o <code>npm run dev</code> funcionam do mesmo jeito. No build, os dois grafos de módulos (o dos Server Components, com a condição <code>react-server</code>, e o do SSR) viram um arquivo só, no mesmo snapshot do V8.</p>
+<h2 id="server-e-client-components"><a class="ancora" href="#server-e-client-components" aria-label="Link para esta seção">#</a>Server e Client Components</h2>
+<p>Todo arquivo de <code>app/</code> é um Server Component, a menos que comece com <code>&quot;use client&quot;</code>. Server Components podem ser <code>async</code> e buscar dados direto; não têm estado, efeitos nem handlers.</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-9-t0" aria-controls="abas-9-p0" aria-selected="true" data-valor="app/page.tsx">app/page.tsx</button><button type="button" role="tab" id="abas-9-t1" aria-controls="abas-9-p1" aria-selected="false" data-valor="app/_components/contador.tsx">app/_components/contador.tsx</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-9-p0" aria-labelledby="abas-9-t0"><pre><code class="lang-tsx"><span class="tk-k">import</span> { Suspense } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+<span class="tk-k">import</span> { Contador } <span class="tk-k">from</span> <span class="tk-s">&quot;./_components/contador&quot;</span>;
+
+<span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">Lista</span>() {
+  <span class="tk-k">const</span> itens = <span class="tk-k">await</span> db.<span class="tk-f">query</span>(<span class="tk-s">&quot;select nome from produtos&quot;</span>);
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">ul</span><span class="tk-o">&gt;</span>{itens.<span class="tk-f">map</span>((i) =<span class="tk-o">&gt;</span> <span class="tk-o">&lt;</span><span class="tk-t">li</span> <span class="tk-a">key</span>={i.nome}<span class="tk-o">&gt;</span>{i.nome}<span class="tk-o">&lt;/</span><span class="tk-t">li</span><span class="tk-o">&gt;</span>)}<span class="tk-o">&lt;/</span><span class="tk-t">ul</span><span class="tk-o">&gt;</span>;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">Page</span>() {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">Contador</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">Suspense</span> <span class="tk-a">fallback</span>={<span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>carregando…<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>}<span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">Lista</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">Suspense</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-9-p1" aria-labelledby="abas-9-t1" hidden><pre><code class="lang-tsx"><span class="tk-s">&quot;use client&quot;</span>;
+
+<span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">Contador</span>() {
+  <span class="tk-k">const</span> [n, setN] = <span class="tk-f">useState</span>(<span class="tk-n">0</span>);
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">onClick</span>={() =<span class="tk-o">&gt;</span> <span class="tk-f">setN</span>(n + <span class="tk-n">1</span>)}<span class="tk-o">&gt;</span>{n}<span class="tk-o">&lt;/</span><span class="tk-t">button</span><span class="tk-o">&gt;</span>;
+}</code></pre></div></div>
+<p>Só o <code>Contador</code> vai ao navegador. A <code>Lista</code> e a página chegam prontas: o HTML para a primeira carga e o Flight (o formato do React) para a hidratação, que vai inline no próprio HTML, sem segunda requisição.</p>
+<p>As props de um Client Component passam pelo Flight: valores JSON, <code>Date</code>, <code>Map</code>, <code>Set</code>, elementos React e promises. Funções não passam (nem actions: o Client Component importa a action direto, veja abaixo).</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Página sem JS</span></div><p>Uma página sem nenhum Client Component no caminho (nem nos layouts) sai sem o runtime do React e sem o Flight inline. O <code>Link</code> é um Client Component: um layout com <code>&lt;Link&gt;</code> faz as páginas dele levarem JS, para a navegação no cliente.</p></aside>
+<h2 id="o-que-vem-do-oxact-client"><a class="ancora" href="#o-que-vem-do-oxact-client" aria-label="Link para esta seção">#</a>O que vem do <code>@oxact/client</code></h2>
+<p>Num Server Component, <code>@oxact/client</code> traz uma versão própria:</p>
+<div class="tabela"><table><thead><tr><th>API</th><th>Em Server Components</th></tr></thead><tbody><tr><td><code>notFound()</code>, <code>redirect()</code>, <code>forbidden()</code>, <code>unauthorized()</code></td><td>Funcionam direto.</td></tr><tr><td><code>Link</code>, <code>Script</code></td><td>Client Components (pode usar normalmente).</td></tr><tr><td><code>useRouter</code>, <code>usePathname</code>, <code>useParams</code>, <code>useSearchParams</code>, <code>useSession</code>, <code>useNonce</code></td><td>Só dentro de Client Components.</td></tr><tr><td><code>&lt;Image&gt;</code></td><td>Sem JS: o mesmo <code>&lt;img&gt;</code> com <code>srcset</code>; o preload de <code>priority</code> vai como dica do React. Com <code>placeholder=&quot;blur&quot;</code>, vira um Client Component (o placeholder sai quando a imagem carrega).</td></tr><tr><td><code>googleFont</code>, <code>localFont</code></td><td>Iguais.</td></tr><tr><td><code>&lt;Cached&gt;</code></td><td>Só subárvore de servidor (veja abaixo).</td></tr><tr><td><code>headers()</code>, <code>cookies()</code></td><td><code>@oxact/server/headers</code>, também em Server Components <code>async</code>. Quem lê deixa a página dinâmica.</td></tr></tbody></table></div>
+<h2 id="loaders-metadata-e-status"><a class="ancora" href="#loaders-metadata-e-status" aria-label="Link para esta seção">#</a>Loaders, metadata e status</h2>
+<p>O <code>page.server.ts</code> continua valendo. O <code>loader</code> roda antes do Flight: o status (404, 401/403) e os redirects saem antes do primeiro byte, e o ISR sabe da página. <code>metadata</code>, <code>generateMetadata</code> e <code>viewport</code> funcionam como no SSR.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/artigo/[id]/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { notFound, redirect, <span class="tk-k">type</span> LoaderArgs } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>({ params }: LoaderArgs) {
+  <span class="tk-k">const</span> artigo = <span class="tk-k">await</span> <span class="tk-f">buscar</span>(<span class="tk-f">String</span>(params.id));
+  <span class="tk-k">if</span> (!artigo) <span class="tk-f">notFound</span>();
+  <span class="tk-k">if</span> (artigo.movido) <span class="tk-f">redirect</span>(artigo.movido);
+  <span class="tk-k">return</span> artigo;
+}</code></pre></div>
+<p>A página recebe o resultado em <code>data</code>, como antes.</p>
+<h3 id="sinais-dentro-de-um-server-component"><a class="ancora" href="#sinais-dentro-de-um-server-component" aria-label="Link para esta seção">#</a>Sinais dentro de um Server Component</h3>
+<div class="tabela"><table><thead><tr><th>Onde</th><th>O que acontece</th></tr></thead><tbody><tr><td>No <code>loader</code></td><td>404/redirect/401/403 antes do primeiro byte.</td></tr><tr><td>Num Server Component fora de <code>&lt;Suspense&gt;</code></td><td>O mesmo: o status ainda não saiu.</td></tr><tr><td>Num Server Component dentro de <code>&lt;Suspense&gt;</code> (ou num <code>loading.tsx</code>)</td><td>O status (200) já saiu: o navegador mostra o <code>not-found</code>, o <code>forbidden</code> ou o <code>unauthorized</code> no lugar do trecho, e o <code>redirect</code> vira navegação no cliente. Sem JS na página, o trecho fica com o fallback.</td></tr></tbody></table></div>
+<h2 id="error-tsx-e-loading-tsx"><a class="ancora" href="#error-tsx-e-loading-tsx" aria-label="Link para esta seção">#</a><code>error.tsx</code> e <code>loading.tsx</code></h2>
+<p><code>loading.tsx</code> é um Server Component: vira o fallback do <code>&lt;Suspense&gt;</code> da rota. <code>error.tsx</code> precisa de <code>&quot;use client&quot;</code> (o <code>reset</code> roda no navegador). Sem a diretiva, ele ainda mostra o erro do servidor (500), mas não trata erros no navegador, e o dev avisa.</p>
+<p>Um <code>error.tsx</code> faz as páginas abaixo dele levarem o runtime do cliente.</p>
+<h2 id="navegacao"><a class="ancora" href="#navegacao" aria-label="Link para esta seção">#</a>Navegação</h2>
+<p>Com JS na página, o <code>Link</code> e o <code>useRouter()</code> buscam o Flight da próxima rota em <code>GET /_oxact/rsc/&lt;caminho&gt;</code>. A requisição passa pelos <code>redirects</code> da config, pelo <code>proxy.ts</code> e pelas policies, como a página:</p>
+<ul><li>redirect: o router segue no cliente;</li><li>policy que nega (401/403): a página especial;</li><li>rewrite ou resposta do proxy: a navegação de verdade.</li></ul>
+<p>Depois de uma action, a rota atual é pedida de novo (o mesmo <code>refresh()</code>).</p>
+<h2 id="actions"><a class="ancora" href="#actions" aria-label="Link para esta seção">#</a>Actions</h2>
+<p><code>&quot;use server&quot;</code> continua o modelo de sempre (veja <a href="actions">Server actions</a>): o módulo vira stubs que fazem <code>POST</code> de JSON para <code>/_oxact/action/&lt;id&gt;</code>, e o Rust valida CSRF, sessão, policy, rate limit e o schema antes do JS.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_components/curtir.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-s">&quot;use client&quot;</span>;
+
+<span class="tk-k">import</span> { curtir } <span class="tk-k">from</span> <span class="tk-s">&quot;../actions&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">Curtir</span>() {
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">onClick</span>={() =<span class="tk-o">&gt;</span> <span class="tk-f">curtir</span>({ quantas: <span class="tk-n">1</span> })}<span class="tk-o">&gt;</span>curtir&lt;/button<span class="tk-o">&gt;</span>;
+}</code></pre></div>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Server Functions em Flight não existem</span></div><p><code>&quot;use server&quot;</code> dentro de uma função (a action inline do Next) é erro de build, e o formulário sem JS do Next (<code>$ACTION_ID</code>) não é aceito. O servidor não tem decoder de Flight: <code>decodeReply</code>, <code>decodeAction</code> e <code>decodeFormState</code> são trocados por stubs no build, que falha se o código deles sobrar.</p></aside>
+<h3 id="formularios-sem-js"><a class="ancora" href="#formularios-sem-js" aria-label="Link para esta seção">#</a>Formulários sem JS</h3>
+<p><code>&lt;form action={minhaAction}&gt;</code> dentro de um Client Component funciona sem JavaScript, como no SSR (veja <a href="actions#formularios">Formulários</a>): o navegador manda o formulário para a página, o Rust reconhece o <code>$ACTION_ID_</code> de uma action conhecida, passa pelo portão (origem, sessão, policy, rate limit, upload) e responde 303 ou renderiza a página de novo com o estado do <code>useActionState</code>. O servidor não lê Flight em nenhum desses passos. Num Server Component, a action não passa como prop: o formulário fica num Client Component.</p>
+<h2 id="cache"><a class="ancora" href="#cache" aria-label="Link para esta seção">#</a>Cache</h2>
+<ul><li><strong>ISR</strong> (<code>export const cache</code>) guarda o HTML e o payload da navegação com as mesmas tags; <code>revalidateTag</code> invalida os dois. Veja <a href="cache#isr">Cache</a>.</li><li><strong>SSG</strong> pré-renderiza os dois no build. Com <code>--static</code>, a navegação no cliente recarrega a página. Veja <a href="ssg">Páginas estáticas</a>.</li><li><strong><code>&lt;Cached&gt;</code></strong> não aceita Client Component dentro: em dev é erro; em produção o trecho sai sem cache, com aviso.</li></ul>
+<h2 id="seguranca"><a class="ancora" href="#seguranca" aria-label="Link para esta seção">#</a>Segurança</h2>
+<p>O servidor não aceita o payload de Server Components (Flight) vindo do navegador: o RSC aqui é <strong>só servidor → cliente</strong> (<code>docs/adr/0014-react-server-components.md</code>). É na leitura desse payload que estavam as falhas de execução remota do Next (React2Shell, GHSA-xqc2).</p>
+<div class="tabela"><table><thead><tr><th>Requisição</th><th>Resposta</th></tr></thead><tbody><tr><td><code>PUT</code>/<code>DELETE</code>/<code>PATCH</code> numa página</td><td>405, antes de qualquer JS</td></tr><tr><td><code>POST</code> numa página que não seja um formulário de action (<code>text/x-component</code>, formulário sem <code>$ACTION_ID_</code> ou com <code>$ACTION_REF_</code>)</td><td>405, sem ler o resto do corpo</td></tr><tr><td><code>POST</code> em <code>/_oxact/rsc/...</code></td><td>405</td></tr><tr><td>Action com <code>text/x-component</code> ou <code>multipart/form-data</code></td><td>415</td></tr><tr><td><code>GET /_oxact/rsc/...</code> sem o header do router</td><td>400</td></tr></tbody></table></div>
+<p>O <code>content-type</code> do Flight (<code>text/x-component</code>) é decidido pelo Rust. O Flight inline leva o nonce da CSP.</p>
+<h2 id="dev"><a class="ancora" href="#dev" aria-label="Link para esta seção">#</a>Dev</h2>
+<p><code>npm run dev</code> roda os dois grafos no mesmo isolate. Editar um Server Component atualiza a página sem recarregar e sem perder o estado dos Client Components; editar um Client Component passa pelo Fast Refresh.</p>
+<h2 id="limites"><a class="ancora" href="#limites" aria-label="Link para esta seção">#</a>Limites</h2>
+<ul><li>O modo é do app inteiro; não dá para misturar rotas RSC e SSR.</li><li>Rotas paralelas (<code>@slot</code>) funcionam, mas sem interceptação (<code>(.)</code>) e sem a memória do slot na navegação: o link abre a página cheia e o slot sem página volta ao <code>default</code> (<a href="rotas-paralelas#no-modo-rsc">rotas paralelas</a>).</li><li>Sem o preload automático de fontes, sem o CSS inline com teto e sem a imagem <code>priority</code> no header <code>Link</code> (as dicas vão pelo React, no <code>&lt;head&gt;</code>).</li><li>Linhas binárias do Flight (typed arrays, <code>Blob</code>) não vão no payload inline.</li><li>Consulte o <a href="so-o-necessario">orçamento potencial</a> e confira a rede na rota renderizada.</li><li>O build sem Node (ADR-0010) não tem o modo RSC.</li><li>Custa CPU: gerar Flight e HTML é mais caro que o SSR, sobretudo em páginas com muito conteúdo. Para páginas assim, use cache. Os números estão em <a href="benchmarks">Benchmarks</a>.</li></ul>
+<h2 id="navegacao-e-acoes"><a class="ancora" href="#navegacao-e-acoes" aria-label="Link para esta seção">#</a>Navegação e ações</h2>
+<p>O cliente reutiliza um prefetch por menos de 10 segundos. Ao receber outro com 16 entradas, limpa o mapa. Isso não cancela transferências em andamento. Uma action bem-sucedida descarta os prefetches e busca novamente a rota ou segue o redirecionamento. O custo é uma possível requisição adicional.</p>
+<p>No exemplo <code>examples/rsc</code>, abra <code>/filtro</code> em produção. Use Tab, digite “uva” e confira “1 de 3” em <code>role=&quot;status&quot;</code>. Acione “Limpar filtro” com Enter e verifique os três itens sem recarregar. Compare o JS com <code>/estatica</code>.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="so-o-necessario"><span>Anterior</span><b>Menos JavaScript</b></a><a class="prox" href="cache"><span>Próxima</span><b>Cache</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/rsc.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#ligar">Ligar</a></li><li class="n2"><a href="#server-e-client-components">Server e Client Components</a></li><li class="n2"><a href="#o-que-vem-do-oxact-client">O que vem do @oxact/client</a></li><li class="n2"><a href="#loaders-metadata-e-status">Loaders, metadata e status</a></li><li class="n3"><a href="#sinais-dentro-de-um-server-component">Sinais dentro de um Server Component</a></li><li class="n2"><a href="#error-tsx-e-loading-tsx">error.tsx e loading.tsx</a></li><li class="n2"><a href="#navegacao">Navegação</a></li><li class="n2"><a href="#actions">Actions</a></li><li class="n3"><a href="#formularios-sem-js">Formulários sem JS</a></li><li class="n2"><a href="#cache">Cache</a></li><li class="n2"><a href="#seguranca">Segurança</a></li><li class="n2"><a href="#dev">Dev</a></li><li class="n2"><a href="#limites">Limites</a></li><li class="n2"><a href="#navegacao-e-acoes">Navegação e ações</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxact · React with a Rust server</title>
+<meta name="description" content="Write React and TypeScript. Serve HTML from a single Rust binary and hydrate only the pages that need JavaScript.">
+<link rel="alternate" hreflang="pt-BR" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  document.documentElement.classList.add("js");
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    // Primeira visita: segue o idioma do navegador; depois, a escolha da pessoa
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../" + location.hash);
+  } catch {}
+</script>
+<link rel="preload" href="../assets/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-legenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M14 15h3M7 11h2M12 11h5"/></symbol>
+  <symbol id="i-expandir" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-reduzir" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-pacote" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-globe2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-react" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-resposta" viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 7l-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M19.4 14.4a2 2 0 1 0 0-4.8V5a1 1 0 0 0-1-1h-4.6a2 2 0 1 0-4.8 0H5a1 1 0 0 0-1 1v4.6a2 2 0 1 1 0 4.8V19a1 1 0 0 0 1 1h4.6a2 2 0 1 1 4.8 0H19a1 1 0 0 0 1-1z"/></symbol>
+  <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-sobe" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-desce" viewBox="0 0 24 24"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></symbol>
+  <symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-corte" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+</svg>
+
+<header class="topo fixa" id="topo">
+  <div class="largura topo-dentro">
+    <a class="marca oxact" href="./" aria-label="Oxact"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="item" href="docs/" aria-label="Docs"><span>Docs</span></a>
+      <a class="item" href="#na-pratica">Example</a>
+      <a class="item" href="#benchmarks"><span>Benchmarks</span></a>
+      <a class="item" href="#comecar">Community</a>
+    </nav>
+    <div class="acoes">
+      <a class="idioma" href="../#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Ler em português"><svg class="ic" aria-hidden="true"><use href="#i-globo"/></svg><b>PT</b></a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme"><svg class="ic sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic lua" aria-hidden="true"><use href="#i-lua"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+  <div class="largura hero-grade">
+    <div class="hero-texto">
+      <p class="kicker"><span></span>Web framework · Rust + V8</p>
+      <h1>React on the page.<br><em>Rust</em> on the server.</h1>
+      <p class="lead">Write React and TypeScript. Serve HTML from a single Rust binary and hydrate only the pages that need JavaScript.</p>
+      <div class="botoes">
+        <a class="botao principal" href="docs/instalacao">Get started <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="botao" href="#video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch video</a>
+      </div>
+    </div>
+    <div class="delivery" data-mode="read">
+      <div class="art"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 740 580">
+<defs>
+  <linearGradient id="face" x2="0.65" y2="1">
+    <stop stop-color="#575c98"/><stop offset=".24" stop-color="#292e59"/><stop offset=".6" stop-color="#191a37"/><stop offset=".97" stop-color="#444372"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#a2acff"/><stop offset=".04" stop-color="#404581"/><stop offset=".3" stop-color="#222751"/><stop offset=".48" stop-color="#464974"/><stop offset=".5" stop-color="#868bc1"/><stop offset=".53" stop-color="#30335b"/><stop offset=".87" stop-color="#151936"/><stop offset="1" stop-color="#52598e"/>
+  </linearGradient>
+  <linearGradient id="rim" x2="1" y2=".18">
+    <stop stop-color="#949af9"/><stop offset=".24" stop-color="#656baf"/><stop offset=".5" stop-color="#d0d4ff"/><stop offset=".78" stop-color="#6369b2"/><stop offset="1" stop-color="#b1b5fc"/>
+  </linearGradient>
+  <linearGradient id="oxide" x2=".42" y2="1">
+    <stop stop-color="#ffd3a0"/><stop offset=".42" stop-color="#ff9166"/><stop offset=".86" stop-color="#ff6033"/><stop offset="1" stop-color="#ff9b74"/>
+  </linearGradient>
+  <linearGradient id="hot">
+    <stop stop-color="#ff9a58"/><stop offset=".2" stop-color="#ce3c13"/><stop offset=".6" stop-color="#ff5822"/><stop offset="1" stop-color="#a02d13"/>
+  </linearGradient>
+  <radialGradient id="pool"><stop stop-color="#fe754a" stop-opacity=".8"/><stop offset="1" stop-color="#dc3711" stop-opacity="0"/></radialGradient>
+  <radialGradient id="night"><stop stop-color="#645bc7" stop-opacity=".66"/><stop offset="1" stop-color="#4e57a9" stop-opacity="0"/></radialGradient>
+  <filter id="blur" x="-50%" y="-60%" width="200%" height="240%"><feGaussianBlur stdDeviation="7"/></filter>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#b9c6ff" opacity=".55"/></pattern>
+  <path id="tile" d="M-226-12 -21-130Q0-142 21-130L226-12Q247 0 226 12L21 130Q0 142-21 130L-226 12Q-247 0-226-12Z"/>
+  <path id="wall" d="M-236.5 0Q-236.5 6-226 12L-21 130Q0 142 21 130L226 12Q236.5 6 236.5 0V26Q236.5 32 226 38L21 156Q0 168-21 156L-226 38Q-236.5 32-236.5 26Z"/>
+  <g id="plate"><use xlink:href="#wall" fill="url(#edge)" stroke="#858bd5" stroke-width=".9"/><use xlink:href="#tile" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/><use xlink:href="#tile" transform="scale(.94)" fill="url(#dots)" stroke="#a0a8ff" opacity=".4"/></g>
+  <path id="wire" d="M-340 52H-281L-211 92V125L-138 167V213" fill="none" stroke="#858bde"/>
+  <g id="wires">
+<use xlink:href="#wire" x="0" y="0"/><circle cx="-340" cy="52" r="2" fill="#a3aaff"/>
+<use xlink:href="#wire" x="11" y="6"/><circle cx="-329" cy="58" r="2" fill="#a3aaff"/>
+<use xlink:href="#wire" x="22" y="12"/><circle cx="-318" cy="64" r="2" fill="#a3aaff"/>
+<use xlink:href="#wire" x="33" y="18"/><circle cx="-307" cy="70" r="2" fill="#a3aaff"/>
+<use xlink:href="#wire" x="44" y="24"/><circle cx="-296" cy="76" r="2" fill="#a3aaff"/>
+</g>
+  <path id="ring" d="M34 2.07A30 30 0 1 0 61.93 30H47.88A16 16 0 1 1 27 16.8Z"/><path id="cut" d="M41 3.38A30 30 0 0 1 60.62 23H45.23A16 16 0 0 0 35 16.28Z"/>
+  <g id="ticks" stroke="#afb2f1" stroke-width="2">
+<path d="M50 115v11"/>
+<path d="M57 111v11"/>
+<path d="M64 107v11"/>
+<path d="M71 103v11"/>
+<path d="M78 99v11"/>
+<path d="M85 95v11"/>
+<path d="M92 91v11"/>
+<path d="M99 87v11"/>
+<path d="M106 83v11"/>
+<path d="M113 79v11"/>
+<path d="M120 75v11"/>
+<path d="M127 71v11"/>
+<path d="M134 67v11"/>
+<path d="M141 63v11"/>
+<path d="M148 59v11"/>
+<path d="M155 55v11"/>
+<path d="M162 51v11"/>
+<path d="M169 47v11"/>
+<path d="M176 43v11"/>
+</g>
+</defs>
+<g transform="translate(370 290)">
+<ellipse rx="369" ry="290" fill="url(#night)"/>
+<g class="traces" opacity=".4"><use xlink:href="#wires"/><use xlink:href="#wires" transform="scale(-1 1)"/><use xlink:href="#wires" transform="scale(-1 -1)"/><use xlink:href="#wires" transform="scale(1 -1)"/></g>
+<path d="M-325-192 325 182M-325 182 325-192M0-263V264M-236-164V162M236-164V162" fill="none" stroke="#757dd5" opacity=".76" stroke-dasharray="4 7"/>
+<g fill="none" stroke="#9599dc" opacity=".85"><path id="plus" d="M-308-150h14m-7-7v14"/><use xlink:href="#plus" transform="scale(-1 1)"/><use xlink:href="#plus" transform="scale(1 -1)"/><use xlink:href="#plus" transform="scale(-1)"/></g>
+<use xlink:href="#tile" y="112" fill="#0c0e22" opacity=".5" filter="url(#blur)"/>
+<g class="base-layer" transform="translate(0 80)">
+  <use xlink:href="#plate"/><use xlink:href="#ticks"/>
+  <path d="M-195 44l32 18m9 5 10 6" stroke="#0c102e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-195 44l32 18m9 5 10 6" stroke="#ff9262" stroke-width="4" stroke-linecap="round"/>
+  <use xlink:href="#tile" fill="none" stroke="#777cff" stroke-width="9" filter="url(#blur)" transform="scale(.83)"/>
+  <use xlink:href="#tile" fill="#25294b" stroke="#b9c8ff" stroke-width="2" transform="scale(.83)"/>
+</g>
+<g class="mid-layer" transform="translate(0 6)">
+  <use xlink:href="#wall" fill="url(#edge)" stroke="#9297da" stroke-width="1"/>
+  <use xlink:href="#tile" fill="none" stroke="#ff592b" stroke-width="12" filter="url(#blur)" y="15"/>
+  <use xlink:href="#tile" fill="#28294c" stroke="#ff9664" stroke-width="2" y="15"/>
+  <use xlink:href="#tile" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+  <use xlink:href="#tile" transform="scale(.88)" fill="url(#pool)" stroke="#ff8d66" stroke-dasharray="3 4"/>
+</g>
+<path class="flow" d="M-220-79V-2M220-79V-2M0 40V193" stroke="#ff9976" stroke-dasharray="3 5"/>
+<g class="top-layer" transform="translate(0 -73)">
+  <use xlink:href="#plate"/>
+  <use xlink:href="#tile" fill="url(#pool)" opacity=".9"/>
+  <g transform="scale(1 .58)" fill="none" stroke="#c6c8ff" stroke-opacity=".46"><circle r="143" stroke-dasharray="1 5" stroke-width="3"/><circle r="153"/><path d="M-181 0h50M181 0h-50M0-181v50M0 181v-50"/></g>
+  <g transform="translate(-128 -94) scale(4 2.44)">
+    <use xlink:href="#ring" y="10" fill="#f42f00" filter="url(#blur)"/>
+    <use class="reflection" xlink:href="#cut" y="6" fill="#ff5423" filter="url(#blur)"/>
+    <path d="M34 2.07 27 16.8V24.8L34 10.07Z" fill="#d74720"/>
+    <use xlink:href="#ring" y="8" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="7" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="6" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="5" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="4" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="3" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="2" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="1" fill="url(#hot)"/>
+    <use xlink:href="#ring" y="0" fill="url(#oxide)" stroke="#ffd5ad" stroke-width=".4"/>
+    <g class="payload">
+      <path fill="url(#hot)" d="M41-7.62 35 5.28V13.28Q41 15 45.23 20H60.62V12Z"/>
+    <use xlink:href="#cut" y="-3" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-4" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-5" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-6" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-7" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-8" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-9" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-10" fill="url(#hot)"/>
+    <use xlink:href="#cut" y="-11" fill="url(#oxide)" stroke="#ffd5ad" stroke-width=".4"/>
+    </g>
+  </g>
+  <g fill="#ffad76"><circle cx="165" cy="62" r="2.6"/><circle cx="175" cy="56" r="2.6"/><circle cx="185" cy="50" r="2.6"/></g>
+</g>
+</g>
+</svg>
+</div>
+      <div class="switch" role="group" aria-label="Delivery to the browser">
+        <button type="button" data-mode="read" aria-pressed="true">Read only</button>
+        <button type="button" data-mode="act" aria-pressed="false">Interactive</button>
+      </div>
+      <output aria-live="polite" aria-atomic="true">
+        <span data-state="read">HTML · <b>0 B</b> of JS</span>
+        <span data-state="act" hidden>HTML + <b>76,104 B</b> of JS</span>
+      </output>
+      <a class="context" href="docs/benchmarks">SSR table · 300 rows · external JS gzip ↗</a>
+    </div>
+  </div>
+</section>
+<nav class="jump largura" aria-label="Featured guides">
+  <a href="docs/so-o-necessario"><svg class="ic" aria-hidden="true"><use href="#i-corte"/></svg>Reduce JavaScript<span>↗</span></a>
+  <a href="docs/migrar-do-next"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Migrate from Next.js<span>↗</span></a>
+  <a href="docs/deploy"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Ship a binary<span>↗</span></a>
+</nav>
+
+<section id="na-pratica">
+  <div class="largura">
+    <p class="rotulo">01 / Interactive example</p>
+    <h2 class="titulo">From page to database</h2>
+    <p class="sub-sec">Add a task or try a two-letter title. This simulation highlights each step in the code without saving data on a server. Framework imports omitted.</p>
+    <div class="pratica">
+      <div class="editor">
+        <div class="editor-abas" role="group" aria-label="Files">
+          <button type="button" aria-pressed="true" data-arq="page"><svg class="ic"><use href="#i-react"/></svg>page.tsx<span class="onde">browser + SSR</span></button>
+          <button type="button" aria-pressed="false" data-arq="server"><svg class="ic"><use href="#i-database"/></svg>page.server.ts<span class="onde">server</span></button>
+          <button type="button" aria-pressed="false" data-arq="actions"><svg class="ic"><use href="#i-escudo"/></svg>actions.ts<span class="onde">server</span></button>
+        </div>
+<pre data-arq="page"><code class="lang-tsx"><span class="tk-c">// app/tarefas/page.tsx</span>
+<span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-k">type</span> { Data } <span class="tk-k">from</span> <span class="tk-s">&quot;./page.server&quot;</span>;
+<span class="tk-k">import</span> { criarTarefa } <span class="tk-k">from</span> <span class="tk-s">&quot;./actions&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Tarefas</span>({ data }: PageProps&lt;Data<span class="tk-o">&gt;</span>) {
+  <span class="tk-k">const</span> [erro, setErro] = useState&lt;string<span class="tk-o">&gt;</span>();
+
+  <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">enviar</span>(form: FormData) {
+    <span class="tk-k">try</span> {
+      <span class="tk-k">await</span> <span class="tk-f">criarTarefa</span>({ titulo: <span class="tk-f">String</span>(form.<span class="tk-f">get</span>(<span class="tk-s">&quot;titulo&quot;</span>)) });
+      <span class="tk-f">setErro</span>(<span class="tk-k">undefined</span>); <span class="tk-c">// the route's data reloads on its own</span>
+    } <span class="tk-k">catch</span> (e) {
+      <span class="tk-f">setErro</span>((e <span class="tk-k">as</span> Error).message);
+    }
+  }
+
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">form</span> <span class="tk-a">action</span>={enviar}<span class="tk-o">&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;titulo&quot;</span> <span class="tk-a">aria-label</span>=<span class="tk-s">&quot;New task&quot;</span> required <span class="tk-o">/&gt;</span>
+        <span class="tk-o">&lt;</span><span class="tk-t">button</span><span class="tk-o">&gt;</span>Add&lt;/button<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">form</span><span class="tk-o">&gt;</span>
+      {erro &amp;&amp; <span class="tk-o">&lt;</span><span class="tk-t">p</span> <span class="tk-a">role</span>=<span class="tk-s">&quot;alert&quot;</span><span class="tk-o">&gt;</span>{erro}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>}
+      <span class="tk-o">&lt;</span><span class="tk-t">ul</span><span class="tk-o">&gt;</span>{data.tarefas.<span class="tk-f">map</span>((t) =<span class="tk-o">&gt;</span> <span class="tk-o">&lt;</span><span class="tk-t">li</span> <span class="tk-a">key</span>={t.id}<span class="tk-o">&gt;</span>{t.titulo}<span class="tk-o">&lt;/</span><span class="tk-t">li</span><span class="tk-o">&gt;</span>)}<span class="tk-o">&lt;/</span><span class="tk-t">ul</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre>
+<pre data-arq="server" hidden><code class="lang-ts"><span class="tk-c">// app/tarefas/page.server.ts (never imported by the browser)</span>
+
+<span class="tk-c">// ISR: the HTML stays in Rust's cache for up to 60 s</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> cache: PageCache = { revalidate: <span class="tk-n">60</span>, tags: [<span class="tk-s">&quot;tarefas&quot;</span>] };
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">const</span> tarefas = <span class="tk-k">await</span> db.sql&lt;{ id: number; titulo: string }&gt;<span class="tk-s">`
+    select id, titulo from tarefas order by id desc`</span>;
+  <span class="tk-k">return</span> { tarefas };
+}
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> Data = Awaited&lt;ReturnType&lt;<span class="tk-k">typeof</span> loader&gt;&gt;;</code></pre>
+<pre data-arq="actions" hidden><code class="lang-ts"><span class="tk-c">// app/tarefas/actions.ts</span>
+<span class="tk-s">&quot;use server&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> criarTarefa = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({ titulo: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">3</span>).<span class="tk-f">max</span>(<span class="tk-n">80</span>) }),
+    policy: <span class="tk-s">&quot;public&quot;</span>,
+    rateLimit: { max: <span class="tk-n">10</span>, perSeconds: <span class="tk-n">60</span> },
+  },
+  <span class="tk-k">async</span> ({ titulo }) =&gt; {
+    <span class="tk-k">await</span> db.sql<span class="tk-s">`insert into tarefas (titulo) values (${titulo})`</span>;
+    <span class="tk-f">revalidateTag</span>(<span class="tk-s">&quot;tarefas&quot;</span>); <span class="tk-c">// the next visit renders the page again</span>
+  },
+);</code></pre>
+      </div>
+      <div class="app-sim">
+        <div class="navegador">
+          <div class="navegador-barra"><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="url"><svg class="ic"><use href="#i-cadeado"/></svg>localhost:3000/tarefas</span></div>
+          <div class="app-tela">
+            <h3>Tasks</h3>
+            <form class="app-form" id="app-form" autocomplete="off">
+              <input name="titulo" placeholder="New task" aria-label="New task" aria-describedby="app-erro" maxlength="120">
+              <button class="botao principal pequeno">Add</button>
+            </form>
+            <p class="app-erro" id="app-erro" role="alert"></p>
+            <ul class="app-lista" id="app-lista"><li>Review PR #42</li><li>Buy coffee</li></ul>
+          </div>
+        </div>
+        <div class="rede" aria-live="polite"><div class="rede-titulo"><span>Server</span><span id="rede-cont"></span></div><div id="rede"><div class="l vazio">Submit a task to see the request.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benchmarks" class="bench">
+  <div class="largura">
+    <p class="rotulo">02 / Benchmarks</p>
+    <h2 class="titulo">One table, six frameworks</h2>
+    <p class="sub-sec">300 rows with filtering and sorting, without page caching. Round two measured production HTML over 32 connections. External JavaScript was measured separately on cold visits.</p>
+    <div class="results"><div class="tabela medidas" role="region" aria-label="SSR" tabindex="0"><table>
+    <caption>SSR · 2026-12-18 · C32</caption>
+    <thead><tr><th scope="col">Framework</th><th scope="col">req/s</th><th scope="col">p99 (ms)</th><th scope="col">RSS (MiB)</th><th scope="col">JS gzip (B)</th></tr></thead>
+    <tbody><tr><th scope="row">Oxact</th><td>705</td><td>77.95</td><td>122.0</td><td>76,104</td></tr><tr><th scope="row">Rex Pages 0.20.2</th><td>584</td><td>64.19</td><td>124.1</td><td>71,876</td></tr><tr><th scope="row">RustJX 0.3.1</th><td>90</td><td>390.40</td><td>79.5</td><td>75,234</td></tr><tr><th scope="row">Next.RS 0.3.0</th><td>19</td><td>1,818.62</td><td>34.0</td><td>72,812</td></tr></tbody></table></div><div class="tabela medidas" role="region" aria-label="RSC" tabindex="0"><table>
+    <caption>RSC · 2026-12-18 · C32</caption>
+    <thead><tr><th scope="col">Framework</th><th scope="col">req/s</th><th scope="col">p99 (ms)</th><th scope="col">RSS (MiB)</th><th scope="col">JS gzip (B)</th></tr></thead>
+    <tbody><tr><th scope="row">Oxact</th><td>428</td><td>135.04</td><td>147.0</td><td>77,368</td></tr><tr><th scope="row">Rari 0.18.4</th><td>336</td><td>137.34</td><td>171.7</td><td>104,284</td></tr><tr><th scope="row">Next.js 16.4.6</th><td>215</td><td>218.11</td><td>387.2</td><td>135,744</td></tr></tbody></table></div></div>
+    <p class="note">Rex had lower p99 and less JS than Oxact SSR. Throughput order changed in four-connection tests. The physical core was shared. <a href="docs/benchmarks">Read the method and all five rounds →</a></p>
+  </div>
+</section>
+
+<section id="por-dentro">
+  <div class="largura">
+    <p class="rotulo">03 / Guides</p>
+    <h2 class="titulo">What runs where</h2>
+    <p class="sub-sec">Choose a rendering strategy, configure caching and decide who can run an action.</p>
+    <div class="recursos"><a class="recurso" href="docs/so-o-necessario"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-corte"/></svg></span><h3>Only the JS and CSS you need</h3><p>Check route assets with <code>npm run build -- --analyze</code>.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a><a class="recurso" href="docs/rsc"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-react"/></svg></span><h3>Server Components</h3><p>Enable <code>rsc: true</code> for the app and mark interactive boundaries with <code>"use client"</code>.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a><a class="recurso" href="docs/cache"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Cache on Redis</h3><p>Use ISR for public content and keep private data out of shared caches.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a><a class="recurso" href="docs/seguranca"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg></span><h3>Security before JS</h3><p>Origin, session, permission, rate limit and schema checked before the action runs.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a><a class="recurso" href="docs/route-handlers"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><h3>Route handlers and proxy</h3><p><code>route.ts</code> with SSE, <code>proxy.ts</code>, redirects and rewrites applied in Rust.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a><a class="recurso" href="docs/observabilidade"><span class="ic-caixa"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>OpenTelemetry</h3><p>OTLP traces emitted by Rust, from HTTP to render.</p><span class="ler">Read<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span></a></div>
+    <div class="migrar">
+      <div><h3>Already using Next.js?</h3><p>Preview with <code>migrate</code>. Review outstanding changes before generating a copy.</p></div>
+      <a class="botao" href="docs/migrar-do-next"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Migration guide</a>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="compacta">
+  <div class="largura">
+    <p class="rotulo">04 / Overview</p>
+    <h2 class="titulo">Find Ana in a list of 300.</h2>
+    <p class="sub-sec">Follow a real search, sort and profile view. The numbers come from this demo, with external scripts compressed using gzip. Synthetic narration in English.</p>
+    <div class="film">
+    <video id="player" aria-label="Oxact overview" preload="none" controls playsinline poster="../assets/video/oxact-film-en-capa.jpg">
+      <source src="../assets/video/oxact-film-en.mp4" type="video/mp4">
+      <track kind="captions" src="../assets/video/oxact-film-en.vtt" srclang="en" label="English">
+    </video>
+    <button type="button" class="film-start" aria-controls="player" hidden><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play · 32 s</button>
+    </div>
+    <details class="transcript">
+      <summary>Read the transcript</summary>
+      <p>Three hundred people in a directory. If you’re just reading, why download code for interactions? Here, the server sends the complete page, without any JavaScript. Now open the interactive version. Search for Ana, sort by points, and open the top scorer’s profile. Both searching and sorting happened in your browser, without downloading any more code. You write React. The server runs on Rust. Oxact. Just what each page needs.</p>
+    </details>
+  </div>
+</section>
+
+<section id="comecar">
+  <div class="largura">
+    <p class="rotulo">05 / Community</p>
+    <h2 class="titulo">Try a real route</h2>
+    <p class="sub-sec">Repository access is required. If you have a clone, try the tutorial. When opening an issue, include the version, expected result and a minimal example without private data. Fixes in either language are welcome.</p>
+    <div class="botoes">
+      <a class="botao principal" href="docs/instalacao">Installation</a>
+      <a class="botao" href="docs/tutorial">SQLite tutorial →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="largura">
+    <div class="rodape-grade">
+      <div><a class="marca oxact" href="./" aria-label="Oxact"></a><p>React and TypeScript on Rust and V8.</p></div>
+      <div><h4>Documentation</h4><ul><li><a href="docs/"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Introduction</a></li><li><a href="docs/tutorial"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Tutorial</a></li><li><a href="docs/migrar-do-next"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Migrate from Next</a></li></ul></div><div><h4>More</h4><ul><li><a href="#benchmarks"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Benchmarks</a></li><li><a href="#video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Video</a></li></ul></div><div><h4>Project</h4><ul><li><a href="docs/api"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>API</a></li><li><a href="../#sem-redirecionar"><svg class="ic" aria-hidden="true"><use href="#i-globo"/></svg>Português</a></li></ul></div>
+    </div>
+    <div class="rodape-base"><span>Local measurements · 18 Dec 2026</span><span>Oxact · MIT</span></div>
+  </div>
+</footer>
+
+<script>
+  window.LANG = "en";
+  window.L = {"sessaoPolicy":"session and policy","curto":"fewer than 3 characters","longo":"more than 80 characters","jsNemRodou":"(your JS never ran)","chamadas":"{n}/10 calls","invalid":"invalid data","limit":"too many requests"};
+</script>
+<script src="../assets/home.js" defer></script>
+</body>
+</html>

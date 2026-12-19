@@ -1,0 +1,61 @@
+name: Release
+
+# Publica o CLI e os pacotes no npm quando uma tag v* é criada.
+# Requer o segredo NPM_TOKEN.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, package: cli-linux-x64-gnu }
+          - { os: ubuntu-24.04-arm, package: cli-linux-arm64-gnu }
+          - { os: macos-14, package: cli-darwin-arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cargo build --release -p oxact-cli
+      - run: node scripts/npm-binaries.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.package }}
+          path: npm/${{ matrix.package }}/bin/oxact
+
+  publish:
+    needs: binaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: corepack enable
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Coloca cada binário no seu pacote
+        run: |
+          for dir in artifacts/*; do
+            name=$(basename "$dir")
+            install -m 755 "$dir/oxact" "npm/$name/bin/oxact"
+          done
+      - name: Versão da tag em todos os pacotes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for pkg in packages/*/package.json npm/*/package.json; do
+            node -e "const f='$pkg';const p=require('./'+f);p.version='$version';delete p.private;require('fs').writeFileSync(f, JSON.stringify(p,null,2)+'\n')"
+          done
+      - run: pnpm install --frozen-lockfile=false
+      - run: node scripts/build-packages.mjs
+      - run: pnpm -r --filter "./npm/*" --filter "./packages/*" publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

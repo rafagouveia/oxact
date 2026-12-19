@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+main {
+  padding: 1.5rem;
+  max-width: 40rem;
+}

@@ -1,0 +1,109 @@
+info	date	2026-11-21T21:07Z
+info	cpu	AMD Ryzen 7 5700X3D 8-Core Processor
+info	load	7.28 6.87 7.00
+info	connections	64
+info	duration	10
+#	rodada	alvo	threads	cenário	req/s	p50	p99	KB	erros	cpu_us_por_req	rss_mb
+boot	1	base	1	142
+run	1	base	1	pesada	379	164.86	318.46	78.0	0	1477.57	128
+run	1	base	1	leve	13695	5.04	11.29	0.5	0	36.5097	122
+run	1	base	1	cache	14966	4.74	8.57	78.0	0	28.5313	123
+run	1	base	1	fragmento	3606	18.59	35.71	79.2	0	158.625	129
+boot	1	ssr	1	193
+run	1	ssr	1	pesada	638	85.76	243.07	78.0	0	1587.77	119
+run	1	ssr	1	leve	12662	4.41	20.94	0.5	0	67.4459	119
+run	1	ssr	1	cache	19439	2.38	11.58	78.0	0	39.7654	120
+run	1	ssr	1	fragmento	6411	9.34	17.47	79.2	0	155.982	131
+boot	1	rsc	1	112
+run	1	rsc	1	pesada	102	581.12	1085.44	78.0	0	10235.3	143
+run	1	rsc	1	leve	4419	13.62	28.70	0.5	0	226.069	135
+run	1	rsc	1	cache	31141	1.94	3.48	78.0	0	32.0478	128
+run	1	rsc	1	fragmento	1998	29.61	61.05	78.1	0	500.501	147
+run	1	rsc	1	pesada-flight	74	878.08	1160.19	156.2	0	13189.2	165
+run	1	rsc	1	leve-flight	7555	6.94	26.50	1.2	0	118.729	141
+boot	1	base	8	69
+run	1	base	8	pesada	2374	22.73	64.70	78.0	0	3021.9	465
+run	1	base	8	leve	86141	0.63	1.60	0.5	0	81.2621	471
+run	1	base	8	cache	124676	0.42	1.96	78.0	0	49.9374	476
+run	1	base	8	fragmento	24073	2.32	15.76	79.2	0	293.358	519
+boot	1	ssr	8	128
+run	1	ssr	8	pesada	2420	21.49	60.70	78.0	0	2967.36	447
+run	1	ssr	8	leve	96090	0.62	1.51	0.5	0	79.9147	460
+run	1	ssr	8	cache	111961	0.50	2.12	78.0	0	51.5447	471
+run	1	ssr	8	fragmento	24183	2.46	6.88	79.2	0	313.65	510
+boot	1	rsc	8	263
+run	1	rsc	8	pesada	262	223.74	625.15	78.0	0	21431.3	621
+run	1	rsc	8	leve	11229	3.83	29.77	0.5	0	436.459	552
+run	1	rsc	8	cache	85274	0.56	3.71	78.0	0	53.076	581
+run	1	rsc	8	fragmento	6902	8.31	24.03	78.1	0	1142.71	716
+run	1	rsc	8	pesada-flight	416	112.13	564.74	156.2	0	16132.2	684
+run	1	rsc	8	leve-flight	30898	1.26	15.88	1.2	0	220.37	617
+boot	2	base	1	98
+run	2	base	1	pesada	694	84.61	168.83	78.0	0	1448.13	120
+run	2	base	1	leve	26963	2.18	5.08	0.5	0	37.0137	126
+run	2	base	1	cache	34231	1.80	2.85	78.0	0	29.038	126
+run	2	base	1	fragmento	3436	17.89	40.13	79.2	0	272.119	134
+boot	2	ssr	1	163
+run	2	ssr	1	pesada	549	88.51	276.22	78.0	0	1770.49	118
+run	2	ssr	1	leve	27775	2.13	5.02	0.5	0	36.0036	122
+run	2	ssr	1	cache	34340	1.83	2.39	78.0	0	29.1206	125
+run	2	ssr	1	fragmento	6386	9.41	18.35	79.2	0	156.436	131
+boot	2	rsc	1	213
+run	2	rsc	1	pesada	47	1377.28	2238.46	78.0	0	22361.7	153
+run	2	rsc	1	leve	3270	16.54	46.11	0.5	0	303.058	152
+run	2	rsc	1	cache	32545	1.88	3.70	78.0	0	30.4809	138
+run	2	rsc	1	fragmento	1404	41.73	84.80	78.1	0	710.826	167
+run	2	rsc	1	pesada-flight	74	868.35	1366.02	156.2	0	12743.2	163
+run	2	rsc	1	leve-flight	7077	8.01	28.25	1.2	0	138.053	146
+boot	2	base	8	89
+run	2	base	8	pesada	2653	23.47	40.38	78.0	0	3002.64	451
+run	2	base	8	leve	85553	0.65	2.57	0.5	0	81.5284	497
+run	2	base	8	cache	86960	0.47	4.33	78.0	0	44.1007	478
+run	2	base	8	fragmento	25300	2.47	5.47	79.2	0	310.474	524
+boot	2	ssr	8	175
+run	2	ssr	8	pesada	2427	22.54	76.16	78.0	0	2968.69	455
+run	2	ssr	8	leve	86595	0.61	1.96	0.5	0	80.3973	471
+run	2	ssr	8	cache	130929	0.42	1.96	78.0	0	43.0615	473
+run	2	ssr	8	fragmento	21950	2.33	24.09	79.2	0	309.932	510
+boot	2	rsc	8	151
+run	2	rsc	8	pesada	229	225.79	1958.91	78.0	0	23305.7	602
+run	2	rsc	8	leve	15183	2.66	27.15	0.5	0	427.386	588
+run	2	rsc	8	cache	97098	0.52	3.24	78.0	0	56.0053	540
+run	2	rsc	8	fragmento	5943	8.59	62.11	78.1	0	1179.71	652
+run	2	rsc	8	pesada-flight	497	109.82	551.93	156.2	0	13376.3	652
+run	2	rsc	8	leve-flight	34659	1.24	12.76	1.2	0	201.766	592
+boot	3	base	1	136
+run	3	base	1	pesada	301	193.15	456.45	78.0	0	1936.88	124
+run	3	base	1	leve	14273	5.03	10.09	0.5	0	35.5216	120
+run	3	base	1	cache	14410	4.83	8.83	78.0	0	29.1464	119
+run	3	base	1	fragmento	3162	19.28	49.15	79.2	0	166.034	128
+boot	3	ssr	1	114
+run	3	ssr	1	pesada	368	167.42	340.74	78.0	0	1456.52	127
+run	3	ssr	1	leve	13922	5.03	11.57	0.5	0	36.4172	124
+run	3	ssr	1	cache	15815	4.66	8.26	78.0	0	27.5055	128
+run	3	ssr	1	fragmento	3147	19.61	40.38	79.2	0	166.826	135
+boot	3	rsc	1	146
+run	3	rsc	1	pesada	55	1076.22	1884.16	78.0	0	10945.5	152
+run	3	rsc	1	leve	1956	29.66	71.74	0.5	0	274.54	127
+run	3	rsc	1	cache	15873	4.62	8.34	78.0	0	27.405	149
+run	3	rsc	1	fragmento	897	68.93	145.15	78.1	0	617.614	160
+run	3	rsc	1	pesada-flight	88	741.89	1224.70	156.2	0	6306.82	183
+run	3	rsc	1	leve-flight	4834	11.25	35.55	1.2	0	110.881	153
+boot	3	base	8	111
+run	3	base	8	pesada	1978	26.75	82.56	78.0	0	3603.64	456
+run	3	base	8	leve	88942	0.63	1.52	0.5	0	78.9054	467
+run	3	base	8	cache	134591	0.38	1.77	78.0	0	45.5677	475
+run	3	base	8	fragmento	17411	3.13	16.40	79.2	0	403.481	515
+boot	3	ssr	8	105
+run	3	ssr	8	pesada	2301	23.65	66.24	78.0	0	3096.48	462
+run	3	ssr	8	leve	89242	0.62	1.44	0.5	0	78.6401	471
+run	3	ssr	8	cache	144670	0.38	1.70	78.0	0	41.0866	481
+run	3	ssr	8	fragmento	22445	2.69	6.80	79.2	0	343.907	521
+boot	3	rsc	8	104
+run	3	rsc	8	pesada	407	147.20	281.60	78.0	0	19486.5	667
+run	3	rsc	8	leve	19834	2.41	14.14	0.5	0	395.583	642
+run	3	rsc	8	cache	135753	0.41	1.74	78.0	0	44.3894	549
+run	3	rsc	8	fragmento	6668	8.70	25.66	78.1	0	1181.01	663
+run	3	rsc	8	pesada-flight	684	89.98	174.97	156.2	0	11611.1	642
+run	3	rsc	8	leve-flight	38362	1.27	9.94	1.2	0	200.381	591
+info	load_fim	15.04 14.23 11.89

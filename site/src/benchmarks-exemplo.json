@@ -1,0 +1,45 @@
+{
+  "_aviso": "Números INVENTADOS, só para desenhar a home antes da rodada nova (node site/gerar.mjs --exemplo). Nunca publique com eles.",
+  "latest": {
+    "names": { "vinext": "Vinext" },
+    "runs": [
+      { "scenario": "pesada", "framework": "vinext", "procs": 1, "rps": 148, "p99": 905.3, "kb": 262 },
+      { "scenario": "leve", "framework": "vinext", "procs": 1, "rps": 1910, "p99": 61.2, "kb": 4.6 },
+      { "scenario": "cache", "framework": "vinext", "procs": 1, "rps": 2630, "p99": 48.5, "kb": 262 },
+      { "scenario": "pesada-navegador", "framework": "vinext", "procs": 1, "rps": 131, "p99": 990.1, "kb": 14.8 },
+      { "scenario": "pesada", "framework": "vinext", "procs": 16, "rps": 760, "p99": 231.4, "kb": 262 },
+      { "scenario": "leve", "framework": "vinext", "procs": 16, "rps": 9850, "p99": 29.9, "kb": 4.6 },
+      { "scenario": "cache", "framework": "vinext", "procs": 16, "rps": 14100, "p99": 19.7, "kb": 262 },
+      { "scenario": "rsc-pesada", "framework": "oxact", "procs": 1, "rps": 102, "p99": 1085.4, "kb": 78 },
+      { "scenario": "rsc-pesada", "framework": "next", "procs": 1, "rps": 66, "p99": 5963.8, "kb": 267.1 },
+      { "scenario": "rsc-pesada", "framework": "vinext", "procs": 1, "rps": 148, "p99": 905.3, "kb": 262 },
+      { "scenario": "rsc-leve", "framework": "oxact", "procs": 1, "rps": 4419, "p99": 28.7, "kb": 0.5 },
+      { "scenario": "rsc-leve", "framework": "next", "procs": 1, "rps": 717, "p99": 142.6, "kb": 5 },
+      { "scenario": "rsc-leve", "framework": "vinext", "procs": 1, "rps": 1910, "p99": 61.2, "kb": 4.6 },
+      { "scenario": "rsc-cache", "framework": "oxact", "procs": 1, "rps": 31141, "p99": 3.5, "kb": 78 },
+      { "scenario": "rsc-cache", "framework": "next", "procs": 1, "rps": 790, "p99": 156.9, "kb": 267.7 },
+      { "scenario": "rsc-cache", "framework": "vinext", "procs": 1, "rps": 2630, "p99": 48.5, "kb": 262 }
+    ],
+    "meta": [
+      { "framework": "vinext", "procs": 1, "startupMs": 310, "rssMb": 262 },
+      { "framework": "vinext", "procs": 16, "startupMs": 640, "rssMb": 3120 }
+    ],
+    "metrics": {
+      "js_kb_static": { "label": "JS numa página estática (gzip)", "unit": "KB", "frameworks": { "oxact": { "median": 0 }, "next": { "median": 103.4 }, "vinext": { "median": 87.9 }, "react-router": { "median": 96.2 } } },
+      "js_kb_interactive": { "label": "JS numa página interativa (gzip)", "unit": "KB", "frameworks": { "oxact": { "median": 61.8 }, "next": { "median": 118.5 }, "vinext": { "median": 95.7 }, "react-router": { "median": 98.1 } } },
+      "css_kb": { "label": "CSS por rota (gzip)", "unit": "KB", "frameworks": { "oxact": { "median": 2.1 }, "next": { "median": 9.8 }, "vinext": { "median": 9.6 }, "react-router": { "median": 9.8 } } },
+      "image_kb": { "label": "Imagem 1200 px, Accept com AVIF", "unit": "KB", "frameworks": { "oxact": { "median": 38.2 }, "next": { "median": 41.5 }, "vinext": { "median": 212.7 } } },
+      "ppr_ttfb_ms": { "label": "PPR: TTFB do shell", "unit": "ms", "frameworks": { "oxact": { "median": 0.8 }, "next": { "median": 4.1 } } }
+    }
+  },
+  "dev": {
+    "metrics": {
+      "build_clean": { "frameworks": { "vinext": { "median": 1710 } } },
+      "rebuild": { "frameworks": { "vinext": { "median": 1650 } } },
+      "dev_hydrated_cold": { "frameworks": { "vinext": { "median": 1290 } } },
+      "hmr": { "frameworks": { "vinext": { "median": 58 } } },
+      "deploy_start": { "frameworks": { "vinext": { "median": 182 } } },
+      "artifact_tar_mb": { "frameworks": { "vinext": { "median": 9.4 } } }
+    }
+  }
+}

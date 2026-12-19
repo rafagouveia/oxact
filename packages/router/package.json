@@ -1,0 +1,104 @@
+{
+  "name": "@oxact/router",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./image": "./src/image.tsx",
+    "./script": "./src/script.tsx",
+    "./font": "./src/font.ts",
+    "./render-context": "./src/render-context.ts",
+    "./errors": "./src/errors.ts",
+    "./match": "./src/match.ts",
+    "./metadata": "./src/metadata.tsx",
+    "./defaults": "./src/defaults.tsx",
+    "./action-error": "./src/action-error.ts",
+    "./typed-routes": "./src/typed-routes.ts",
+    "./form": "./src/form.tsx",
+    "./i18n": "./src/i18n.ts",
+    "./slots": "./src/slots.ts",
+    "./prerender": "./src/prerender.tsx",
+    "./cache-key": "./src/cache-key.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./image": {
+        "types": "./dist/image.d.ts",
+        "default": "./dist/image.js"
+      },
+      "./script": {
+        "types": "./dist/script.d.ts",
+        "default": "./dist/script.js"
+      },
+      "./font": {
+        "types": "./dist/font.d.ts",
+        "default": "./dist/font.js"
+      },
+      "./render-context": {
+        "types": "./dist/render-context.d.ts",
+        "default": "./dist/render-context.js"
+      },
+      "./errors": {
+        "types": "./dist/errors.d.ts",
+        "default": "./dist/errors.js"
+      },
+      "./match": {
+        "types": "./dist/match.d.ts",
+        "default": "./dist/match.js"
+      },
+      "./metadata": {
+        "types": "./dist/metadata.d.ts",
+        "default": "./dist/metadata.js"
+      },
+      "./defaults": {
+        "types": "./dist/defaults.d.ts",
+        "default": "./dist/defaults.js"
+      },
+      "./action-error": {
+        "types": "./dist/action-error.d.ts",
+        "default": "./dist/action-error.js"
+      },
+      "./typed-routes": {
+        "types": "./dist/typed-routes.d.ts",
+        "default": "./dist/typed-routes.js"
+      },
+      "./form": {
+        "types": "./dist/form.d.ts",
+        "default": "./dist/form.js"
+      },
+      "./i18n": {
+        "types": "./dist/i18n.d.ts",
+        "default": "./dist/i18n.js"
+      },
+      "./slots": {
+        "types": "./dist/slots.d.ts",
+        "default": "./dist/slots.js"
+      },
+      "./prerender": {
+        "types": "./dist/prerender.d.ts",
+        "default": "./dist/prerender.js"
+      },
+      "./cache-key": {
+        "types": "./dist/cache-key.d.ts",
+        "default": "./dist/cache-key.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy · Oxact Docs</title>
+<meta name="description" content="Gere um executável único com o app, rode atrás de um proxy com TLS e escale para várias réplicas.">
+<link rel="alternate" hreflang="en" href="../en/docs/deploy">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/deploy" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/deploy#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy" aria-current="page">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Produção</p>
+    <h1>Deploy</h1>
+    <p class="descricao">Gere um executável único com o app, rode atrás de um proxy com TLS e escale para várias réplicas.</p>
+    <article class="prosa">
+<p>Esta página mostra como colocar um app em produção: gerar o executável, rodar atrás de um proxy com HTTPS, empacotar num contêiner ou num serviço do systemd e escalar para mais de uma réplica.</p>
+<h2 id="monte-a-configuracao"><a class="ancora" href="#monte-a-configuracao" aria-label="Link para esta seção">#</a>Monte a configuração</h2>
+<p>Escolha o destino, o banco e o proxy. O gerador monta os arquivos com o que está explicado no resto da página.</p>
+<div data-widget="deploy"></div>
+<h2 id="o-executavel-unico"><a class="ancora" href="#o-executavel-unico" aria-label="Link para esta seção">#</a>O executável único</h2>
+<p><code>npm run build -- --binary</code> faz o build de produção e grava um executável com o app inteiro dentro:</p>
+<div class="codigo abas-codigo" data-grupo="pm"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-12-t0" aria-controls="abas-12-p0" aria-selected="true" data-valor="npm">npm</button><button type="button" role="tab" id="abas-12-t1" aria-controls="abas-12-p1" aria-selected="false" data-valor="pnpm">pnpm</button><button type="button" role="tab" id="abas-12-t2" aria-controls="abas-12-p2" aria-selected="false" data-valor="yarn">yarn</button><button type="button" role="tab" id="abas-12-t3" aria-controls="abas-12-p3" aria-selected="false" data-valor="bun">bun</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-12-p0" aria-labelledby="abas-12-t0"><pre><code class="lang-bash"><span class="tk-p">$ </span>npm run build:binary</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-12-p1" aria-labelledby="abas-12-t1" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>pnpm build:binary</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-12-p2" aria-labelledby="abas-12-t2" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>yarn build:binary</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-12-p3" aria-labelledby="abas-12-t3" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>bun run build:binary</code></pre></div></div>
+<p>O script <code>build:binary</code> do template roda <code>npm run build:binary</code>. O caminho é o do arquivo, não de uma pasta: se <code>dist/app</code> já for uma pasta, o build para com <code>--binary dist/app: é uma pasta; informe o caminho do arquivo (ex.: dist/app)</code>.</p>
+<p>O que vai dentro do executável:</p>
+<ul><li>o runtime (o próprio binário do Oxact, com o V8);</li><li>o bundle de servidor (<code>dist/server/entry.js</code>) e o snapshot do V8 com o app já avaliado (<code>dist/server/snapshot.bin</code>);</li><li>todos os arquivos do cliente (<code>dist/client</code>), com as variantes brotli e gzip calculadas no build.</li></ul>
+<p>No servidor não precisa de Node, de <code>node_modules</code> nem da pasta <code>dist/</code>. Copie o arquivo e rode:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>scp dist/app servidor:/srv/meu-app/app
+<span class="tk-p">$ </span>ssh servidor
+<span class="tk-p">$ </span><span class="tk-k">cd</span> /srv/meu-app
+<span class="tk-p">$ </span>env <span class="tk-n">HOST</span>=0.0.0.0 <span class="tk-n">PORT</span>=3000 <span class="tk-n">OXACT_SECRET</span>=... <span class="tk-n">DATABASE_URL</span>=sqlite:app.db ./app</code></pre></div>
+<p>O executável aceita as mesmas opções do <code>npm start</code> (veja <a href="cli">CLI</a>). Os isolates sobem do snapshot: no exemplo do repositório, 4 isolates ficam prontos em 12 ms.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Plataforma</span></div><p>O executável roda no mesmo sistema e arquitetura em que foi gerado. Há binário pré-compilado do CLI para Linux x64 e arm64 (glibc) e macOS arm64. Para um servidor Linux x64, gere o build numa máquina (ou contêiner) Linux x64.</p></aside>
+<h2 id="atras-de-um-proxy-com-tls"><a class="ancora" href="#atras-de-um-proxy-com-tls" aria-label="Link para esta seção">#</a>Atrás de um proxy com TLS</h2>
+<p>O servidor fala HTTP/1 sem TLS. HTTPS e HTTP/2 ficam num proxy na frente (Caddy, Nginx, o balanceador da nuvem).</p>
+<p>Por padrão o cookie de sessão sai com <code>Secure</code>, e o navegador só o envia por HTTPS. Atrás do proxy isso funciona sem nada a mais: o navegador fala HTTPS com o proxy.</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-13-t0" aria-controls="abas-13-p0" aria-selected="true" data-valor="Caddyfile">Caddyfile</button><button type="button" role="tab" id="abas-13-t1" aria-controls="abas-13-p1" aria-selected="false" data-valor="nginx.conf">nginx.conf</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-13-p0" aria-labelledby="abas-13-t0"><pre><code class="lang-text">exemplo.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000 {
+		# entrega cada pedaço do streaming (Suspense) assim que chega
+		flush_interval -1
+	}
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-13-p1" aria-labelledby="abas-13-t1" hidden><pre><code class="lang-text">server {
+    listen 443 ssl;
+    http2 on;
+    server_name exemplo.com;
+    ssl_certificate     /etc/letsencrypt/live/exemplo.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/exemplo.com/privkey.pem;
+
+    gzip on;
+    gzip_types text/html;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        # sem buffer: o HTML em streaming chega aos poucos
+        proxy_buffering off;
+    }
+}</code></pre></div></div>
+<p>Três detalhes do proxy:</p>
+<ul><li><strong>Repasse o <code>Host</code> original.</strong> A proteção contra CSRF das actions compara o <code>Origin</code> com o <code>Host</code> quando o navegador não manda <code>Sec-Fetch-Site</code>. No Nginx, <code>proxy_set_header Host $host</code>.</li><li><strong>Não segure o streaming.</strong> Páginas com Suspense chegam em pedaços. Com buffer no proxy, o usuário só vê a página quando ela termina.</li><li><strong>Informe o IP do proxy.</strong> Com <code>OXACT_TRUSTED_PROXIES=127.0.0.1</code> (ou a faixa do balanceador), o rate limit conta pelo IP do cliente, lido do <code>X-Forwarded-For</code>. Sem isso, todos os usuários dividem a cota do IP do proxy. Veja <a href="seguranca#ip-do-cliente-atras-de-um-proxy">Segurança</a>.</li></ul>
+<h3 id="compressao"><a class="ancora" href="#compressao" aria-label="Link para esta seção">#</a>Compressão</h3>
+<p>O servidor comprime o HTML renderizado a cada requisição, em streaming: cada pedaço que o React escreve é comprimido e enviado na hora, então o primeiro byte e os Suspense não esperam o fim da página. A codificação vem do <code>Accept-Encoding</code>: brotli (nível 4), zstd (nível 3) ou gzip (nível 1). Respostas completas abaixo de 1 KiB saem sem compressão, e todas levam <code>Vary: Accept-Encoding</code>. Os arquivos do cliente saem pré-comprimidos do build (brotli 11), e as páginas ISR são comprimidas uma vez, ao entrar no cache.</p>
+<p>Por isso o <code>encode</code> do Caddy e o <code>gzip</code> do Nginx acima são opcionais: o proxy repassa a resposta já comprimida. Se uma CDN ou o proxy comprime de qualquer jeito, desligue no servidor e economize a CPU:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--compression</span> off</code></pre></div>
+<p>O custo e o ganho medidos estão em <a href="desempenho">Desempenho</a>.</p>
+<h3 id="etag-e-304"><a class="ancora" href="#etag-e-304" aria-label="Link para esta seção">#</a>ETag e 304</h3>
+<p>Os arquivos do cliente e as páginas ISR saem com um ETag forte (hash do conteúdo, com um sufixo por codificação). Quando o navegador ou a CDN revalida com <code>If-None-Match</code>, a resposta é <code>304</code> sem corpo.</p>
+<h3 id="http-sem-tls-insecure-cookies"><a class="ancora" href="#http-sem-tls-insecure-cookies" aria-label="Link para esta seção">#</a>HTTP sem TLS: <code>--insecure-cookies</code></h3>
+<p>Numa rede local sem HTTPS, o navegador descarta o cookie <code>Secure</code> e o login não funciona. Para esse caso:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--insecure-cookies</span></code></pre></div>
+<p>Use só em rede local ou em testes. Não existe variável de ambiente equivalente: a flag precisa estar na linha de comando. Em <code>npm run dev</code> os cookies já saem sem <code>Secure</code>.</p>
+<h2 id="conteiner"><a class="ancora" href="#conteiner" aria-label="Link para esta seção">#</a>Contêiner</h2>
+<p>O executável precisa só da biblioteca C do sistema. A imagem <code>distroless/cc</code> tem isso e nada mais:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">Dockerfile</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-dockerfile"><span class="tk-c"># 1. Build: precisa de Node para rodar o Vite</span>
+<span class="tk-k">FROM</span> node:24-bookworm AS build
+<span class="tk-k">WORKDIR</span> /app
+<span class="tk-k">COPY</span> package.json package-lock.json ./
+<span class="tk-k">RUN</span> npm ci
+<span class="tk-k">COPY</span> . .
+<span class="tk-k">RUN</span> npm run build:binary
+<span class="tk-c">
+# 2. Produção: só o executável</span>
+<span class="tk-k">FROM</span> gcr.io/distroless/cc-debian12:nonroot
+<span class="tk-k">COPY</span> --from=build /app/dist/app /app
+<span class="tk-k">ENV</span> <span class="tk-n">HOST</span>=0.0.0.0 <span class="tk-n">PORT</span>=3000
+<span class="tk-k">EXPOSE</span> 3000
+<span class="tk-k">ENTRYPOINT</span> [<span class="tk-s">&quot;/app&quot;</span>]</code></pre></div>
+<ul><li><code>HOST=0.0.0.0</code> é obrigatório no contêiner: o padrão <code>127.0.0.1</code> só aceita conexões de dentro dele.</li><li>Passe <code>OXACT_SECRET</code> e <code>DATABASE_URL</code> na hora de rodar (<code>docker run -e</code>, <code>env_file</code> do Compose, secrets do orquestrador), não no <code>Dockerfile</code>.</li><li>Com SQLite, monte um volume e aponte o banco para ele: <code>DATABASE_URL=sqlite:/data/app.db</code>.</li></ul>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>docker build <span class="tk-a">-t</span> meu-app .
+<span class="tk-p">$ </span>docker run <span class="tk-a">-p</span> 3000:3000 <span class="tk-a">-v</span> dados:/data \
+<span class="tk-saida">    -e OXACT_SECRET -e DATABASE_URL=sqlite:/data/app.db meu-app</span></code></pre></div>
+<h2 id="systemd"><a class="ancora" href="#systemd" aria-label="Link para esta seção">#</a>systemd</h2>
+<p>Numa VPS, um serviço do systemd reinicia o app se ele cair e guarda os logs no journal.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">/etc/systemd/system/meu-app.service</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ini"><span class="tk-t">[Unit]</span>
+<span class="tk-a">Description</span>=meu-app
+<span class="tk-a">After</span>=network-online.target
+<span class="tk-a">Wants</span>=network-online.target
+
+<span class="tk-t">[Service]</span>
+<span class="tk-a">User</span>=meu-app
+<span class="tk-a">WorkingDirectory</span>=/srv/meu-app
+<span class="tk-a">ExecStart</span>=/srv/meu-app/app
+<span class="tk-a">EnvironmentFile</span>=/etc/meu-app.env
+<span class="tk-a">Restart</span>=on-failure
+<span class="tk-c"># encerramento gracioso: SIGTERM e até 30 s para terminar as respostas</span>
+<span class="tk-a">KillSignal</span>=SIGTERM
+<span class="tk-a">TimeoutStopSec</span>=30
+<span class="tk-a">NoNewPrivileges</span>=true
+<span class="tk-a">ProtectSystem</span>=strict
+<span class="tk-a">ReadWritePaths</span>=/srv/meu-app/dados
+
+<span class="tk-t">[Install]</span>
+<span class="tk-a">WantedBy</span>=multi-user.target</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">/etc/meu-app.env</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ini"><span class="tk-a">HOST</span>=127.0.0.1
+<span class="tk-a">PORT</span>=3000
+<span class="tk-a">OXACT_SECRET</span>=troque-por-um-valor-aleatorio-de-48-caracteres
+<span class="tk-a">DATABASE_URL</span>=sqlite:/srv/meu-app/dados/app.db</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span><span class="tk-k">sudo</span> chmod 600 /etc/meu-app.env
+<span class="tk-p">$ </span><span class="tk-k">sudo</span> systemctl daemon-reload
+<span class="tk-p">$ </span><span class="tk-k">sudo</span> systemctl enable <span class="tk-a">--now</span> meu-app
+<span class="tk-p">$ </span>journalctl <span class="tk-a">-u</span> meu-app <span class="tk-a">-f</span></code></pre></div>
+<p><code>HOST=127.0.0.1</code> deixa a porta acessível só para o proxy na mesma máquina.</p>
+<h2 id="servir-a-pasta-dist"><a class="ancora" href="#servir-a-pasta-dist" aria-label="Link para esta seção">#</a>Servir a pasta <code>dist/</code></h2>
+<p>Sem <code>--binary</code>, o build fica em <code>dist/</code> e o <code>npm start</code> serve a pasta:</p>
+<div class="codigo abas-codigo" data-grupo="pm"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-14-t0" aria-controls="abas-14-p0" aria-selected="true" data-valor="npm">npm</button><button type="button" role="tab" id="abas-14-t1" aria-controls="abas-14-p1" aria-selected="false" data-valor="pnpm">pnpm</button><button type="button" role="tab" id="abas-14-t2" aria-controls="abas-14-p2" aria-selected="false" data-valor="yarn">yarn</button><button type="button" role="tab" id="abas-14-t3" aria-controls="abas-14-p3" aria-selected="false" data-valor="bun">bun</button></div><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><div class="aba-painel" role="tabpanel" id="abas-14-p0" aria-labelledby="abas-14-t0"><pre><code class="lang-bash"><span class="tk-p">$ </span>npm run build
+<span class="tk-p">$ </span>npm run start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-14-p1" aria-labelledby="abas-14-t1" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>pnpm build
+<span class="tk-p">$ </span>pnpm start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-14-p2" aria-labelledby="abas-14-t2" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>yarn build
+<span class="tk-p">$ </span>yarn start</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-14-p3" aria-labelledby="abas-14-t3" hidden><pre><code class="lang-bash"><span class="tk-p">$ </span>bun run build
+<span class="tk-p">$ </span>bun run start</code></pre></div></div>
+<p><code>npm start -- --dist &lt;pasta&gt;</code> aponta para outra pasta (padrão: <code>dist</code>). Se <code>dist/server/snapshot.bin</code> existir, os isolates sobem dele; senão, o bundle é avaliado em cada isolate. Esse modo precisa do CLI instalado no servidor. O executável único é mais simples de copiar.</p>
+<h2 id="encerramento-gracioso"><a class="ancora" href="#encerramento-gracioso" aria-label="Link para esta seção">#</a>Encerramento gracioso</h2>
+<p>Ao receber <code>SIGTERM</code> ou <code>SIGINT</code> (Ctrl+C), o servidor:</p>
+<ol><li>para de aceitar conexões novas;</li><li>fecha as conexões ociosas e termina as respostas em andamento, inclusive as em streaming (até 30 s), com <code>Connection: close</code>;</li><li>num <a href="#restart-sem-downtime">handoff</a>, antes disso, dá até 2 s para cada conexão keep-alive fechar depois da própria resposta, nunca no meio de um pedido;</li><li>fecha os <a href="route-handlers#websocket">WebSockets</a> com 1001 e espera as tarefas de <a href="cron">cron</a> em andamento;</li><li>sai.</li></ol>
+<p>Quem limita a espera de fora é quem mandou o sinal. Ajuste <code>TimeoutStopSec</code> no systemd ou <code>docker stop -t</code> (padrão: 10 s) para ser maior que a sua renderização mais longa (o limite de uma renderização é 30 s).</p>
+<h2 id="restart-sem-downtime"><a class="ancora" href="#restart-sem-downtime" aria-label="Link para esta seção">#</a>Restart sem downtime</h2>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact start <span class="tk-a">--handoff</span>       <span class="tk-c"> # ou ./meu-app --handoff</span></code></pre></div>
+<p>Use o mesmo comando em todo deploy. Na primeira vez não há ninguém para assumir, e a instância sobe do zero. Nas seguintes:</p>
+<ol><li>a instância nova sobe do snapshot;</li><li>ela pede à antiga, pelo socket de controle, <strong>os mesmos sockets de escuta</strong> (passagem de fd) e a lista de sessões revogadas;</li><li>começa a aceitar e avisa a antiga;</li><li>a antiga drena (com o prazo de 2 s para as keep-alive) e sai sozinha.</li></ol>
+<p>Como o socket é o mesmo, a fila de conexões é uma só e nada se perde. Com um socket novo em <code>SO_REUSEPORT</code>, o que estivesse na fila do antigo levaria um reset. Medido com carga contínua em dois handoffs seguidos: a nova aceita ~50 ms depois de iniciar, com zero pedidos falhados.</p>
+<p>O socket de controle é <code>$TMPDIR/oxact-&lt;porta&gt;.sock</code>, ou o de <code>--handoff-socket</code> (<code>OXACT_HANDOFF_SOCKET</code>). Ele é criado com permissão 0600 e só aceita processos do mesmo usuário. Sem <code>--handoff</code>, uma segunda instância não toma o lugar de quem está no ar. Só em Linux e macOS.</p>
+<p>No systemd o processo principal muda a cada deploy: rode o app com um script que inicie a instância nova com <code>--handoff</code> e espere a antiga sair, ou com um supervisor que aceite troca de PID.</p>
+<h2 id="varias-replicas"><a class="ancora" href="#varias-replicas" aria-label="Link para esta seção">#</a>Várias réplicas</h2>
+<p>Para rodar mais de um processo (várias máquinas, réplicas de contêiner), saiba o que fica em cada processo:</p>
+<div class="tabela"><table><thead><tr><th>O quê</th><th>Onde fica</th><th>Efeito com várias réplicas</th></tr></thead><tbody><tr><td>Sessão</td><td>No cookie, assinado</td><td>Funciona em qualquer réplica, se todas tiverem o mesmo <code>OXACT_SECRET</code></td></tr><tr><td>Páginas ISR</td><td>Memória do processo; com <code>REDIS_URL</code>, também no Redis</td><td>Sem Redis, cada réplica renderiza a própria primeira versão; com Redis, a página de uma serve as outras</td></tr><tr><td><code>cache.get/set/wrap</code> e <code>&lt;Cached&gt;</code></td><td>Memória do processo; com <code>REDIS_URL</code>, também no Redis</td><td>Sem Redis, um valor gravado numa réplica não aparece nas outras; com Redis, <code>wrap</code> acha o valor das outras</td></tr><tr><td><code>revalidateTag</code> / <code>revalidatePath</code></td><td>Memória e, com Redis, todas as réplicas</td><td>Sem Redis, só invalida a réplica que rodou a action; com Redis, chega a todas por pub/sub</td></tr><tr><td>Rate limit das actions</td><td>Memória do processo</td><td>A cota vale por réplica: com 3 réplicas, até 3× o limite</td></tr><tr><td>Banco</td><td>Fora do processo</td><td>Compartilhado</td></tr></tbody></table></div>
+<p>Consequências práticas:</p>
+<ul><li><strong>Defina o mesmo <code>OXACT_SECRET</code> em todas as réplicas.</strong> Sem ele, cada processo gera uma chave aleatória e a sessão criada numa réplica é rejeitada nas outras.</li><li>Não é preciso sticky session para o login. Para o cache, sticky session ajuda: o usuário vê sempre o mesmo cache.</li><li><strong>Com ISR e várias réplicas, aponte todas para o mesmo Redis</strong> (<code>REDIS_URL</code>): o cache passa a ser dividido e <code>revalidateTag</code> chega a todas em milissegundos. Veja <a href="cache#entre-replicas-e-restarts">Cache</a>. Sem Redis, use <code>revalidate</code> curto nas páginas que mudam com actions.</li><li>Numa instância só, <code>OXACT_CACHE_DIR</code> guarda o ISR em disco: depois de um deploy, o processo novo já sai servindo <code>HIT</code>.</li><li>Para traces, <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>; para log de acesso, <code>--access-log json</code>. Veja <a href="observabilidade">Observabilidade</a>.</li></ul>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Um processo já usa todas as CPUs</span></div><p>Um processo sobe um isolate por núcleo (<code>OXACT_WORKERS</code>). Numa máquina só, não rode várias cópias para aproveitar as CPUs: uma cópia já faz isso e compartilha o cache entre os isolates.</p></aside>
+<h2 id="banco-e-migracoes"><a class="ancora" href="#banco-e-migracoes" aria-label="Link para esta seção">#</a>Banco e migrações</h2>
+<ul><li><code>DATABASE_URL</code> aceita <code>sqlite:</code>, <code>postgres://</code> (ou <code>postgresql://</code>) e <code>mysql://</code> (ou <code>mariadb://</code>). O servidor conecta ao subir e para com erro se não conseguir.</li><li>Cada processo abre até <code>2 × isolates + 2</code> conexões. Some isso por réplica ao dimensionar o Postgres.</li><li>SQLite: o arquivo é criado se não existir, em modo WAL e com chaves estrangeiras ligadas. Um caminho relativo é relativo à pasta de onde o processo roda. Com várias réplicas em máquinas diferentes, use Postgres ou MySQL.</li></ul>
+<p>O framework não roda migrações. Rode as suas antes de subir a versão nova, com a ferramenta que você usa (por exemplo, <code>drizzle-kit migrate</code> no pipeline de deploy).</p>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Nada de banco no nível do módulo</span></div><p>O build gera o snapshot avaliando o código de servidor sem banco, cache ou rede. Uma consulta no nível do módulo quebra o build. Coloque o acesso dentro do <code>loader</code> ou da action; para criar tabelas na primeira requisição, use uma função chamada a partir deles.</p></aside>
+<h2 id="build-sem-node-experimental"><a class="ancora" href="#build-sem-node-experimental" aria-label="Link para esta seção">#</a>Build sem Node (experimental)</h2>
+<p><code>npm run build -- --native</code> empacota cliente e servidor com o Rolldown embutido no binário, sem chamar o Node:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact build <span class="tk-a">--native</span> <span class="tk-a">--binary</span> dist/app</code></pre></div>
+<p>Limitações atuais:</p>
+<ul><li>exige um binário compilado com <code>cargo build --features native</code>. O binário pré-compilado do npm não tem essa feature e responde <code>este binário foi compilado sem o build nativo: use cargo build --features native</code>;</li><li>só CSS puro: sem PostCSS nem Tailwind;</li><li>o <code>npm run dev</code> continua usando o Vite;</li><li>instalar as dependências do app ainda exige um gerenciador de pacotes.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="configuracao"><span>Anterior</span><b>Configuração</b></a><a class="prox" href="observabilidade"><span>Próxima</span><b>Observabilidade</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/deploy.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#monte-a-configuracao">Monte a configuração</a></li><li class="n2"><a href="#o-executavel-unico">O executável único</a></li><li class="n2"><a href="#atras-de-um-proxy-com-tls">Atrás de um proxy com TLS</a></li><li class="n3"><a href="#compressao">Compressão</a></li><li class="n3"><a href="#etag-e-304">ETag e 304</a></li><li class="n3"><a href="#http-sem-tls-insecure-cookies">HTTP sem TLS: --insecure-cookies</a></li><li class="n2"><a href="#conteiner">Contêiner</a></li><li class="n2"><a href="#systemd">systemd</a></li><li class="n2"><a href="#servir-a-pasta-dist">Servir a pasta dist/</a></li><li class="n2"><a href="#encerramento-gracioso">Encerramento gracioso</a></li><li class="n2"><a href="#restart-sem-downtime">Restart sem downtime</a></li><li class="n2"><a href="#varias-replicas">Várias réplicas</a></li><li class="n2"><a href="#banco-e-migracoes">Banco e migrações</a></li><li class="n2"><a href="#build-sem-node-experimental">Build sem Node (experimental)</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

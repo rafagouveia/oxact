@@ -1,0 +1,1755 @@
+{
+  "meta": {
+    "date": "2026-11-22T06:04:24.619Z",
+    "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor",
+    "threads": 16,
+    "memory_gib": 23,
+    "kernel": "7.0.0-43-generic",
+    "load_start": "1.67 3.12 7.72",
+    "load_end": "2.04 2.72 6.83",
+    "commit": "c49b1db",
+    "rounds": 3,
+    "hmr_edits": 10,
+    "compress": "zstd",
+    "versions": {
+      "node": "v24.18.0",
+      "pnpm": "12.21.0",
+      "oxact": "oxact 0.0.0",
+      "next": "16.4.6",
+      "vinext": "1.4.6",
+      "vite_vinext": "8.3.8",
+      "react_router": "8.5.1",
+      "react_router_dev": "8.5.1",
+      "vite": "8.3.8",
+      "vite_react_router": "8.3.8",
+      "react": "19.3.1",
+      "chrome": "Google Chrome for Testing 153.0.8010.12"
+    }
+  },
+  "metrics": {
+    "build_clean": {
+      "label": "Build de produção limpo",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1335.9,
+            1334.5,
+            1326.7
+          ],
+          "median": 1334.5,
+          "min": 1326.7,
+          "max": 1335.9,
+          "p95": 1335.9,
+          "n": 3
+        },
+        "oxact-binary": {
+          "samples": [
+            1443.3,
+            1425.6,
+            1409.2
+          ],
+          "median": 1425.6,
+          "min": 1409.2,
+          "max": 1443.3,
+          "p95": 1443.3,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            3283.9,
+            3278.1,
+            3234.6
+          ],
+          "median": 3278.1,
+          "min": 3234.6,
+          "max": 3283.9,
+          "p95": 3283.9,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2381.2,
+            2206.8,
+            2260.9
+          ],
+          "median": 2260.9,
+          "min": 2206.8,
+          "max": 2381.2,
+          "p95": 2381.2,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            587.4,
+            576.5,
+            598.2
+          ],
+          "median": 587.4,
+          "min": 576.5,
+          "max": 598.2,
+          "p95": 598.2,
+          "n": 3
+        }
+      }
+    },
+    "rebuild": {
+      "label": "Rebuild depois de mudar uma linha",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1343.3,
+            1337.2,
+            1347.6
+          ],
+          "median": 1343.3,
+          "min": 1337.2,
+          "max": 1347.6,
+          "p95": 1347.6,
+          "n": 3
+        },
+        "oxact-binary": {
+          "samples": [
+            1411.3,
+            1413.1,
+            1427.2
+          ],
+          "median": 1413.1,
+          "min": 1411.3,
+          "max": 1427.2,
+          "p95": 1427.2,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            1810.4,
+            1792.7,
+            1784.2
+          ],
+          "median": 1792.7,
+          "min": 1784.2,
+          "max": 1810.4,
+          "p95": 1810.4,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2320.5,
+            2322.2,
+            2324.7
+          ],
+          "median": 2322.2,
+          "min": 2320.5,
+          "max": 2324.7,
+          "p95": 2324.7,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            576.3,
+            591.5,
+            587.1
+          ],
+          "median": 587.1,
+          "min": 576.3,
+          "max": 591.5,
+          "p95": 591.5,
+          "n": 3
+        }
+      }
+    },
+    "dev_start_cold": {
+      "label": "Dev: subida até o 1º 200 em / (caches de dev apagados)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            921.6,
+            901.9,
+            907.5
+          ],
+          "median": 907.5,
+          "min": 901.9,
+          "max": 921.6,
+          "p95": 921.6,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            2041.9,
+            1943.8,
+            1963.7
+          ],
+          "median": 1963.7,
+          "min": 1943.8,
+          "max": 2041.9,
+          "p95": 2041.9,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            1994.3,
+            1991,
+            1986.5
+          ],
+          "median": 1991,
+          "min": 1986.5,
+          "max": 1994.3,
+          "p95": 1994.3,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            863.7,
+            843.9,
+            862.8
+          ],
+          "median": 862.8,
+          "min": 843.9,
+          "max": 863.7,
+          "p95": 863.7,
+          "n": 3
+        }
+      }
+    },
+    "dev_start_warm": {
+      "label": "Dev: subida até o 1º 200 em / (caches de dev mantidos)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            821.8,
+            818.3,
+            814.4
+          ],
+          "median": 818.3,
+          "min": 814.4,
+          "max": 821.8,
+          "p95": 821.8,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            1942.7,
+            1965.5,
+            1986
+          ],
+          "median": 1965.5,
+          "min": 1942.7,
+          "max": 1986,
+          "p95": 1986,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            1929.6,
+            1948.4,
+            1918.6
+          ],
+          "median": 1929.6,
+          "min": 1918.6,
+          "max": 1948.4,
+          "p95": 1948.4,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            794.9,
+            819.9,
+            825.7
+          ],
+          "median": 819.9,
+          "min": 794.9,
+          "max": 825.7,
+          "p95": 825.7,
+          "n": 3
+        }
+      }
+    },
+    "dev_hydrated_cold": {
+      "label": "Dev: subida até a página hidratada no navegador (caches apagados)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1256.5,
+            1174.3,
+            1171.6
+          ],
+          "median": 1174.3,
+          "min": 1171.6,
+          "max": 1256.5,
+          "p95": 1256.5,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            2632.2,
+            2524.7,
+            2509
+          ],
+          "median": 2524.7,
+          "min": 2509,
+          "max": 2632.2,
+          "p95": 2632.2,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2837.4,
+            2833,
+            2829.6
+          ],
+          "median": 2833,
+          "min": 2829.6,
+          "max": 2837.4,
+          "p95": 2837.4,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            1200.6,
+            1175.2,
+            1187.6
+          ],
+          "median": 1187.6,
+          "min": 1175.2,
+          "max": 1200.6,
+          "p95": 1200.6,
+          "n": 3
+        }
+      }
+    },
+    "dev_hydrated_warm": {
+      "label": "Dev: subida até a página hidratada no navegador (caches mantidos)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1087.6,
+            1076.2,
+            1071.2
+          ],
+          "median": 1076.2,
+          "min": 1071.2,
+          "max": 1087.6,
+          "p95": 1087.6,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            2526.1,
+            2532,
+            2557.6
+          ],
+          "median": 2532,
+          "min": 2526.1,
+          "max": 2557.6,
+          "p95": 2557.6,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2759.4,
+            2779.6,
+            2758.6
+          ],
+          "median": 2759.4,
+          "min": 2758.6,
+          "max": 2779.6,
+          "p95": 2779.6,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            1114.9,
+            1140,
+            1150.2
+          ],
+          "median": 1140,
+          "min": 1114.9,
+          "max": 1150.2,
+          "p95": 1150.2,
+          "n": 3
+        }
+      }
+    },
+    "hmr": {
+      "label": "HMR: gravação do arquivo → tela atualizada",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            72,
+            59,
+            73,
+            72,
+            54,
+            77,
+            69,
+            50,
+            85,
+            86
+          ],
+          "median": 72,
+          "min": 50,
+          "max": 86,
+          "p95": 86,
+          "n": 10
+        },
+        "next": {
+          "samples": [
+            299,
+            311,
+            297,
+            307,
+            294,
+            291,
+            299,
+            289,
+            284,
+            278
+          ],
+          "median": 295.5,
+          "min": 278,
+          "max": 311,
+          "p95": 311,
+          "n": 10
+        },
+        "vinext": {
+          "samples": [
+            390,
+            385,
+            411,
+            416,
+            402,
+            383,
+            387,
+            379,
+            392,
+            397
+          ],
+          "median": 391,
+          "min": 379,
+          "max": 416,
+          "p95": 416,
+          "n": 10
+        },
+        "react-router": {
+          "samples": [
+            67,
+            71,
+            155,
+            68,
+            64,
+            158,
+            67,
+            67,
+            152,
+            63
+          ],
+          "median": 67.5,
+          "min": 63,
+          "max": 158,
+          "p95": 158,
+          "n": 10
+        }
+      }
+    },
+    "artifact_mb": {
+      "label": "Artefato de deploy: tamanho",
+      "unit": "MB",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            115.4,
+            115.4,
+            115.4
+          ],
+          "median": 115.4,
+          "min": 115.4,
+          "max": 115.4,
+          "p95": 115.4,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            46.2,
+            46.2,
+            46.2
+          ],
+          "median": 46.2,
+          "min": 46.2,
+          "max": 46.2,
+          "p95": 46.2,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            72.4,
+            72.4,
+            72.4
+          ],
+          "median": 72.4,
+          "min": 72.4,
+          "max": 72.4,
+          "p95": 72.4,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            15.7,
+            15.7,
+            15.7
+          ],
+          "median": 15.7,
+          "min": 15.7,
+          "max": 15.7,
+          "p95": 15.7,
+          "n": 3
+        }
+      }
+    },
+    "artifact_files": {
+      "label": "Artefato de deploy: arquivos",
+      "unit": "arquivos",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1,
+            1,
+            1
+          ],
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "p95": 1,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            1308,
+            1308,
+            1308
+          ],
+          "median": 1308,
+          "min": 1308,
+          "max": 1308,
+          "p95": 1308,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            3143,
+            3143,
+            3143
+          ],
+          "median": 3143,
+          "min": 3143,
+          "max": 3143,
+          "p95": 3143,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            1313,
+            1313,
+            1313
+          ],
+          "median": 1313,
+          "min": 1313,
+          "max": 1313,
+          "p95": 1313,
+          "n": 3
+        }
+      }
+    },
+    "artifact_tar_mb": {
+      "label": "Artefato de deploy: pacote (zstd)",
+      "unit": "MB",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            48.6,
+            48.6,
+            48.6
+          ],
+          "median": 48.6,
+          "min": 48.6,
+          "max": 48.6,
+          "p95": 48.6,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            18.8,
+            18.8,
+            18.8
+          ],
+          "median": 18.8,
+          "min": 18.8,
+          "max": 18.8,
+          "p95": 18.8,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            25.4,
+            25.4,
+            25.4
+          ],
+          "median": 25.4,
+          "min": 25.4,
+          "max": 25.4,
+          "p95": 25.4,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            2.6,
+            2.6,
+            2.6
+          ],
+          "median": 2.6,
+          "min": 2.6,
+          "max": 2.6,
+          "p95": 2.6,
+          "n": 3
+        }
+      }
+    },
+    "deploy_build": {
+      "label": "Deploy: build limpo",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1405.4,
+            1400.7,
+            1406.2
+          ],
+          "median": 1405.4,
+          "min": 1400.7,
+          "max": 1406.2,
+          "p95": 1406.2,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            3280.6,
+            3224.2,
+            3206.9
+          ],
+          "median": 3224.2,
+          "min": 3206.9,
+          "max": 3280.6,
+          "p95": 3280.6,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2293.2,
+            2227.7,
+            2233.3
+          ],
+          "median": 2233.3,
+          "min": 2227.7,
+          "max": 2293.2,
+          "p95": 2293.2,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            590.7,
+            580,
+            588.2
+          ],
+          "median": 588.2,
+          "min": 580,
+          "max": 590.7,
+          "p95": 590.7,
+          "n": 3
+        }
+      }
+    },
+    "deploy_assemble": {
+      "label": "Deploy: montar o artefato",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            0.3,
+            0.1,
+            0.1
+          ],
+          "median": 0.1,
+          "min": 0.1,
+          "max": 0.3,
+          "p95": 0.3,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            76.2,
+            76.7,
+            76.4
+          ],
+          "median": 76.4,
+          "min": 76.2,
+          "max": 76.7,
+          "p95": 76.7,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            160.2,
+            154.9,
+            151.9
+          ],
+          "median": 154.9,
+          "min": 151.9,
+          "max": 160.2,
+          "p95": 160.2,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            791.5,
+            129.7,
+            139
+          ],
+          "median": 139,
+          "min": 129.7,
+          "max": 791.5,
+          "p95": 791.5,
+          "n": 3
+        }
+      }
+    },
+    "deploy_pack": {
+      "label": "Deploy: empacotar (tar)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            170.5,
+            162.3,
+            171.1
+          ],
+          "median": 170.5,
+          "min": 162.3,
+          "max": 171.1,
+          "p95": 171.1,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            84.9,
+            84.4,
+            81.6
+          ],
+          "median": 84.4,
+          "min": 81.6,
+          "max": 84.9,
+          "p95": 84.9,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            112.9,
+            111.9,
+            115.9
+          ],
+          "median": 112.9,
+          "min": 111.9,
+          "max": 115.9,
+          "p95": 115.9,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            109.1,
+            54.9,
+            54.8
+          ],
+          "median": 54.9,
+          "min": 54.8,
+          "max": 109.1,
+          "p95": 109.1,
+          "n": 3
+        }
+      }
+    },
+    "deploy_extract": {
+      "label": "Deploy: extrair numa pasta limpa",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            119.6,
+            119.1,
+            120.7
+          ],
+          "median": 119.6,
+          "min": 119.1,
+          "max": 120.7,
+          "p95": 120.7,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            87.9,
+            88.5,
+            89.9
+          ],
+          "median": 88.5,
+          "min": 87.9,
+          "max": 89.9,
+          "p95": 89.9,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            153.8,
+            155.8,
+            152.9
+          ],
+          "median": 153.8,
+          "min": 152.9,
+          "max": 155.8,
+          "p95": 155.8,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            68.3,
+            70.7,
+            72.5
+          ],
+          "median": 70.7,
+          "min": 68.3,
+          "max": 72.5,
+          "p95": 72.5,
+          "n": 3
+        }
+      }
+    },
+    "deploy_start": {
+      "label": "Deploy: iniciar até o 1º 200",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            86.8,
+            84.5,
+            89.4
+          ],
+          "median": 86.8,
+          "min": 84.5,
+          "max": 89.4,
+          "p95": 89.4,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            357.6,
+            362.8,
+            364.5
+          ],
+          "median": 362.8,
+          "min": 357.6,
+          "max": 364.5,
+          "p95": 364.5,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            242.2,
+            225.7,
+            225.8
+          ],
+          "median": 225.8,
+          "min": 225.7,
+          "max": 242.2,
+          "p95": 242.2,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            220.6,
+            220.5,
+            220
+          ],
+          "median": 220.5,
+          "min": 220,
+          "max": 220.6,
+          "p95": 220.6,
+          "n": 3
+        }
+      }
+    },
+    "deploy_total": {
+      "label": "Deploy: total sem o build (montar + tar + extrair + iniciar)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            377.2,
+            366,
+            381.3
+          ],
+          "median": 377.2,
+          "min": 366,
+          "max": 381.3,
+          "p95": 381.3,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            606.6,
+            612.4,
+            612.4
+          ],
+          "median": 612.4,
+          "min": 606.6,
+          "max": 612.4,
+          "p95": 612.4,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            669.2,
+            648.3,
+            646.5
+          ],
+          "median": 648.3,
+          "min": 646.5,
+          "max": 669.2,
+          "p95": 669.2,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            1189.4,
+            475.8,
+            486.3
+          ],
+          "median": 486.3,
+          "min": 475.8,
+          "max": 1189.4,
+          "p95": 1189.4,
+          "n": 3
+        }
+      }
+    },
+    "deploy_total_with_build": {
+      "label": "Deploy: total com o build",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "samples": [
+            1782.5,
+            1766.7,
+            1787.5
+          ],
+          "median": 1782.5,
+          "min": 1766.7,
+          "max": 1787.5,
+          "p95": 1787.5,
+          "n": 3
+        },
+        "next": {
+          "samples": [
+            3887.1,
+            3836.6,
+            3819.3
+          ],
+          "median": 3836.6,
+          "min": 3819.3,
+          "max": 3887.1,
+          "p95": 3887.1,
+          "n": 3
+        },
+        "vinext": {
+          "samples": [
+            2962.4,
+            2876,
+            2879.8
+          ],
+          "median": 2879.8,
+          "min": 2876,
+          "max": 2962.4,
+          "p95": 2962.4,
+          "n": 3
+        },
+        "react-router": {
+          "samples": [
+            1780.1,
+            1055.8,
+            1074.5
+          ],
+          "median": 1074.5,
+          "min": 1055.8,
+          "max": 1780.1,
+          "p95": 1780.1,
+          "n": 3
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "metric": "build_clean",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1334.5,
+      "min": 1326.7,
+      "max": 1335.9,
+      "p95": 1335.9,
+      "n": 3
+    },
+    {
+      "metric": "build_clean",
+      "framework": "oxact-binary",
+      "unit": "ms",
+      "median": 1425.6,
+      "min": 1409.2,
+      "max": 1443.3,
+      "p95": 1443.3,
+      "n": 3
+    },
+    {
+      "metric": "build_clean",
+      "framework": "next",
+      "unit": "ms",
+      "median": 3278.1,
+      "min": 3234.6,
+      "max": 3283.9,
+      "p95": 3283.9,
+      "n": 3
+    },
+    {
+      "metric": "build_clean",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2260.9,
+      "min": 2206.8,
+      "max": 2381.2,
+      "p95": 2381.2,
+      "n": 3
+    },
+    {
+      "metric": "build_clean",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 587.4,
+      "min": 576.5,
+      "max": 598.2,
+      "p95": 598.2,
+      "n": 3
+    },
+    {
+      "metric": "rebuild",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1343.3,
+      "min": 1337.2,
+      "max": 1347.6,
+      "p95": 1347.6,
+      "n": 3
+    },
+    {
+      "metric": "rebuild",
+      "framework": "oxact-binary",
+      "unit": "ms",
+      "median": 1413.1,
+      "min": 1411.3,
+      "max": 1427.2,
+      "p95": 1427.2,
+      "n": 3
+    },
+    {
+      "metric": "rebuild",
+      "framework": "next",
+      "unit": "ms",
+      "median": 1792.7,
+      "min": 1784.2,
+      "max": 1810.4,
+      "p95": 1810.4,
+      "n": 3
+    },
+    {
+      "metric": "rebuild",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2322.2,
+      "min": 2320.5,
+      "max": 2324.7,
+      "p95": 2324.7,
+      "n": 3
+    },
+    {
+      "metric": "rebuild",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 587.1,
+      "min": 576.3,
+      "max": 591.5,
+      "p95": 591.5,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_cold",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 907.5,
+      "min": 901.9,
+      "max": 921.6,
+      "p95": 921.6,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_cold",
+      "framework": "next",
+      "unit": "ms",
+      "median": 1963.7,
+      "min": 1943.8,
+      "max": 2041.9,
+      "p95": 2041.9,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_cold",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 1991,
+      "min": 1986.5,
+      "max": 1994.3,
+      "p95": 1994.3,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_cold",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 862.8,
+      "min": 843.9,
+      "max": 863.7,
+      "p95": 863.7,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_warm",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 818.3,
+      "min": 814.4,
+      "max": 821.8,
+      "p95": 821.8,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_warm",
+      "framework": "next",
+      "unit": "ms",
+      "median": 1965.5,
+      "min": 1942.7,
+      "max": 1986,
+      "p95": 1986,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_warm",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 1929.6,
+      "min": 1918.6,
+      "max": 1948.4,
+      "p95": 1948.4,
+      "n": 3
+    },
+    {
+      "metric": "dev_start_warm",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 819.9,
+      "min": 794.9,
+      "max": 825.7,
+      "p95": 825.7,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_cold",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1174.3,
+      "min": 1171.6,
+      "max": 1256.5,
+      "p95": 1256.5,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_cold",
+      "framework": "next",
+      "unit": "ms",
+      "median": 2524.7,
+      "min": 2509,
+      "max": 2632.2,
+      "p95": 2632.2,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_cold",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2833,
+      "min": 2829.6,
+      "max": 2837.4,
+      "p95": 2837.4,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_cold",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 1187.6,
+      "min": 1175.2,
+      "max": 1200.6,
+      "p95": 1200.6,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_warm",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1076.2,
+      "min": 1071.2,
+      "max": 1087.6,
+      "p95": 1087.6,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_warm",
+      "framework": "next",
+      "unit": "ms",
+      "median": 2532,
+      "min": 2526.1,
+      "max": 2557.6,
+      "p95": 2557.6,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_warm",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2759.4,
+      "min": 2758.6,
+      "max": 2779.6,
+      "p95": 2779.6,
+      "n": 3
+    },
+    {
+      "metric": "dev_hydrated_warm",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 1140,
+      "min": 1114.9,
+      "max": 1150.2,
+      "p95": 1150.2,
+      "n": 3
+    },
+    {
+      "metric": "hmr",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 72,
+      "min": 50,
+      "max": 86,
+      "p95": 86,
+      "n": 10
+    },
+    {
+      "metric": "hmr",
+      "framework": "next",
+      "unit": "ms",
+      "median": 295.5,
+      "min": 278,
+      "max": 311,
+      "p95": 311,
+      "n": 10
+    },
+    {
+      "metric": "hmr",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 391,
+      "min": 379,
+      "max": 416,
+      "p95": 416,
+      "n": 10
+    },
+    {
+      "metric": "hmr",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 67.5,
+      "min": 63,
+      "max": 158,
+      "p95": 158,
+      "n": 10
+    },
+    {
+      "metric": "artifact_mb",
+      "framework": "oxact",
+      "unit": "MB",
+      "median": 115.4,
+      "min": 115.4,
+      "max": 115.4,
+      "p95": 115.4,
+      "n": 3
+    },
+    {
+      "metric": "artifact_mb",
+      "framework": "next",
+      "unit": "MB",
+      "median": 46.2,
+      "min": 46.2,
+      "max": 46.2,
+      "p95": 46.2,
+      "n": 3
+    },
+    {
+      "metric": "artifact_mb",
+      "framework": "vinext",
+      "unit": "MB",
+      "median": 72.4,
+      "min": 72.4,
+      "max": 72.4,
+      "p95": 72.4,
+      "n": 3
+    },
+    {
+      "metric": "artifact_mb",
+      "framework": "react-router",
+      "unit": "MB",
+      "median": 15.7,
+      "min": 15.7,
+      "max": 15.7,
+      "p95": 15.7,
+      "n": 3
+    },
+    {
+      "metric": "artifact_files",
+      "framework": "oxact",
+      "unit": "arquivos",
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "p95": 1,
+      "n": 3
+    },
+    {
+      "metric": "artifact_files",
+      "framework": "next",
+      "unit": "arquivos",
+      "median": 1308,
+      "min": 1308,
+      "max": 1308,
+      "p95": 1308,
+      "n": 3
+    },
+    {
+      "metric": "artifact_files",
+      "framework": "vinext",
+      "unit": "arquivos",
+      "median": 3143,
+      "min": 3143,
+      "max": 3143,
+      "p95": 3143,
+      "n": 3
+    },
+    {
+      "metric": "artifact_files",
+      "framework": "react-router",
+      "unit": "arquivos",
+      "median": 1313,
+      "min": 1313,
+      "max": 1313,
+      "p95": 1313,
+      "n": 3
+    },
+    {
+      "metric": "artifact_tar_mb",
+      "framework": "oxact",
+      "unit": "MB",
+      "median": 48.6,
+      "min": 48.6,
+      "max": 48.6,
+      "p95": 48.6,
+      "n": 3
+    },
+    {
+      "metric": "artifact_tar_mb",
+      "framework": "next",
+      "unit": "MB",
+      "median": 18.8,
+      "min": 18.8,
+      "max": 18.8,
+      "p95": 18.8,
+      "n": 3
+    },
+    {
+      "metric": "artifact_tar_mb",
+      "framework": "vinext",
+      "unit": "MB",
+      "median": 25.4,
+      "min": 25.4,
+      "max": 25.4,
+      "p95": 25.4,
+      "n": 3
+    },
+    {
+      "metric": "artifact_tar_mb",
+      "framework": "react-router",
+      "unit": "MB",
+      "median": 2.6,
+      "min": 2.6,
+      "max": 2.6,
+      "p95": 2.6,
+      "n": 3
+    },
+    {
+      "metric": "deploy_build",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1405.4,
+      "min": 1400.7,
+      "max": 1406.2,
+      "p95": 1406.2,
+      "n": 3
+    },
+    {
+      "metric": "deploy_build",
+      "framework": "next",
+      "unit": "ms",
+      "median": 3224.2,
+      "min": 3206.9,
+      "max": 3280.6,
+      "p95": 3280.6,
+      "n": 3
+    },
+    {
+      "metric": "deploy_build",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2233.3,
+      "min": 2227.7,
+      "max": 2293.2,
+      "p95": 2293.2,
+      "n": 3
+    },
+    {
+      "metric": "deploy_build",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 588.2,
+      "min": 580,
+      "max": 590.7,
+      "p95": 590.7,
+      "n": 3
+    },
+    {
+      "metric": "deploy_assemble",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 0.1,
+      "min": 0.1,
+      "max": 0.3,
+      "p95": 0.3,
+      "n": 3
+    },
+    {
+      "metric": "deploy_assemble",
+      "framework": "next",
+      "unit": "ms",
+      "median": 76.4,
+      "min": 76.2,
+      "max": 76.7,
+      "p95": 76.7,
+      "n": 3
+    },
+    {
+      "metric": "deploy_assemble",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 154.9,
+      "min": 151.9,
+      "max": 160.2,
+      "p95": 160.2,
+      "n": 3
+    },
+    {
+      "metric": "deploy_assemble",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 139,
+      "min": 129.7,
+      "max": 791.5,
+      "p95": 791.5,
+      "n": 3
+    },
+    {
+      "metric": "deploy_pack",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 170.5,
+      "min": 162.3,
+      "max": 171.1,
+      "p95": 171.1,
+      "n": 3
+    },
+    {
+      "metric": "deploy_pack",
+      "framework": "next",
+      "unit": "ms",
+      "median": 84.4,
+      "min": 81.6,
+      "max": 84.9,
+      "p95": 84.9,
+      "n": 3
+    },
+    {
+      "metric": "deploy_pack",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 112.9,
+      "min": 111.9,
+      "max": 115.9,
+      "p95": 115.9,
+      "n": 3
+    },
+    {
+      "metric": "deploy_pack",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 54.9,
+      "min": 54.8,
+      "max": 109.1,
+      "p95": 109.1,
+      "n": 3
+    },
+    {
+      "metric": "deploy_extract",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 119.6,
+      "min": 119.1,
+      "max": 120.7,
+      "p95": 120.7,
+      "n": 3
+    },
+    {
+      "metric": "deploy_extract",
+      "framework": "next",
+      "unit": "ms",
+      "median": 88.5,
+      "min": 87.9,
+      "max": 89.9,
+      "p95": 89.9,
+      "n": 3
+    },
+    {
+      "metric": "deploy_extract",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 153.8,
+      "min": 152.9,
+      "max": 155.8,
+      "p95": 155.8,
+      "n": 3
+    },
+    {
+      "metric": "deploy_extract",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 70.7,
+      "min": 68.3,
+      "max": 72.5,
+      "p95": 72.5,
+      "n": 3
+    },
+    {
+      "metric": "deploy_start",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 86.8,
+      "min": 84.5,
+      "max": 89.4,
+      "p95": 89.4,
+      "n": 3
+    },
+    {
+      "metric": "deploy_start",
+      "framework": "next",
+      "unit": "ms",
+      "median": 362.8,
+      "min": 357.6,
+      "max": 364.5,
+      "p95": 364.5,
+      "n": 3
+    },
+    {
+      "metric": "deploy_start",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 225.8,
+      "min": 225.7,
+      "max": 242.2,
+      "p95": 242.2,
+      "n": 3
+    },
+    {
+      "metric": "deploy_start",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 220.5,
+      "min": 220,
+      "max": 220.6,
+      "p95": 220.6,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 377.2,
+      "min": 366,
+      "max": 381.3,
+      "p95": 381.3,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total",
+      "framework": "next",
+      "unit": "ms",
+      "median": 612.4,
+      "min": 606.6,
+      "max": 612.4,
+      "p95": 612.4,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 648.3,
+      "min": 646.5,
+      "max": 669.2,
+      "p95": 669.2,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 486.3,
+      "min": 475.8,
+      "max": 1189.4,
+      "p95": 1189.4,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total_with_build",
+      "framework": "oxact",
+      "unit": "ms",
+      "median": 1782.5,
+      "min": 1766.7,
+      "max": 1787.5,
+      "p95": 1787.5,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total_with_build",
+      "framework": "next",
+      "unit": "ms",
+      "median": 3836.6,
+      "min": 3819.3,
+      "max": 3887.1,
+      "p95": 3887.1,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total_with_build",
+      "framework": "vinext",
+      "unit": "ms",
+      "median": 2879.8,
+      "min": 2876,
+      "max": 2962.4,
+      "p95": 2962.4,
+      "n": 3
+    },
+    {
+      "metric": "deploy_total_with_build",
+      "framework": "react-router",
+      "unit": "ms",
+      "median": 1074.5,
+      "min": 1055.8,
+      "max": 1780.1,
+      "p95": 1780.1,
+      "n": 3
+    }
+  ],
+  "hmr": {
+    "oxact": {
+      "full_reloads": 0,
+      "console_errors": 0
+    },
+    "next": {
+      "full_reloads": 0,
+      "console_errors": 0
+    },
+    "vinext": {
+      "full_reloads": 0,
+      "console_errors": 0
+    },
+    "react-router": {
+      "full_reloads": 0,
+      "console_errors": 0
+    }
+  },
+  "artifacts": {
+    "oxact": {
+      "description": "executável único gerado por `oxact build --binary` (sem Node no servidor)",
+      "bytes": 115414772,
+      "files": 1,
+      "symlinks": 0,
+      "tar_bytes": 48588748,
+      "compress": "zstd"
+    },
+    "next": {
+      "description": "`output: \"standalone\"` (.next/standalone com o node_modules mínimo rastreado) + .next/static copiado para dentro, como na documentação do Next; precisa de Node no servidor",
+      "bytes": 46246771,
+      "files": 1308,
+      "symlinks": 32,
+      "tar_bytes": 18803254,
+      "compress": "zstd"
+    },
+    "vinext": {
+      "description": "`output: \"standalone\"` do vinext (dist/standalone com server.js, o build e o node_modules de produção), servido com `node server.js`; precisa de Node no servidor",
+      "bytes": 72417182,
+      "files": 3143,
+      "symlinks": 0,
+      "tar_bytes": 25398667,
+      "compress": "zstd"
+    },
+    "react-router": {
+      "description": "build/ + package.json + node_modules só de produção (`pnpm deploy --prod`, do store local, sem rede); servido com `react-router-serve`; precisa de Node no servidor",
+      "bytes": 15671294,
+      "files": 1313,
+      "symlinks": 252,
+      "tar_bytes": 2608774,
+      "compress": "zstd"
+    }
+  }
+}

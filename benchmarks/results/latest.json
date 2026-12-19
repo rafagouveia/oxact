@@ -1,0 +1,3536 @@
+{
+  "info": {
+    "date": "2026-11-22T05:12Z",
+    "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor",
+    "threads": "16",
+    "connections": "64",
+    "duration": "5",
+    "rounds": "3",
+    "load": "1.85 3.81 4.06",
+    "node": "v24.18.0",
+    "bun": "1.3.14",
+    "one_core": "CPU 0 (gerador em 1,2,3,4,5,6,7,9,10,11,12,13,14,15)",
+    "load_end": "26.50 20.65 15.09"
+  },
+  "runs": [
+    {
+      "scenario": "pesada",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 731,
+      "p50": 83.78,
+      "p99": 158.59,
+      "max": 167.29,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        706,
+        731,
+        738
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 26138,
+      "p50": 2.28,
+      "p99": 4.52,
+      "max": 11.49,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        25612,
+        27500,
+        26138
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 32888,
+      "p50": 1.87,
+      "p99": 2.96,
+      "max": 4.55,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        32888,
+        31569,
+        34149
+      ]
+    },
+    {
+      "scenario": "fragmento",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 6428,
+      "p50": 9.5,
+      "p99": 16.89,
+      "max": 23.47,
+      "kb": 79.2,
+      "errors": 0,
+      "samples": [
+        6428,
+        6117,
+        6526
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 567,
+      "p50": 106.75,
+      "p99": 177.92,
+      "max": 208.9,
+      "kb": 3.7,
+      "errors": 0,
+      "samples": [
+        519,
+        567,
+        588
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 26054,
+      "p50": 2.29,
+      "p99": 4.24,
+      "max": 10.69,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        25905,
+        26228,
+        26054
+      ]
+    },
+    {
+      "scenario": "pesada-zstd",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 679,
+      "p50": 89.86,
+      "p99": 150.14,
+      "max": 155.65,
+      "kb": 4.9,
+      "errors": 0,
+      "samples": [
+        679,
+        678,
+        712
+      ]
+    },
+    {
+      "scenario": "pesada-gzip",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 678,
+      "p50": 87.87,
+      "p99": 155.13,
+      "max": 186.24,
+      "kb": 9.6,
+      "errors": 0,
+      "samples": [
+        681,
+        669,
+        678
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "oxact-sem-compressao",
+      "procs": 1,
+      "rps": 734,
+      "p50": 83.01,
+      "p99": 158.85,
+      "max": 170.5,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        731,
+        734,
+        743
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact-sem-compressao",
+      "procs": 1,
+      "rps": 27135,
+      "p50": 2.18,
+      "p99": 5.17,
+      "max": 9.82,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        27438,
+        27135,
+        26947
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact-sem-compressao",
+      "procs": 1,
+      "rps": 727,
+      "p50": 83.78,
+      "p99": 158.85,
+      "max": 169.98,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        727,
+        686,
+        731
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact-sem-compressao",
+      "procs": 1,
+      "rps": 27619,
+      "p50": 2.15,
+      "p99": 5.13,
+      "max": 9.97,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        27751,
+        27204,
+        27619
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 109,
+      "p50": 519.68,
+      "p99": 954.37,
+      "max": 954.37,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        110,
+        109,
+        105
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 4205,
+      "p50": 14.39,
+      "p99": 30.4,
+      "max": 66.37,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        4205,
+        4348,
+        4121
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 34115,
+      "p50": 1.86,
+      "p99": 2.2,
+      "max": 5.09,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        34115,
+        33898,
+        34308
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 176,
+      "p50": 360.45,
+      "p99": 602.11,
+      "max": 609.79,
+      "kb": 156.2,
+      "errors": 0,
+      "samples": [
+        177,
+        173,
+        176
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 9348,
+      "p50": 5.66,
+      "p99": 15.51,
+      "max": 21.61,
+      "kb": 1.2,
+      "errors": 0,
+      "samples": [
+        9498,
+        9204,
+        9348
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 103,
+      "p50": 562.69,
+      "p99": 970.75,
+      "max": 1007.62,
+      "kb": 3.7,
+      "errors": 0,
+      "samples": [
+        104,
+        101,
+        103
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "rps": 4362,
+      "p50": 13.95,
+      "p99": 28.75,
+      "max": 37.66,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        4292,
+        4362,
+        4407
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "next",
+      "procs": 1,
+      "rps": 67,
+      "p50": 591.36,
+      "p99": 5390.34,
+      "max": 5398.53,
+      "kb": 267.1,
+      "errors": 0,
+      "samples": [
+        65,
+        67,
+        68
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "next",
+      "procs": 1,
+      "rps": 704,
+      "p50": 88.38,
+      "p99": 158.85,
+      "max": 656.89,
+      "kb": 5,
+      "errors": 0,
+      "samples": [
+        686,
+        704,
+        711
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "next",
+      "procs": 1,
+      "rps": 755,
+      "p50": 76.61,
+      "p99": 457.47,
+      "max": 2594.82,
+      "kb": 267.7,
+      "errors": 0,
+      "samples": [
+        731,
+        781,
+        755
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "next",
+      "procs": 1,
+      "rps": 120,
+      "p50": 323.33,
+      "p99": 5480.45,
+      "max": 5517.31,
+      "kb": 157.8,
+      "errors": 0,
+      "samples": [
+        114,
+        120,
+        124
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "next",
+      "procs": 1,
+      "rps": 1185,
+      "p50": 44.73,
+      "p99": 126.08,
+      "max": 1776.64,
+      "kb": 3.1,
+      "errors": 0,
+      "samples": [
+        1101,
+        1185,
+        1218
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "next",
+      "procs": 1,
+      "rps": 62,
+      "p50": 971.77,
+      "p99": 2654.21,
+      "max": 2758.66,
+      "kb": 15.9,
+      "errors": 0,
+      "samples": [
+        61,
+        62,
+        65
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "next",
+      "procs": 1,
+      "rps": 623,
+      "p50": 99.71,
+      "p99": 165.12,
+      "max": 243.33,
+      "kb": 1.8,
+      "errors": 0,
+      "samples": [
+        623,
+        612,
+        624
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 68,
+      "p50": 474.37,
+      "p99": 5353.47,
+      "max": 5378.05,
+      "kb": 271.4,
+      "errors": 0,
+      "samples": [
+        66,
+        68,
+        71
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 645,
+      "p50": 89.28,
+      "p99": 331.77,
+      "max": 2664.45,
+      "kb": 8.7,
+      "errors": 0,
+      "samples": [
+        616,
+        667,
+        645
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 1173,
+      "p50": 40.96,
+      "p99": 115.9,
+      "max": 1853.44,
+      "kb": 271.5,
+      "errors": 0,
+      "samples": [
+        1146,
+        1173,
+        1202
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 125,
+      "p50": 341.5,
+      "p99": 5435.39,
+      "max": 5484.54,
+      "kb": 161,
+      "errors": 0,
+      "samples": [
+        114,
+        131,
+        125
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 1000,
+      "p50": 54.17,
+      "p99": 133.5,
+      "max": 2193.41,
+      "kb": 6.1,
+      "errors": 0,
+      "samples": [
+        1032,
+        1000,
+        985
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 62,
+      "p50": 837.63,
+      "p99": 4837.38,
+      "max": 5025.79,
+      "kb": 13.8,
+      "errors": 0,
+      "samples": [
+        60,
+        62,
+        75
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 349,
+      "p50": 173.31,
+      "p99": 299.77,
+      "max": 750.59,
+      "kb": 2.4,
+      "errors": 0,
+      "samples": [
+        346,
+        357,
+        349
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "react-router",
+      "procs": 1,
+      "rps": 354,
+      "p50": 173.06,
+      "p99": 1060.86,
+      "max": 2019.33,
+      "kb": 81.1,
+      "errors": 0,
+      "samples": [
+        348,
+        356,
+        354
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "react-router",
+      "procs": 1,
+      "rps": 1855,
+      "p50": 30.66,
+      "p99": 85.38,
+      "max": 154.5,
+      "kb": 4,
+      "errors": 0,
+      "samples": [
+        1826,
+        1855,
+        1856
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "react-router",
+      "procs": 1,
+      "rps": 172,
+      "p50": 363.52,
+      "p99": 460.03,
+      "max": 493.31,
+      "kb": 5.3,
+      "errors": 0,
+      "samples": [
+        164,
+        172,
+        186
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "react-router",
+      "procs": 1,
+      "rps": 468,
+      "p50": 137.09,
+      "p99": 207.49,
+      "max": 227.71,
+      "kb": 1.5,
+      "errors": 0,
+      "samples": [
+        470,
+        452,
+        468
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "node",
+      "procs": 1,
+      "rps": 353,
+      "p50": 124.48,
+      "p99": 2967.55,
+      "max": 5181.44,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        353,
+        353,
+        355
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "node",
+      "procs": 1,
+      "rps": 12686,
+      "p50": 4.21,
+      "p99": 23.12,
+      "max": 185.6,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        12686,
+        12656,
+        12689
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "node",
+      "procs": 1,
+      "rps": 367,
+      "p50": 120.38,
+      "p99": 2709.5,
+      "max": 5189.63,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        368,
+        367,
+        367
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "node",
+      "procs": 1,
+      "rps": 12391,
+      "p50": 4.42,
+      "p99": 23.6,
+      "max": 172.16,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        12476,
+        12391,
+        12271
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "bun",
+      "procs": 1,
+      "rps": 148,
+      "p50": 427.01,
+      "p99": 440.06,
+      "max": 865.79,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        147,
+        148,
+        151
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "bun",
+      "procs": 1,
+      "rps": 28504,
+      "p50": 2.21,
+      "p99": 3.21,
+      "max": 6.62,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        27236,
+        28504,
+        29168
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "bun",
+      "procs": 1,
+      "rps": 150,
+      "p50": 426.5,
+      "p99": 433.41,
+      "max": 844.29,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        149,
+        151,
+        150
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "bun",
+      "procs": 1,
+      "rps": 28321,
+      "p50": 2.22,
+      "p99": 2.82,
+      "max": 6.48,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        27352,
+        28453,
+        28321
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 3736,
+      "p50": 16.37,
+      "p99": 40.96,
+      "max": 180.35,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        3713,
+        3736,
+        3879
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 112857,
+      "p50": 0.5,
+      "p99": 2.22,
+      "max": 18.88,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        105421,
+        112857,
+        113552
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 139169,
+      "p50": 0.33,
+      "p99": 2.29,
+      "max": 21.31,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        122152,
+        139169,
+        140338
+      ]
+    },
+    {
+      "scenario": "fragmento",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 28565,
+      "p50": 2.02,
+      "p99": 7.06,
+      "max": 28.22,
+      "kb": 79.2,
+      "errors": 0,
+      "samples": [
+        26569,
+        28565,
+        28946
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 3264,
+      "p50": 18.83,
+      "p99": 40.86,
+      "max": 79.61,
+      "kb": 3.7,
+      "errors": 0,
+      "samples": [
+        3165,
+        3264,
+        3369
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 106803,
+      "p50": 0.5,
+      "p99": 2.81,
+      "max": 42.98,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        104609,
+        106803,
+        115331
+      ]
+    },
+    {
+      "scenario": "pesada-zstd",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 3585,
+      "p50": 16.7,
+      "p99": 45.76,
+      "max": 469.5,
+      "kb": 4.9,
+      "errors": 0,
+      "samples": [
+        3546,
+        3585,
+        3730
+      ]
+    },
+    {
+      "scenario": "pesada-gzip",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 3669,
+      "p50": 15.63,
+      "p99": 54.46,
+      "max": 319.49,
+      "kb": 9.6,
+      "errors": 0,
+      "samples": [
+        3622,
+        3669,
+        3897
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "oxact-sem-compressao",
+      "procs": 16,
+      "rps": 3658,
+      "p50": 16.16,
+      "p99": 49.57,
+      "max": 275.97,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        3658,
+        3582,
+        3876
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact-sem-compressao",
+      "procs": 16,
+      "rps": 115844,
+      "p50": 0.49,
+      "p99": 2.04,
+      "max": 14.38,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        109289,
+        115965,
+        115844
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact-sem-compressao",
+      "procs": 16,
+      "rps": 3748,
+      "p50": 16.56,
+      "p99": 39.77,
+      "max": 82.05,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        3748,
+        3711,
+        3877
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact-sem-compressao",
+      "procs": 16,
+      "rps": 114605,
+      "p50": 0.5,
+      "p99": 2.02,
+      "max": 18.57,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        114238,
+        114605,
+        116339
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 667,
+      "p50": 89.41,
+      "p99": 213.12,
+      "max": 271.36,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        667,
+        663,
+        674
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 29754,
+      "p50": 1.65,
+      "p99": 12.27,
+      "max": 55.01,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        29754,
+        29747,
+        31141
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 139558,
+      "p50": 0.33,
+      "p99": 2.26,
+      "max": 17.44,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        124824,
+        139558,
+        141521
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 1124,
+      "p50": 54.21,
+      "p99": 137.34,
+      "max": 233.47,
+      "kb": 156.2,
+      "errors": 0,
+      "samples": [
+        1068,
+        1124,
+        1145
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 55903,
+      "p50": 0.93,
+      "p99": 6.71,
+      "max": 21.26,
+      "kb": 1.2,
+      "errors": 0,
+      "samples": [
+        52257,
+        55903,
+        56462
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 636,
+      "p50": 97.86,
+      "p99": 210.69,
+      "max": 323.07,
+      "kb": 3.7,
+      "errors": 0,
+      "samples": [
+        579,
+        636,
+        642
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "rps": 31454,
+      "p50": 1.54,
+      "p99": 11.18,
+      "max": 67.78,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        31434,
+        31990,
+        31454
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "next",
+      "procs": 16,
+      "rps": 392,
+      "p50": 157.95,
+      "p99": 362.5,
+      "max": 455.17,
+      "kb": 267.1,
+      "errors": 0,
+      "samples": [
+        403,
+        391,
+        392
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "next",
+      "procs": 16,
+      "rps": 5051,
+      "p50": 10.73,
+      "p99": 44.9,
+      "max": 78.46,
+      "kb": 5,
+      "errors": 0,
+      "samples": [
+        5051,
+        4843,
+        5123
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "next",
+      "procs": 16,
+      "rps": 6495,
+      "p50": 8.57,
+      "p99": 30.77,
+      "max": 59.77,
+      "kb": 267.7,
+      "errors": 0,
+      "samples": [
+        6589,
+        6300,
+        6495
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "next",
+      "procs": 16,
+      "rps": 740,
+      "p50": 56.45,
+      "p99": 250.11,
+      "max": 349.95,
+      "kb": 157.8,
+      "errors": 0,
+      "samples": [
+        740,
+        725,
+        824
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "next",
+      "procs": 16,
+      "rps": 9398,
+      "p50": 5.51,
+      "p99": 31.33,
+      "max": 93.25,
+      "kb": 3.1,
+      "errors": 0,
+      "samples": [
+        9207,
+        9398,
+        9600
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "next",
+      "procs": 16,
+      "rps": 398,
+      "p50": 158.34,
+      "p99": 316.93,
+      "max": 481.54,
+      "kb": 15.9,
+      "errors": 0,
+      "samples": [
+        398,
+        387,
+        400
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "next",
+      "procs": 16,
+      "rps": 4162,
+      "p50": 13.72,
+      "p99": 40.77,
+      "max": 99.33,
+      "kb": 1.8,
+      "errors": 0,
+      "samples": [
+        4163,
+        3855,
+        4162
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 497,
+      "p50": 114.43,
+      "p99": 284.93,
+      "max": 417.79,
+      "kb": 271.4,
+      "errors": 0,
+      "samples": [
+        501,
+        485,
+        497
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 5092,
+      "p50": 10.72,
+      "p99": 36.19,
+      "max": 95.55,
+      "kb": 8.7,
+      "errors": 0,
+      "samples": [
+        5029,
+        5092,
+        5144
+      ]
+    },
+    {
+      "scenario": "cache",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 6602,
+      "p50": 7.79,
+      "p99": 37.92,
+      "max": 89.79,
+      "kb": 271.5,
+      "errors": 0,
+      "samples": [
+        6602,
+        6459,
+        6783
+      ]
+    },
+    {
+      "scenario": "flight-pesada",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 1039,
+      "p50": 56.67,
+      "p99": 150.4,
+      "max": 272.89,
+      "kb": 161,
+      "errors": 0,
+      "samples": [
+        1049,
+        1016,
+        1039
+      ]
+    },
+    {
+      "scenario": "flight-leve",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 8253,
+      "p50": 6.56,
+      "p99": 27.04,
+      "max": 84.99,
+      "kb": 6.1,
+      "errors": 0,
+      "samples": [
+        8169,
+        8253,
+        8256
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 511,
+      "p50": 122.3,
+      "p99": 220.16,
+      "max": 345.86,
+      "kb": 13.8,
+      "errors": 0,
+      "samples": [
+        515,
+        488,
+        511
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 3408,
+      "p50": 17.05,
+      "p99": 47.58,
+      "max": 202.24,
+      "kb": 2.4,
+      "errors": 0,
+      "samples": [
+        3418,
+        3205,
+        3408
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "react-router",
+      "procs": 16,
+      "rps": 2063,
+      "p50": 29.36,
+      "p99": 72.7,
+      "max": 114.3,
+      "kb": 81.1,
+      "errors": 0,
+      "samples": [
+        2171,
+        2057,
+        2063
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "react-router",
+      "procs": 16,
+      "rps": 13549,
+      "p50": 4,
+      "p99": 17.17,
+      "max": 42.81,
+      "kb": 4,
+      "errors": 0,
+      "samples": [
+        13618,
+        13495,
+        13549
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "react-router",
+      "procs": 16,
+      "rps": 1421,
+      "p50": 41.95,
+      "p99": 99.33,
+      "max": 158.21,
+      "kb": 5.3,
+      "errors": 0,
+      "samples": [
+        1420,
+        1421,
+        1426
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "react-router",
+      "procs": 16,
+      "rps": 6005,
+      "p50": 9.65,
+      "p99": 27.87,
+      "max": 77.25,
+      "kb": 1.5,
+      "errors": 0,
+      "samples": [
+        6023,
+        5694,
+        6005
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "node",
+      "procs": 16,
+      "rps": 2477,
+      "p50": 24.88,
+      "p99": 57.12,
+      "max": 127.04,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        2477,
+        2467,
+        2480
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "node",
+      "procs": 16,
+      "rps": 93221,
+      "p50": 0.56,
+      "p99": 2.82,
+      "max": 22.93,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        92196,
+        93221,
+        96927
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "node",
+      "procs": 16,
+      "rps": 2557,
+      "p50": 23.55,
+      "p99": 55.17,
+      "max": 180.22,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        2557,
+        2508,
+        2579
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "node",
+      "procs": 16,
+      "rps": 91207,
+      "p50": 0.57,
+      "p99": 2.9,
+      "max": 46.56,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        90996,
+        91207,
+        95685
+      ]
+    },
+    {
+      "scenario": "pesada",
+      "framework": "bun",
+      "procs": 16,
+      "rps": 1188,
+      "p50": 52.22,
+      "p99": 124.8,
+      "max": 193.66,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        1188,
+        1186,
+        1201
+      ]
+    },
+    {
+      "scenario": "leve",
+      "framework": "bun",
+      "procs": 16,
+      "rps": 148347,
+      "p50": 0.36,
+      "p99": 1.68,
+      "max": 11.3,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        145905,
+        148347,
+        148771
+      ]
+    },
+    {
+      "scenario": "pesada-navegador",
+      "framework": "bun",
+      "procs": 16,
+      "rps": 1191,
+      "p50": 50.14,
+      "p99": 141.18,
+      "max": 266.75,
+      "kb": 77.7,
+      "errors": 0,
+      "samples": [
+        1168,
+        1191,
+        1199
+      ]
+    },
+    {
+      "scenario": "leve-navegador",
+      "framework": "bun",
+      "procs": 16,
+      "rps": 150631,
+      "p50": 0.35,
+      "p99": 1.68,
+      "max": 16.13,
+      "kb": 0.2,
+      "errors": 0,
+      "samples": [
+        149828,
+        151268,
+        150631
+      ]
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 109,
+      "p50": 519.68,
+      "p99": 954.37,
+      "max": 954.37,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        110,
+        109,
+        105
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 4205,
+      "p50": 14.39,
+      "p99": 30.4,
+      "max": 66.37,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        4205,
+        4348,
+        4121
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "oxact",
+      "procs": 1,
+      "rps": 34115,
+      "p50": 1.86,
+      "p99": 2.2,
+      "max": 5.09,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        34115,
+        33898,
+        34308
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "next",
+      "procs": 1,
+      "rps": 67,
+      "p50": 591.36,
+      "p99": 5390.34,
+      "max": 5398.53,
+      "kb": 267.1,
+      "errors": 0,
+      "samples": [
+        65,
+        67,
+        68
+      ]
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "next",
+      "procs": 1,
+      "rps": 704,
+      "p50": 88.38,
+      "p99": 158.85,
+      "max": 656.89,
+      "kb": 5,
+      "errors": 0,
+      "samples": [
+        686,
+        704,
+        711
+      ]
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "next",
+      "procs": 1,
+      "rps": 755,
+      "p50": 76.61,
+      "p99": 457.47,
+      "max": 2594.82,
+      "kb": 267.7,
+      "errors": 0,
+      "samples": [
+        731,
+        781,
+        755
+      ]
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 68,
+      "p50": 474.37,
+      "p99": 5353.47,
+      "max": 5378.05,
+      "kb": 271.4,
+      "errors": 0,
+      "samples": [
+        66,
+        68,
+        71
+      ]
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 645,
+      "p50": 89.28,
+      "p99": 331.77,
+      "max": 2664.45,
+      "kb": 8.7,
+      "errors": 0,
+      "samples": [
+        616,
+        667,
+        645
+      ]
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "vinext",
+      "procs": 1,
+      "rps": 1173,
+      "p50": 40.96,
+      "p99": 115.9,
+      "max": 1853.44,
+      "kb": 271.5,
+      "errors": 0,
+      "samples": [
+        1146,
+        1173,
+        1202
+      ]
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 667,
+      "p50": 89.41,
+      "p99": 213.12,
+      "max": 271.36,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        667,
+        663,
+        674
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 29754,
+      "p50": 1.65,
+      "p99": 12.27,
+      "max": 55.01,
+      "kb": 0.5,
+      "errors": 0,
+      "samples": [
+        29754,
+        29747,
+        31141
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "oxact",
+      "procs": 16,
+      "rps": 139558,
+      "p50": 0.33,
+      "p99": 2.26,
+      "max": 17.44,
+      "kb": 78,
+      "errors": 0,
+      "samples": [
+        124824,
+        139558,
+        141521
+      ],
+      "source": "oxact-rsc"
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "next",
+      "procs": 16,
+      "rps": 392,
+      "p50": 157.95,
+      "p99": 362.5,
+      "max": 455.17,
+      "kb": 267.1,
+      "errors": 0,
+      "samples": [
+        403,
+        391,
+        392
+      ]
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "next",
+      "procs": 16,
+      "rps": 5051,
+      "p50": 10.73,
+      "p99": 44.9,
+      "max": 78.46,
+      "kb": 5,
+      "errors": 0,
+      "samples": [
+        5051,
+        4843,
+        5123
+      ]
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "next",
+      "procs": 16,
+      "rps": 6495,
+      "p50": 8.57,
+      "p99": 30.77,
+      "max": 59.77,
+      "kb": 267.7,
+      "errors": 0,
+      "samples": [
+        6589,
+        6300,
+        6495
+      ]
+    },
+    {
+      "scenario": "rsc-pesada",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 497,
+      "p50": 114.43,
+      "p99": 284.93,
+      "max": 417.79,
+      "kb": 271.4,
+      "errors": 0,
+      "samples": [
+        501,
+        485,
+        497
+      ]
+    },
+    {
+      "scenario": "rsc-leve",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 5092,
+      "p50": 10.72,
+      "p99": 36.19,
+      "max": 95.55,
+      "kb": 8.7,
+      "errors": 0,
+      "samples": [
+        5029,
+        5092,
+        5144
+      ]
+    },
+    {
+      "scenario": "rsc-cache",
+      "framework": "vinext",
+      "procs": 16,
+      "rps": 6602,
+      "p50": 7.79,
+      "p99": 37.92,
+      "max": 89.79,
+      "kb": 271.5,
+      "errors": 0,
+      "samples": [
+        6602,
+        6459,
+        6783
+      ]
+    }
+  ],
+  "meta": [
+    {
+      "framework": "oxact",
+      "procs": 1,
+      "startupMs": 73,
+      "rssMb": 149
+    },
+    {
+      "framework": "oxact-sem-compressao",
+      "procs": 1,
+      "startupMs": 71,
+      "rssMb": 149
+    },
+    {
+      "framework": "oxact-rsc",
+      "procs": 1,
+      "startupMs": 99,
+      "rssMb": 176
+    },
+    {
+      "framework": "next",
+      "procs": 1,
+      "startupMs": 476,
+      "rssMb": 452
+    },
+    {
+      "framework": "vinext",
+      "procs": 1,
+      "startupMs": 440,
+      "rssMb": 493
+    },
+    {
+      "framework": "react-router",
+      "procs": 1,
+      "startupMs": 263,
+      "rssMb": 296
+    },
+    {
+      "framework": "node",
+      "procs": 1,
+      "startupMs": 108,
+      "rssMb": 226
+    },
+    {
+      "framework": "bun",
+      "procs": 1,
+      "startupMs": 101,
+      "rssMb": 144
+    },
+    {
+      "framework": "oxact",
+      "procs": 16,
+      "startupMs": 88,
+      "rssMb": 920
+    },
+    {
+      "framework": "oxact-sem-compressao",
+      "procs": 16,
+      "startupMs": 88,
+      "rssMb": 928
+    },
+    {
+      "framework": "oxact-rsc",
+      "procs": 16,
+      "startupMs": 106,
+      "rssMb": 1543
+    },
+    {
+      "framework": "next",
+      "procs": 16,
+      "startupMs": 708,
+      "rssMb": 6032
+    },
+    {
+      "framework": "vinext",
+      "procs": 16,
+      "startupMs": 712,
+      "rssMb": 5607
+    },
+    {
+      "framework": "react-router",
+      "procs": 16,
+      "startupMs": 452,
+      "rssMb": 4035
+    },
+    {
+      "framework": "node",
+      "procs": 16,
+      "startupMs": 235,
+      "rssMb": 2664
+    },
+    {
+      "framework": "bun",
+      "procs": 16,
+      "startupMs": 142,
+      "rssMb": 1261
+    }
+  ],
+  "names": {
+    "oxact": "oxact",
+    "oxact-sem-compressao": "oxact (--compression off)",
+    "oxact-rsc": "oxact (rsc: true)",
+    "next": "Next.js 16",
+    "vinext": "Vinext 1.4",
+    "react-router": "React Router 8",
+    "node": "Node puro (react-dom/server)",
+    "bun": "Bun puro (react-dom/server)"
+  },
+  "scenarios": {
+    "pesada": "Página pesada (tabela de 300 linhas, SSR a cada requisição)",
+    "leve": "Página leve (custo fixo do framework)",
+    "cache": "Página pesada em cache (ISR)",
+    "fragmento": "Página pesada com a tabela em cache de fragmento (<Cached>), página renderizada a cada requisição",
+    "pesada-navegador": "Página pesada com o Accept-Encoding de um navegador (gzip, deflate, br, zstd)",
+    "leve-navegador": "Página leve com o Accept-Encoding de um navegador",
+    "pesada-zstd": "Página pesada pedindo zstd",
+    "pesada-gzip": "Página pesada pedindo gzip",
+    "flight-pesada": "Payload RSC (Flight) da página pesada, o que a navegação no cliente pede",
+    "flight-leve": "Payload RSC (Flight) da página leve",
+    "rsc-pesada": "Página pesada com Server Components (oxact rsc: true, App Router no Next e no Vinext)",
+    "rsc-leve": "Página leve com Server Components",
+    "rsc-cache": "Página pesada com Server Components, em cache (ISR)"
+  },
+  "ratios": [
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 10.91044776119403
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 10.75
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 2.0649717514124295
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 2.0708215297450425
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 4.9391891891891895
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.626865671641791
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.6029411764705883
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 0.307909604519774
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.3087818696883853
+    },
+    {
+      "scenario": "pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.7364864864864865
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 9.53061224489796
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 7.517102615694165
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 1.8109549200193893
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 1.5082761404925313
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 3.144781144781145
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.7015306122448979
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.3420523138832998
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 0.32331555986427535
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.2692773516350424
+    },
+    {
+      "scenario": "pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.5614478114478114
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 37.12784090909091
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 40.52403100775194
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 14.090566037735849
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 2.0603815229386724
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 0.9169941060903732
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 5.973011363636363
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 6.51937984496124
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 2.266846361185984
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.3314677597351411
+    },
+    {
+      "scenario": "leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.1475231546449621
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 22.34349633735894
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 22.163589945011783
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 8.329544615838808
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 1.2106392336490706
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 0.7607636150377156
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 5.8907147099584245
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 5.843283582089552
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 2.1960292272492437
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.31917700947211464
+    },
+    {
+      "scenario": "leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.20057028453558212
+    },
+    {
+      "scenario": "cache",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 43.560264900662254
+    },
+    {
+      "scenario": "cache",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 28.03751065643649
+    },
+    {
+      "scenario": "cache",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 45.18543046357616
+    },
+    {
+      "scenario": "cache",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 29.083546462063087
+    },
+    {
+      "scenario": "cache",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 21.427097767513473
+    },
+    {
+      "scenario": "cache",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 21.07982429566798
+    },
+    {
+      "scenario": "cache",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 21.48698999230177
+    },
+    {
+      "scenario": "cache",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 21.13874583459558
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 9.14516129032258
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 9.14516129032258
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 3.296511627906977
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 1.5449591280653951
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 3.78
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.6612903225806452
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.6612903225806452
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 0.5988372093023255
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.28065395095367845
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.6866666666666666
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 8.201005025125628
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 6.387475538160469
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 2.2969739619985927
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 1.276495893625342
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 2.7405541561712847
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.5979899497487438
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.2446183953033267
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 0.44757213230119636
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.24872897927258505
+    },
+    {
+      "scenario": "pesada-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.5340050377833753
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 41.82022471910113
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 74.65329512893983
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 55.67094017094017
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 2.102655152933581
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 0.9199533914762896
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 7.001605136436597
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 12.498567335243553
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 9.320512820512821
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.35202969897506253
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.1540199851700152
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "next",
+      "ratio": 25.661460836136474
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "vinext",
+      "ratio": 31.338908450704224
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "react-router",
+      "ratio": 17.785678601165696
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "node",
+      "ratio": 1.1709956472639163
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact",
+      "other": "bun",
+      "ratio": 0.709037316355863
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 7.557424315233061
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 9.229460093896714
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "react-router",
+      "ratio": 5.2379683597002495
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "node",
+      "ratio": 0.34486388106176064
+    },
+    {
+      "scenario": "leve-navegador",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "bun",
+      "ratio": 0.20881491857585757
+    },
+    {
+      "scenario": "flight-pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.4666666666666666
+    },
+    {
+      "scenario": "flight-pesada",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.408
+    },
+    {
+      "scenario": "flight-pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 1.518918918918919
+    },
+    {
+      "scenario": "flight-pesada",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 1.0818094321462945
+    },
+    {
+      "scenario": "flight-leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 7.888607594936709
+    },
+    {
+      "scenario": "flight-leve",
+      "procs": 1,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 9.348
+    },
+    {
+      "scenario": "flight-leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "next",
+      "ratio": 5.948393275164928
+    },
+    {
+      "scenario": "flight-leve",
+      "procs": 16,
+      "ours": "oxact-rsc",
+      "other": "vinext",
+      "ratio": 6.773658063734399
+    }
+  ],
+  "metrics": {
+    "js_kb_static": {
+      "label": "JS na página estática (/leve), brotli",
+      "unit": "KB",
+      "frameworks": {
+        "oxact": {
+          "median": 0
+        },
+        "next": {
+          "median": 112.43
+        },
+        "vinext": {
+          "median": 117.12
+        }
+      }
+    },
+    "js_kb_interactive": {
+      "label": "JS na página com um contador (/interativa), brotli",
+      "unit": "KB",
+      "frameworks": {
+        "oxact": {
+          "median": 65.29
+        },
+        "next": {
+          "median": 112.7
+        },
+        "vinext": {
+          "median": 117.38
+        }
+      }
+    },
+    "css_kb": {
+      "label": "CSS da rota /interativa (inline + arquivos), brotli",
+      "unit": "KB",
+      "frameworks": {
+        "oxact": {
+          "median": 0.65
+        },
+        "next": {
+          "median": 0.65
+        },
+        "vinext": {
+          "median": 0.65
+        }
+      }
+    },
+    "html_kb_heavy": {
+      "label": "HTML da página pesada, brotli (inclui o payload RSC inline no Next e no Vinext)",
+      "unit": "KB",
+      "frameworks": {
+        "oxact": {
+          "median": 2.69
+        },
+        "next": {
+          "median": 8.08
+        },
+        "vinext": {
+          "median": 8.49
+        }
+      }
+    },
+    "image_kb": {
+      "label": "Capa de 2400×1600 baixada em 1280×800 (formato pelo Accept do navegador)",
+      "unit": "KB",
+      "frameworks": {
+        "oxact": {
+          "median": 11.88
+        },
+        "next": {
+          "median": 42.91
+        },
+        "vinext": {
+          "median": 7126.24
+        }
+      }
+    },
+    "image_first_ms": {
+      "label": "Imagem: 1ª resposta com o cache de imagens vazio",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "median": 1.6
+        },
+        "next": {
+          "median": 170
+        },
+        "vinext": {
+          "median": 24.5
+        }
+      }
+    },
+    "ppr_ttfb_ms": {
+      "label": "PPR: TTFB p50 em série (Vinext não tem PPR)",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "median": 0.58
+        },
+        "next": {
+          "median": 1.59
+        }
+      }
+    },
+    "streaming_ttfb_ms": {
+      "label": "SSR com streaming: TTFB p50 em série",
+      "unit": "ms",
+      "frameworks": {
+        "oxact": {
+          "median": 2.03
+        },
+        "next": {
+          "median": 15.25
+        },
+        "vinext": {
+          "median": 13.03
+        }
+      }
+    }
+  },
+  "bytes": {
+    "info": {
+      "date": "2026-11-22T05:53Z",
+      "load": "1.93 10.46 12.13",
+      "chrome": "Google Chrome for Testing 153.0.8010.12",
+      "viewport": "1280×800, DPR 1",
+      "compression": "gzip nível 9 e brotli q11 sobre o corpo cru"
+    },
+    "frameworks": {
+      "oxact": "oxact",
+      "oxact-rsc": "oxact (rsc: true)",
+      "next": "Next.js 16",
+      "vinext": "Vinext 1.4"
+    },
+    "routes": {
+      "/leve": "página estática quase vazia",
+      "/": "página pesada (tabela de 300 linhas), sem interação",
+      "/interativa": "página com um contador (ilha interativa)",
+      "/imagem": "capa de 2400×1600 (PNG de 7,1 MB) com o componente de imagem"
+    },
+    "pages": [
+      {
+        "framework": "oxact",
+        "route": "/leve",
+        "html": {
+          "raw": 500,
+          "gzip": 369,
+          "br": 292
+        },
+        "inlineScript": 236,
+        "js": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "oxact",
+        "route": "/",
+        "html": {
+          "raw": 79912,
+          "gzip": 5375,
+          "br": 2757
+        },
+        "inlineScript": 236,
+        "js": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "oxact",
+        "route": "/interativa",
+        "html": {
+          "raw": 2305,
+          "gzip": 1190,
+          "br": 955
+        },
+        "inlineScript": 0,
+        "js": {
+          "raw": 247772,
+          "gzip": 77552,
+          "br": 66859,
+          "files": 3
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 1618,
+          "gzip": 801,
+          "br": 664
+        },
+        "cssTotal": {
+          "raw": 1618,
+          "gzip": 801,
+          "br": 664
+        }
+      },
+      {
+        "framework": "oxact",
+        "route": "/imagem",
+        "html": {
+          "raw": 2066,
+          "gzip": 610,
+          "br": 473
+        },
+        "inlineScript": 236,
+        "js": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "oxact-rsc",
+        "route": "/leve",
+        "html": {
+          "raw": 500,
+          "gzip": 372,
+          "br": 292
+        },
+        "inlineScript": 236,
+        "js": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "oxact-rsc",
+        "route": "/",
+        "html": {
+          "raw": 79912,
+          "gzip": 5373,
+          "br": 2756
+        },
+        "inlineScript": 236,
+        "js": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "oxact-rsc",
+        "route": "/interativa",
+        "html": {
+          "raw": 2707,
+          "gzip": 1110,
+          "br": 892
+        },
+        "inlineScript": 1882,
+        "js": {
+          "raw": 247229,
+          "gzip": 76959,
+          "br": 66266,
+          "files": 2
+        },
+        "css": {
+          "raw": 1618,
+          "gzip": 801,
+          "br": 664,
+          "files": 1
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 1618,
+          "gzip": 801,
+          "br": 664
+        }
+      },
+      {
+        "framework": "next",
+        "route": "/leve",
+        "html": {
+          "raw": 5119,
+          "gzip": 1724,
+          "br": 1436
+        },
+        "inlineScript": 4214,
+        "js": {
+          "raw": 457213,
+          "gzip": 134726,
+          "br": 115126,
+          "files": 5
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "next",
+        "route": "/",
+        "html": {
+          "raw": 273481,
+          "gzip": 16139,
+          "br": 8273
+        },
+        "inlineScript": 193164,
+        "js": {
+          "raw": 457213,
+          "gzip": 134726,
+          "br": 115126,
+          "files": 5
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "next",
+        "route": "/interativa",
+        "html": {
+          "raw": 5645,
+          "gzip": 1888,
+          "br": 1577
+        },
+        "inlineScript": 4520,
+        "js": {
+          "raw": 457687,
+          "gzip": 135065,
+          "br": 115401,
+          "files": 6
+        },
+        "css": {
+          "raw": 1621,
+          "gzip": 798,
+          "br": 664,
+          "files": 1
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 1621,
+          "gzip": 798,
+          "br": 664
+        }
+      },
+      {
+        "framework": "next",
+        "route": "/imagem",
+        "html": {
+          "raw": 7698,
+          "gzip": 2317,
+          "br": 1978
+        },
+        "inlineScript": 4911,
+        "js": {
+          "raw": 472943,
+          "gzip": 140499,
+          "br": 120242,
+          "files": 6
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "vinext",
+        "route": "/leve",
+        "html": {
+          "raw": 8913,
+          "gzip": 2265,
+          "br": 1911
+        },
+        "inlineScript": 7818,
+        "js": {
+          "raw": 456285,
+          "gzip": 138538,
+          "br": 119929,
+          "files": 6
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "vinext",
+        "route": "/",
+        "html": {
+          "raw": 277873,
+          "gzip": 17171,
+          "br": 8692
+        },
+        "inlineScript": 197332,
+        "js": {
+          "raw": 456285,
+          "gzip": 138538,
+          "br": 119929,
+          "files": 6
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      },
+      {
+        "framework": "vinext",
+        "route": "/interativa",
+        "html": {
+          "raw": 9651,
+          "gzip": 2470,
+          "br": 2094
+        },
+        "inlineScript": 8214,
+        "js": {
+          "raw": 456742,
+          "gzip": 138858,
+          "br": 120200,
+          "files": 7
+        },
+        "css": {
+          "raw": 1621,
+          "gzip": 798,
+          "br": 664,
+          "files": 1
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 1621,
+          "gzip": 798,
+          "br": 664
+        }
+      },
+      {
+        "framework": "vinext",
+        "route": "/imagem",
+        "html": {
+          "raw": 11040,
+          "gzip": 2583,
+          "br": 2188
+        },
+        "inlineScript": 8076,
+        "js": {
+          "raw": 501514,
+          "gzip": 152941,
+          "br": 132991,
+          "files": 7
+        },
+        "css": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0,
+          "files": 0
+        },
+        "inlineStyle": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        },
+        "cssTotal": {
+          "raw": 0,
+          "gzip": 0,
+          "br": 0
+        }
+      }
+    ],
+    "images": [
+      {
+        "framework": "oxact",
+        "url": "/_oxact/image?url=%2Fassets%2Fhero-D5ejcCVk.png&w=828&q=75",
+        "width": 828,
+        "browser": {
+          "bytes": 12162,
+          "type": "image/avif"
+        },
+        "avif": {
+          "bytes": 11862,
+          "type": "image/avif"
+        },
+        "webp": {
+          "bytes": 43312,
+          "type": "image/webp"
+        },
+        "coldMs": [
+          1.8,
+          1.6,
+          1.5
+        ],
+        "warmMs": 1.48,
+        "originalBytes": 7296974,
+        "browserFirstMs": 1.6
+      },
+      {
+        "framework": "next",
+        "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.23jnxg9ge-daa.png&w=828&q=75",
+        "width": 828,
+        "browser": {
+          "bytes": 43940,
+          "type": "image/webp"
+        },
+        "avif": {
+          "bytes": 43640,
+          "type": "image/webp"
+        },
+        "webp": {
+          "bytes": 43640,
+          "type": "image/webp"
+        },
+        "coldMs": [
+          168.8,
+          170.6,
+          170
+        ],
+        "warmMs": 2.24,
+        "originalBytes": 7296974,
+        "browserFirstMs": 171.5
+      },
+      {
+        "framework": "vinext",
+        "url": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.85cd7110.png&w=828&q=75",
+        "width": 828,
+        "browser": {
+          "bytes": 7297274,
+          "type": "image/png"
+        },
+        "avif": {
+          "bytes": 7296974,
+          "type": "image/png"
+        },
+        "webp": {
+          "bytes": 7296974,
+          "type": "image/png"
+        },
+        "coldMs": [
+          24.5,
+          24.7,
+          23.3
+        ],
+        "warmMs": 15.39,
+        "originalBytes": 7296974,
+        "browserFirstMs": 25.4
+      }
+    ]
+  },
+  "ppr": {
+    "info": {
+      "date": "2026-11-22T05:54Z",
+      "load": "1.45 9.67 11.82",
+      "server_cpus": "0",
+      "load_cpus": "1,2,3,4,5,6,7,9,10,11,12,13,14,15",
+      "workers": 1,
+      "rounds": 3,
+      "seconds": 5,
+      "connections": 16,
+      "accept_encoding": "gzip, deflate, br, zstd",
+      "load_end": "1.00 3.17 7.88"
+    },
+    "rows": [
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "isr",
+        "mode": "serie",
+        "ttfb_p50": 0.08,
+        "ttfb_p99": 0.2,
+        "total_p50": 0.09,
+        "total_p99": 0.21,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "isr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 0.1,
+        "ttfb_p99": 0.18,
+        "total_p50": 0.11,
+        "total_p99": 0.2,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "isr",
+        "mode": "16conn",
+        "ttfb_p50": 0.89,
+        "ttfb_p99": 1.97,
+        "total_p50": 0.89,
+        "total_p99": 1.97,
+        "rps": 16155,
+        "cpu_ms_per_req": 0.025,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ppr",
+        "mode": "serie",
+        "ttfb_p50": 0.58,
+        "ttfb_p99": 2.62,
+        "total_p50": 51.01,
+        "total_p99": 53.84,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ppr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 0.16,
+        "ttfb_p99": 0.61,
+        "total_p50": 51.4,
+        "total_p99": 52.26,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ppr",
+        "mode": "16conn",
+        "ttfb_p50": 0.67,
+        "ttfb_p99": 6.25,
+        "total_p50": 52.35,
+        "total_p99": 59.52,
+        "rps": 302,
+        "cpu_ms_per_req": 0.702,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ssr",
+        "mode": "serie",
+        "ttfb_p50": 15.25,
+        "ttfb_p99": 51.83,
+        "total_p50": 56.61,
+        "total_p99": 80.83,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ssr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 13.72,
+        "ttfb_p99": 55.37,
+        "total_p50": 55.77,
+        "total_p99": 67.93,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ssr",
+        "mode": "16conn",
+        "ttfb_p50": 118.92,
+        "ttfb_p99": 341.66,
+        "total_p50": 265.13,
+        "total_p99": 509.85,
+        "rps": 58,
+        "cpu_ms_per_req": 17.158,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ppr",
+        "mode": "serie",
+        "ttfb_p50": 1.59,
+        "ttfb_p99": 12.23,
+        "total_p50": 58.97,
+        "total_p99": 89.6,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ppr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 1.16,
+        "ttfb_p99": 3.57,
+        "total_p50": 57.93,
+        "total_p99": 81.62,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "next",
+        "framework": "next",
+        "scenario": "ppr",
+        "mode": "16conn",
+        "ttfb_p50": 28.87,
+        "ttfb_p99": 168.82,
+        "total_p50": 235.83,
+        "total_p99": 384.3,
+        "rps": 66,
+        "cpu_ms_per_req": 14.941,
+        "rounds": 3
+      },
+      {
+        "target": "vinext",
+        "framework": "vinext",
+        "scenario": "ssr",
+        "mode": "serie",
+        "ttfb_p50": 13.03,
+        "ttfb_p99": 42.66,
+        "total_p50": 57.02,
+        "total_p99": 69.77,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "vinext",
+        "framework": "vinext",
+        "scenario": "ssr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 12.43,
+        "ttfb_p99": 27.61,
+        "total_p50": 57.04,
+        "total_p99": 62.01,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "vinext",
+        "framework": "vinext",
+        "scenario": "ssr",
+        "mode": "16conn",
+        "ttfb_p50": 92.21,
+        "ttfb_p99": 310.75,
+        "total_p50": 237.94,
+        "total_p99": 423.64,
+        "rps": 65,
+        "cpu_ms_per_req": 15.347,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ssr",
+        "mode": "serie",
+        "ttfb_p50": 2.03,
+        "ttfb_p99": 4.78,
+        "total_p50": 53.24,
+        "total_p99": 54.44,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ssr",
+        "mode": "serie-sem-compressao",
+        "ttfb_p50": 1.64,
+        "ttfb_p99": 2.85,
+        "total_p50": 52.92,
+        "total_p99": 54.69,
+        "rps": null,
+        "cpu_ms_per_req": null,
+        "rounds": 3
+      },
+      {
+        "target": "oxact",
+        "framework": "oxact",
+        "scenario": "ssr",
+        "mode": "16conn",
+        "ttfb_p50": 2.02,
+        "ttfb_p99": 19.91,
+        "total_p50": 52.81,
+        "total_p99": 62.9,
+        "rps": 298,
+        "cpu_ms_per_req": 2.122,
+        "rounds": 3
+      }
+    ]
+  },
+  "websocket": {
+    "info": {
+      "date": "2026-11-22T06:01Z",
+      "load": "1.00 3.17 7.88",
+      "workers": 1,
+      "seconds": 5,
+      "client": "WebSocket e fetch do Node v24.18.0, sem taskset",
+      "load_end": "1.64 3.14 7.75"
+    },
+    "idle": {
+      "connections": 10000,
+      "openPerSec": 1619,
+      "rssMiB": [
+        68,
+        228
+      ],
+      "kibPerConnection": 16.4,
+      "sampled": 20,
+      "answered": 20
+    },
+    "echo": {
+      "msgsPerSec": 61232,
+      "connections": 64,
+      "inFlight": 16,
+      "payloadBytes": 64,
+      "serverCpuPct": 104
+    },
+    "fanout": {
+      "deliveriesPerSec": 846284,
+      "subscribers": 1000,
+      "serverCpuPct": 98
+    },
+    "sse": {
+      "clients": 64,
+      "eventBytes": 64,
+      "eventsPerSec": 460543,
+      "serverCpuPct": 44
+    }
+  }
+}

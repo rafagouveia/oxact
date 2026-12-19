@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desempenho · Oxact Docs</title>
+<meta name="description" content="Como escolher o cache certo, o que conferir antes de ir para produção e como medir.">
+<link rel="alternate" hreflang="en" href="../en/docs/desempenho">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/desempenho" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/desempenho#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho" aria-current="page">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Renderização</p>
+    <h1>Desempenho</h1>
+    <p class="descricao">Como escolher o cache certo, o que conferir antes de ir para produção e como medir.</p>
+    <article class="prosa">
+<p>Nesta página você vai escolher a estratégia de cache de cada página, revisar o app com uma lista curta e medir o resultado. O framework já é rápido sem ajuste; os itens abaixo evitam desperdiçar isso.</p>
+<h2 id="qual-cache-usar"><a class="ancora" href="#qual-cache-usar" aria-label="Link para esta seção">#</a>Qual cache usar</h2>
+<div data-widget="qual-cache"></div>
+<p>Em resumo:</p>
+<ul><li><strong>A página é igual para todos os visitantes sem login?</strong> Use ISR. Ela passa a sair do Rust sem tocar no V8.</li><li><strong>A página depende do usuário, mas tem um trecho pesado igual para todos?</strong> Ponha o trecho em <code>&lt;Cached&gt;</code>.</li><li><strong>O caro é uma consulta ou uma API, usada em várias páginas?</strong> Use <code>cache.wrap</code> no loader.</li><li><strong>Muda a cada requisição e é barata?</strong> Não use cache.</li></ul>
+<p>Detalhes de cada um em <a href="cache">Cache</a>.</p>
+<h2 id="checklist"><a class="ancora" href="#checklist" aria-label="Link para esta seção">#</a>Checklist</h2>
+<h3 id="paginas-de-conteudo-sem-js"><a class="ancora" href="#paginas-de-conteudo-sem-js" aria-label="Link para esta seção">#</a>Páginas de conteúdo sem JS</h3>
+<p>Páginas que não têm interação (marketing, preços, termos) não precisam hidratar. O build detecta essas páginas sozinho e as manda só com HTML e CSS: nenhum JS é baixado e os links viram navegação normal do navegador (veja <a href="so-o-necessario">Só o necessário</a>). Para forçar num sentido ou no outro, exporte <code>hydrate</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/(marketing)/precos/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> hydrate = <span class="tk-k">false</span>;</code></pre></div>
+<p>Em <code>npm run dev</code> a opção é ignorada, para o HMR continuar funcionando.</p>
+<h3 id="isr-onde-der"><a class="ancora" href="#isr-onde-der" aria-label="Link para esta seção">#</a>ISR onde der</h3>
+<p>Listas públicas, páginas de produto, painéis vistos por visitantes: qualquer página que tolera alguns segundos de atraso. Combine um <code>revalidate</code> generoso com <code>revalidateTag</code> nas actions, e a página fica sempre atual sem renderizar a cada requisição.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> cache: PageCache = { revalidate: <span class="tk-n">300</span>, tags: [<span class="tk-s">&quot;estoque&quot;</span>] };</code></pre></div>
+<h3 id="em-paginas-de-quem-esta-logado"><a class="ancora" href="#em-paginas-de-quem-esta-logado" aria-label="Link para esta seção">#</a><code>&lt;Cached&gt;</code> em páginas de quem está logado</h3>
+<p>O ISR não vale para quem tem sessão. Nessas páginas, procure o trecho mais pesado que não depende do usuário (uma tabela, um catálogo, um texto longo renderizado de Markdown) e envolva em <code>&lt;Cached&gt;</code> com um <code>id</code> que identifique o conteúdo.</p>
+<h3 id="loaders-enxutos"><a class="ancora" href="#loaders-enxutos" aria-label="Link para esta seção">#</a>Loaders enxutos</h3>
+<ul><li>Rode consultas independentes em paralelo com <code>Promise.all</code>.</li><li>Selecione só as colunas que a página mostra e use <code>limit</code>. Tudo que o loader devolve vai no HTML e em cada navegação.</li><li>Crie índice para as colunas de <code>where</code> e <code>order by</code>.</li></ul>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">const</span> [resumo, recentes] = <span class="tk-k">await</span> Promise.<span class="tk-f">all</span>([
+    db.<span class="tk-f">query</span>(<span class="tk-s">&quot;select count(*) as produtos, coalesce(sum(quantidade), 0) as unidades from produtos&quot;</span>),
+    db.<span class="tk-f">query</span>(<span class="tk-s">&quot;select id, nome, quantidade from produtos order by atualizado_em desc limit 8&quot;</span>),
+  ]);
+  <span class="tk-k">return</span> { resumo: resumo[<span class="tk-n">0</span>], recentes };
+}</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_db/index.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-c">// Rodados por prepararBanco() na primeira requisição (veja Dados e banco).</span>
+<span class="tk-k">const</span> TABELAS = [
+  <span class="tk-s">&quot;create table if not exists produtos (id integer primary key, nome text not null, quantidade integer not null, atualizado_em text not null)&quot;</span>,
+  <span class="tk-s">&quot;create index if not exists produtos_atualizado on produtos (atualizado_em)&quot;</span>,
+];</code></pre></div>
+<h3 id="pouco-trabalho-no-render"><a class="ancora" href="#pouco-trabalho-no-render" aria-label="Link para esta seção">#</a>Pouco trabalho no render</h3>
+<p>O render roda a cada requisição sem cache e ocupa a thread que também atende o HTTP.</p>
+<ul><li>Crie formatadores <code>Intl</code> uma vez, no nível do módulo, e não dentro do componente. Eles funcionam no snapshot.</li><li>Ordene, agrupe e filtre no banco, não em JS a cada render.</li><li>Evite listas gigantes: pagine. No benchmark, a página com uma tabela de 300 linhas atende cerca de 35× menos requisições que uma página quase vazia (veja <a href="benchmarks">Benchmarks</a>).</li></ul>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_lib/formato.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">const</span> moeda = <span class="tk-k">new</span> Intl.<span class="tk-f">NumberFormat</span>(<span class="tk-s">&quot;pt-BR&quot;</span>, { style: <span class="tk-s">&quot;currency&quot;</span>, currency: <span class="tk-s">&quot;BRL&quot;</span> });
+<span class="tk-k">export</span> <span class="tk-k">const</span> reais = (centavos: number) =&gt; moeda.<span class="tk-f">format</span>(centavos / <span class="tk-n">100</span>);</code></pre></div>
+<h3 id="quantidade-de-isolates"><a class="ancora" href="#quantidade-de-isolates" aria-label="Link para esta seção">#</a>Quantidade de isolates</h3>
+<p>Por padrão, o servidor cria um isolate por núcleo disponível. <code>OXACT_WORKERS</code> (ou <code>--workers</code>) muda isso:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>env <span class="tk-n">OXACT_WORKERS</span>=4 ./meu-app</code></pre></div>
+<p>Reduza quando outros processos dividem a máquina (o banco, por exemplo) ou quando a memória é curta: cada isolate tem heap próprio, de até 512 MiB.</p>
+<h2 id="medindo"><a class="ancora" href="#medindo" aria-label="Link para esta seção">#</a>Medindo</h2>
+<h3 id="confira-o-cache"><a class="ancora" href="#confira-o-cache" aria-label="Link para esta seção">#</a>Confira o cache</h3>
+<p>Em produção, todas as páginas trazem <code>x-oxact-cache</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>curl <span class="tk-a">-sI</span> http://127.0.0.1:3000/ | grep <span class="tk-a">-i</span> <span class="tk-s">&quot;x-oxact-cache&quot;</span>
+<span class="tk-saida">x-oxact-cache: MISS</span>
+<span class="tk-p">$ </span>curl <span class="tk-a">-sI</span> http://127.0.0.1:3000/ | grep <span class="tk-a">-i</span> <span class="tk-s">&quot;x-oxact-cache&quot;</span>
+<span class="tk-saida">x-oxact-cache: HIT</span></code></pre></div>
+<p>Uma página com ISR que segue em <code>MISS</code> costuma ter um destes motivos: a requisição leva o cookie <code>rr_session</code>, a resposta não é 200, ou o servidor está em <code>npm run dev</code>.</p>
+<h3 id="teste-de-carga"><a class="ancora" href="#teste-de-carga" aria-label="Link para esta seção">#</a>Teste de carga</h3>
+<p>Meça sempre o build de produção, nunca o <code>npm run dev</code>. Com <a href="https://github.com/hatoo/oha" rel="noopener">oha</a> ou <a href="https://github.com/wg/wrk" rel="noopener">wrk</a>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oha <span class="tk-a">-z</span> 10s <span class="tk-a">-c</span> 64 http://127.0.0.1:3000/tarefas
+<span class="tk-p">$ </span>wrk <span class="tk-a">-t4</span> <span class="tk-a">-c64</span> <span class="tk-a">-d10s</span> http://127.0.0.1:3000/tarefas</code></pre></div>
+<p>Para o número fazer sentido:</p>
+<ul><li><strong>Aqueça antes.</strong> A primeira requisição de uma página com ISR renderiza; descarte alguns segundos iniciais.</li><li><strong>Separe as CPUs.</strong> O gerador de carga na mesma máquina disputa núcleo com o servidor. No Linux, prenda cada um com <code>taskset</code> (por exemplo, <code>taskset -c 0-3 ./meu-app</code> e <code>taskset -c 4-7 oha …</code>).</li><li><strong>Sem cookie por padrão.</strong> Para medir páginas de quem está logado, passe o cookie (<code>oha -H &quot;cookie: rr_session=…&quot;</code>) e lembre que o ISR não vale ali.</li><li><strong>Compressão conta.</strong> O servidor só comprime se a requisição pedir: mande <code>-H &quot;accept-encoding: br&quot;</code> para medir como um navegador. Estáticos e páginas em ISR saem pré-comprimidos (custo zero por requisição). Páginas renderizadas são comprimidas na hora: na página pesada do benchmark, o brotli q4 soma ~0,3 ms de CPU e corta o HTML de 78 KB para 3,6 KB; o zstd soma ~0,07 ms e deixa 4,8 KB. No loopback isso aparece como ~20% menos req/s; numa rede real, o ganho é a transferência 20× menor. Com uma CDN que já comprime, use <code>--compression off</code>. Detalhes no <code>docs/BENCHMARKS.md#compressão-do-html-dinâmico</code>.</li><li><strong>Repita.</strong> Outros programas na máquina mexem no resultado em até ±10%; use a mediana de algumas rodadas.</li></ul>
+<h3 id="core-web-vitals-no-navegador"><a class="ancora" href="#core-web-vitals-no-navegador" aria-label="Link para esta seção">#</a>Core Web Vitals no navegador</h3>
+<p><code>useReportWebVitals</code> mede LCP, INP, CLS, FCP e TTFB de quem usa o site, sem dependências:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_components/vitals.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { useReportWebVitals } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">Vitals</span>() {
+  <span class="tk-c">// Cada métrica vai com navigator.sendBeacon (JSON, text/plain) para o seu endpoint.</span>
+  <span class="tk-f">useReportWebVitals</span>({ endpoint: <span class="tk-s">&quot;/api/vitals&quot;</span> });
+  <span class="tk-k">return</span> <span class="tk-k">null</span>;
+}</code></pre></div>
+<p>Ou receba cada métrica numa função: <code>useReportWebVitals((metric) =&gt; console.log(metric.name, metric.value, metric.rating))</code>. Cada uma chega uma vez, com o valor final: LCP na primeira interação, CLS e INP quando a página fica oculta. O <code>rating</code> (<code>good</code>, <code>needs-improvement</code>, <code>poor</code>) segue os limites do Google. O endpoint pode ser um <a href="route-handlers">route handler</a> (o exemplo <code>hello</code> tem um em <code>app/api/vitals/route.ts</code>).</p>
+<h2 id="server-components"><a class="ancora" href="#server-components" aria-label="Link para esta seção">#</a>Server Components</h2>
+<p>Com <a href="rsc">undefined</a>, gerar a página custa mais CPU que o SSR: 6–8× por requisição sem cache, nas páginas do benchmark (<a href="benchmarks">números</a>).</p>
+<ul><li>Página de conteúdo que muda pouco: ISR (<code>export const cache</code>). Em cache, o modo RSC sai do Rust como o SSR.</li><li>O ganho do RSC está no navegador: menos JS (só os <code>&quot;use client&quot;</code>) e nenhuma hidratação dos Server Components. Uma página sem Client Component não leva JS nenhum.</li><li>Se o servidor é o gargalo e o app não precisa de bibliotecas <code>&quot;use client&quot;</code>, o SSR padrão continua o caminho mais rápido.</li></ul>
+<h2 id="custo-da-observabilidade"><a class="ancora" href="#custo-da-observabilidade" aria-label="Link para esta seção">#</a>Custo da observabilidade</h2>
+<p>Com a telemetria desligada, o custo fica no ruído. Ligada, o OpenTelemetry soma alguns microssegundos por requisição, o que pesa numa página leve ou em cache e some numa página que renderiza de verdade. Os números estão em <a href="benchmarks">Benchmarks</a>; a configuração, em <a href="observabilidade">Observabilidade</a>.</p>
+<h2 id="numeros"><a class="ancora" href="#numeros" aria-label="Link para esta seção">#</a>Números</h2>
+<p>As medições do projeto (contra Next, React Router, Node e Bun), o método e onde o Oxact perde estão em <a href="benchmarks">Benchmarks</a>. Para reproduzir, o repositório tem <code>benchmarks/run.sh</code>.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="ssg"><span>Anterior</span><b>Páginas estáticas</b></a><a class="prox" href="benchmarks"><span>Próxima</span><b>Benchmarks</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/desempenho.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#qual-cache-usar">Qual cache usar</a></li><li class="n2"><a href="#checklist">Checklist</a></li><li class="n3"><a href="#paginas-de-conteudo-sem-js">Páginas de conteúdo sem JS</a></li><li class="n3"><a href="#isr-onde-der">ISR onde der</a></li><li class="n3"><a href="#em-paginas-de-quem-esta-logado">&lt;Cached&gt; em páginas de quem está logado</a></li><li class="n3"><a href="#loaders-enxutos">Loaders enxutos</a></li><li class="n3"><a href="#pouco-trabalho-no-render">Pouco trabalho no render</a></li><li class="n3"><a href="#quantidade-de-isolates">Quantidade de isolates</a></li><li class="n2"><a href="#medindo">Medindo</a></li><li class="n3"><a href="#confira-o-cache">Confira o cache</a></li><li class="n3"><a href="#teste-de-carga">Teste de carga</a></li><li class="n3"><a href="#core-web-vitals-no-navegador">Core Web Vitals no navegador</a></li><li class="n2"><a href="#server-components">Server Components</a></li><li class="n2"><a href="#custo-da-observabilidade">Custo da observabilidade</a></li><li class="n2"><a href="#numeros">Números</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

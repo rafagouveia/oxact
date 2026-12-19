@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotas paralelas · Oxact Docs</title>
+<meta name="description" content="Slots (@modal, @feed) que o layout recebe como props, default.tsx, e rotas interceptadas ((.), (..), (...)) para abrir uma página num modal sem perder a URL.">
+<link rel="alternate" hreflang="en" href="../en/docs/rotas-paralelas">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/rotas-paralelas" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/rotas-paralelas#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas" aria-current="page">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Arquitetura</p>
+    <h1>Rotas paralelas</h1>
+    <p class="descricao">Slots (@modal, @feed) que o layout recebe como props, default.tsx, e rotas interceptadas ((.), (..), (...)) para abrir uma página num modal sem perder a URL.</p>
+    <article class="prosa">
+<p>Rotas paralelas deixam um layout mostrar várias páginas ao mesmo tempo, cada uma num <strong>slot</strong>. Rotas interceptadas usam um slot para abrir uma página &quot;por cima&quot; da atual (o modal da foto) quando a navegação vem de dentro do app, e a página cheia quando a URL é aberta direto. As convenções são as do App Router do Next.</p>
+<h2 id="slots"><a class="ancora" href="#slots" aria-label="Link para esta seção">#</a>Slots</h2>
+<p>Uma pasta <code>@nome</code> ao lado de um <code>layout.tsx</code> é um slot. Ela não entra na URL: o layout recebe o conteúdo dela na prop <code>nome</code>, além de <code>children</code>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">app/painel/
+├── layout.tsx          recebe children, feed e equipe
+├── page.tsx            /painel (children)
+├── default.tsx         children quando a URL só existe num slot
+├── @feed/
+│   ├── page.tsx        /painel no slot feed
+│   ├── loading.tsx     loading só do slot
+│   └── default.tsx
+└── @equipe/
+    ├── config/page.tsx /painel/config no slot equipe
+    ├── error.tsx       error só do slot
+    └── default.tsx</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/painel/layout.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> <span class="tk-k">type</span> { LayoutProps } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Painel</span>({ children, feed, equipe }: LayoutProps&lt;<span class="tk-s">&quot;feed&quot;</span> | <span class="tk-s">&quot;equipe&quot;</span><span class="tk-o">&gt;</span>) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">div</span> <span class="tk-a">className</span>=<span class="tk-s">&quot;grade&quot;</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>{children}<span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>{feed}<span class="tk-o">&lt;/</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>{equipe}<span class="tk-o">&lt;/</span><span class="tk-t">aside</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">div</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<p>Cada slot casa a URL por conta própria, com as pastas de dentro dele (<code>[id]</code>, <code>[...x]</code>, grupos), e pode ter <code>layout.tsx</code>, <code>loading.tsx</code> e <code>error.tsx</code> próprios: um erro no slot fica no slot, o resto da página segue. A página de um slot pode ter <code>page.server.ts</code> com <code>loader</code>.</p>
+<h2 id="default-tsx-e-obrigatorio"><a class="ancora" href="#default-tsx-e-obrigatorio" aria-label="Link para esta seção">#</a>default.tsx é obrigatório</h2>
+<p>Todo slot precisa de um <code>default.tsx</code>, como no Next 16. É o que o slot mostra quando a URL não casa nenhuma página dele. Sem o arquivo, o build falha:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">painel/@feed: falta default.tsx. Todo slot precisa de um (como no Next 16): é o que ele mostra quando a URL não casa nenhuma página dele</code></pre></div>
+<p>Uma URL que só existe num slot (<code>/painel/config</code>, acima) usa o <code>default.tsx</code> da pasta do slot para o <code>children</code>. Sem ele, o build também avisa.</p>
+<h2 id="o-que-o-slot-mostra"><a class="ancora" href="#o-que-o-slot-mostra" aria-label="Link para esta seção">#</a>O que o slot mostra</h2>
+<div class="tabela"><table><thead><tr><th>Situação</th><th>O slot mostra</th></tr></thead><tbody><tr><td>Carregamento da página (abrir o link, recarregar)</td><td>a página do slot que casa a URL, senão o <code>default.tsx</code></td></tr><tr><td>Navegação no cliente, com uma página do slot para a URL</td><td>essa página</td></tr><tr><td>Navegação no cliente, sem página do slot para a URL</td><td><strong>o que já mostrava</strong>, com o estado (o contador não zera)</td></tr><tr><td>Voltar e avançar</td><td>exatamente o que a entrada do histórico mostrava</td></tr></tbody></table></div>
+<p>O histórico guarda, por entrada, o que cada slot mostrava. Por isso voltar restaura a tela inteira, e recarregar cai na regra do carregamento.</p>
+<h2 id="rotas-interceptadas"><a class="ancora" href="#rotas-interceptadas" aria-label="Link para esta seção">#</a>Rotas interceptadas</h2>
+<p>Dentro de um slot, uma pasta que começa com <code>(.)</code>, <code>(..)</code>, <code>(..)(..)</code> ou <code>(...)</code> <strong>intercepta</strong> outra rota:</p>
+<div class="tabela"><table><thead><tr><th>Prefixo</th><th>Intercepta</th></tr></thead><tbody><tr><td><code>(.)foto</code></td><td><code>foto</code> no mesmo nível do slot</td></tr><tr><td><code>(..)foto</code></td><td><code>foto</code> um segmento acima</td></tr><tr><td><code>(..)(..)foto</code></td><td>dois segmentos acima</td></tr><tr><td><code>(...)foto</code></td><td><code>/foto</code>, a partir da raiz de <code>app/</code></td></tr></tbody></table></div>
+<p>Os níveis contam segmentos de URL: grupos <code>(x)</code> e slots <code>@x</code> não contam.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-text">app/galeria/
+├── layout.tsx                       recebe children e modal
+├── page.tsx                         /galeria
+├── foto/[id]/page.tsx               /galeria/foto/1 (a página cheia)
+└── @modal/
+    ├── default.tsx                  nada (o modal fechado)
+    └── (.)foto/[id]/
+        ├── page.tsx                 /galeria/foto/1 dentro do modal
+        └── page.server.ts           loader do modal</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/galeria/@modal/(.)foto/[id]/page.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { useRouter } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">FotoModal</span>({ params, data }: { params: { id: string }; data: { titulo: string } }) {
+  <span class="tk-k">const</span> router = <span class="tk-f">useRouter</span>();
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">dialog</span> open <span class="tk-a">onClose</span>={() =<span class="tk-o">&gt;</span> router.<span class="tk-f">back</span>()}<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">h2</span><span class="tk-o">&gt;</span>{data.titulo}<span class="tk-o">&lt;/</span><span class="tk-t">h2</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">onClick</span>={() =<span class="tk-o">&gt;</span> router.<span class="tk-f">back</span>()}<span class="tk-o">&gt;</span>Fechar&lt;/button<span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">dialog</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<ul><li>Clicando num <code>&lt;Link href=&quot;/galeria/foto/1&quot;&gt;</code> dentro da galeria, a foto abre no slot <code>modal</code>; a lista continua montada, com o estado, e a URL muda.</li><li>Abrindo <code>/galeria/foto/1</code> direto, recarregando ou compartilhando o link, sai a página cheia (<code>foto/[id]/page.tsx</code>).</li><li><strong>Voltar fecha o modal</strong> (a entrada anterior tinha o slot no <code>default</code>); avançar o reabre.</li></ul>
+<p>A rota interceptada precisa existir como página de verdade: sem <code>foto/[id]/page.tsx</code>, o build falha (recarregar daria 404).</p>
+<aside class="destaque dica"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Fechar o modal ao navegar para outra página</span></div><p>Na navegação no cliente, o slot sem página para a nova URL mantém o que mostrava, então um link comum para outra página deixa o modal aberto (como no Next). Para fechar, crie uma página que pega tudo e devolve <code>null</code>: <code>@modal/[...todo]/page.tsx</code>.</p></aside>
+<h2 id="no-servidor-e-na-seguranca"><a class="ancora" href="#no-servidor-e-na-seguranca" aria-label="Link para esta seção">#</a>No servidor e na segurança</h2>
+<ul><li>O SSR renderiza cada slot com a página que casa a URL ou o <code>default</code>, com os loaders. A interceptação só existe na navegação no cliente.</li><li>Na navegação, os dados de um slot vêm de <code>/_oxact/data?url=...&amp;slot=...</code>, que passa pelos redirects, pelo <code>proxy.ts</code> e pelas policies da URL, como a página. A policy de uma rota interceptada é a da rota de verdade (a página cheia): ponha a <code>policy</code> no layout ou no <code>page.server.ts</code> dela.</li><li>Uma página com slots sempre leva o JS do router (a detecção de &quot;página sem JS&quot; a mantém hidratada).</li></ul>
+<h2 id="no-modo-rsc"><a class="ancora" href="#no-modo-rsc" aria-label="Link para esta seção">#</a>No modo RSC</h2>
+<p>Com <code>rsc: true</code>, os slots funcionam no carregamento e em cada navegação (o slot mostra a página que casa a URL ou o <code>default</code>, com <code>loading</code> e <code>error</code>). <strong>A interceptação e a memória do slot na navegação não</strong>: o link para a foto abre a página cheia, e o slot sem página para a nova URL volta ao <code>default</code>. O motivo é de segurança: no RSC o servidor renderiza a árvore inteira, e aceitar do navegador &quot;o que cada slot mostrava&quot; faria o servidor renderizar URLs que não passaram pelo proxy. No modo SSR (o padrão), cada URL de slot passa pelo mesmo portão da página.</p>
+<h2 id="migrando-do-next"><a class="ancora" href="#migrando-do-next" aria-label="Link para esta seção">#</a>Migrando do Next</h2>
+<div class="tabela"><table><thead><tr><th>Next</th><th>Oxact</th></tr></thead><tbody><tr><td><code>app/@modal/...</code></td><td>igual</td></tr><tr><td><code>default.js</code> (obrigatório no 16)</td><td><code>default.tsx</code>, igual (obrigatório)</td></tr><tr><td><code>(.)</code>, <code>(..)</code>, <code>(..)(..)</code>, <code>(...)</code></td><td>igual, só dentro de um slot</td></tr><tr><td>intercepting route fora de slot</td><td>não suportado (ponha num <code>@slot</code>)</td></tr><tr><td><code>@slot</code> dentro de <code>@slot</code></td><td>não suportado</td></tr><tr><td><code>template.tsx</code></td><td>não existe (o layout não remonta; use <code>key</code> no componente)</td></tr><tr><td><code>route.ts</code> dentro de slot</td><td>não suportado</td></tr><tr><td><code>default.js</code> aninhado dentro do slot</td><td>só o da raiz do slot</td></tr><tr><td>intercepting no modo RSC</td><td>não (veja acima)</td></tr><tr><td>build nativo (<code>--native</code>)</td><td>recusa <code>@slot</code> e <code>(.)</code> com erro: use o build com o Vite</td></tr><tr><td><code>migrate</code></td><td>mantém as pastas, cria o <code>default.tsx</code> que faltar e aponta interceptação fora de slot (<a href="migrar-do-next">Migrar do Next.js</a>)</td></tr></tbody></table></div>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="arquitetura"><span>Anterior</span><b>Por dentro</b></a><a class="prox" href="proxy"><span>Próxima</span><b>Proxy</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/rotas-paralelas.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#slots">Slots</a></li><li class="n2"><a href="#default-tsx-e-obrigatorio">default.tsx é obrigatório</a></li><li class="n2"><a href="#o-que-o-slot-mostra">O que o slot mostra</a></li><li class="n2"><a href="#rotas-interceptadas">Rotas interceptadas</a></li><li class="n2"><a href="#no-servidor-e-na-seguranca">No servidor e na segurança</a></li><li class="n2"><a href="#no-modo-rsc">No modo RSC</a></li><li class="n2"><a href="#migrando-do-next">Migrando do Next</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

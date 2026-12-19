@@ -1,0 +1,344 @@
+{
+  "pt": {
+    "html_lang": "pt-BR",
+    "lang_atual_curto": "EN",
+    "idioma_rotulo": "Read in English",
+    "tema_rotulo": "Alternar tema claro e escuro",
+    "nav_rotulo": "Principal",
+    "nav_docs": "Documentação",
+    "video_player": "Apresentação do Oxact",
+    "pr_titulo": "Da página ao banco de dados",
+    "pr_sub": "Adicione uma tarefa ou experimente um título de duas letras. A simulação destaca o código de cada etapa, sem gravar dados no servidor. Omitimos os imports do framework.",
+    "pr_arquivos": "Arquivos",
+    "pr_onde_ambos": "navegador + SSR",
+    "pr_onde_srv": "servidor",
+    "pr_c_recarrega": "os dados da rota recarregam sozinhos",
+    "pr_c_nunca": "o navegador nunca importa",
+    "pr_c_isr": "ISR: o HTML fica no cache do Rust por até 60 s",
+    "pr_c_revalida": "a próxima visita gera a página de novo",
+    "app_titulo": "Tarefas",
+    "app_nova": "Nova tarefa",
+    "app_adicionar": "Adicionar",
+    "app_item1": "Revisar o PR #42",
+    "app_item2": "Comprar café",
+    "app_servidor": "Servidor",
+    "app_vazio": "Envie uma tarefa para ver a requisição.",
+    "L": {
+      "sessaoPolicy": "sessão e policy",
+      "curto": "menos de 3 caracteres",
+      "longo": "mais de 80 caracteres",
+      "jsNemRodou": "(o JS nem rodou)",
+      "chamadas": "{n}/10 chamadas",
+      "invalid": "dados inválidos",
+      "limit": "muitas requisições"
+    },
+    "meta_titulo": "Oxact · React com servidor em Rust",
+    "meta_descricao": "Escreva em React e TypeScript. Entregue HTML com um único executável Rust e hidrate só as páginas que precisam de JavaScript.",
+    "hero_selo": "Framework web · Rust + V8",
+    "hero_h1": "React na página.<br><em>Rust</em> no servidor.",
+    "hero_lead": "Escreva em React e TypeScript. Entregue HTML com um único executável Rust e hidrate só as páginas que precisam de JavaScript.",
+    "hero_criar": "Começar agora",
+    "hero_migrar": "Migrar do Next.js",
+    "video_rotulo": "04 / Apresentação",
+    "com_titulo": "Experimente com uma rota real",
+    "com_sub": "O repositório requer acesso. Se você já tem o clone, teste o tutorial. Ao abrir uma issue, inclua a versão, o resultado esperado e um exemplo mínimo sem dados privados. Correções nos dois idiomas são bem-vindas.",
+    "com_tutorial": "Tutorial SQLite",
+    "com_instalacao": "Instalação",
+    "rod_sobre": "React e TypeScript sobre Rust e V8.",
+    "rod_colunas": [
+      [
+        "Documentação",
+        [
+          [
+            "book",
+            "Introdução",
+            "docs/"
+          ],
+          [
+            "rocket",
+            "Tutorial",
+            "docs/tutorial"
+          ],
+          [
+            "route",
+            "Migrar do Next",
+            "docs/migrar-do-next"
+          ]
+        ]
+      ],
+      [
+        "Mais",
+        [
+          [
+            "chart",
+            "Benchmarks",
+            "#benchmarks"
+          ],
+          [
+            "play",
+            "Vídeo",
+            "#video"
+          ]
+        ]
+      ],
+      [
+        "Projeto",
+        [
+          [
+            "book",
+            "API",
+            "docs/api"
+          ],
+          [
+            "globo",
+            "English",
+            "{{url_outro}}#sem-redirecionar"
+          ]
+        ]
+      ]
+    ],
+    "rod_data": "Medições locais · 18 dez 2026",
+    "nav_bench": "Benchmarks",
+    "pr_rotulo": "01 / Exemplo interativo",
+    "bench_rotulo": "02 / Benchmarks",
+    "bench_titulo": "Uma tabela, seis frameworks",
+    "bench_sub": "300 linhas com filtro e ordenação, sem cache de página. A segunda rodada mediu a resposta HTML em produção com 32 conexões. O JS externo foi coletado em visitas frias separadas.",
+    "dentro_rotulo": "03 / Guias",
+    "dentro_titulo": "O que roda em cada lado",
+    "dentro_sub": "Escolha a estratégia de renderização, configure o cache e defina quem pode executar uma ação.",
+    "dentro_itens": [
+      [
+        "corte",
+        "Só o JS e o CSS necessários",
+        "Confira os arquivos de cada rota com <code>npm run build -- --analyze</code>.",
+        "so-o-necessario"
+      ],
+      [
+        "react",
+        "Server Components",
+        "Ative <code>rsc: true</code> para o app e marque a fronteira de interação com <code>\"use client\"</code>.",
+        "rsc"
+      ],
+      [
+        "database",
+        "Cache com Redis",
+        "Use ISR para conteúdo público e mantenha dados privados fora do cache compartilhado.",
+        "cache"
+      ],
+      [
+        "escudo",
+        "Segurança antes do JS",
+        "Origem, sessão, permissão, limite de chamadas e schema conferidos antes da action rodar.",
+        "seguranca"
+      ],
+      [
+        "route",
+        "Route handlers e proxy",
+        "<code>route.ts</code> com SSE, <code>proxy.ts</code>, redirects e rewrites aplicados em Rust.",
+        "route-handlers"
+      ],
+      [
+        "chart",
+        "OpenTelemetry",
+        "Traces OTLP emitidos pelo Rust, do HTTP ao render.",
+        "observabilidade"
+      ]
+    ],
+    "dentro_migrar_titulo": "Já tem um projeto Next.js?",
+    "dentro_migrar_texto": "Comece pela prévia de <code>migrate</code>. Revise as pendências antes de gerar uma cópia.",
+    "dentro_migrar_botao": "Guia de migração",
+    "dentro_ler": "Ler",
+    "com_rotulo": "05 / Comunidade",
+    "skip": "Pular para o conteúdo",
+    "example": "Exemplo",
+    "community": "Comunidade",
+    "paths": "Guias em destaque",
+    "js": "Reduzir JavaScript",
+    "deploy": "Gerar um executável",
+    "caveat": "O Rex teve menor p99 e menos JS que o Oxact SSR. A ordem de vazão mudou em testes com quatro conexões. O núcleo físico era compartilhado.",
+    "method": "Ver método e cinco rodadas",
+    "delivery": "Entrega no navegador",
+    "reading": "Só leitura",
+    "acting": "Com interação",
+    "html_only": "HTML · <b>0 B</b> de JS",
+    "with_js": "HTML + <b>{{bytes}} B</b> de JS",
+    "sample": "Tabela SSR · 300 linhas · JS externo gzip",
+    "caption": "Português (Brasil)",
+    "watch": "Ver vídeo",
+    "script_title": "Ler a transcrição",
+    "video_titulo": "Encontre a Ana entre 300 pessoas.",
+    "video_sub": "Acompanhe a busca, a ordenação e a abertura do perfil no aplicativo. Os números são desta demonstração e medem scripts externos em gzip. Narração sintética em português.",
+    "start_movie": "Assistir · 31 s"
+  },
+  "en": {
+    "html_lang": "en",
+    "lang_atual_curto": "PT",
+    "idioma_rotulo": "Ler em português",
+    "tema_rotulo": "Toggle light and dark theme",
+    "nav_rotulo": "Main",
+    "nav_docs": "Docs",
+    "video_player": "Oxact overview",
+    "pr_titulo": "From page to database",
+    "pr_sub": "Add a task or try a two-letter title. This simulation highlights each step in the code without saving data on a server. Framework imports omitted.",
+    "pr_arquivos": "Files",
+    "pr_onde_ambos": "browser + SSR",
+    "pr_onde_srv": "server",
+    "pr_c_recarrega": "the route's data reloads on its own",
+    "pr_c_nunca": "never imported by the browser",
+    "pr_c_isr": "ISR: the HTML stays in Rust's cache for up to 60 s",
+    "pr_c_revalida": "the next visit renders the page again",
+    "app_titulo": "Tasks",
+    "app_nova": "New task",
+    "app_adicionar": "Add",
+    "app_item1": "Review PR #42",
+    "app_item2": "Buy coffee",
+    "app_servidor": "Server",
+    "app_vazio": "Submit a task to see the request.",
+    "L": {
+      "sessaoPolicy": "session and policy",
+      "curto": "fewer than 3 characters",
+      "longo": "more than 80 characters",
+      "jsNemRodou": "(your JS never ran)",
+      "chamadas": "{n}/10 calls",
+      "invalid": "invalid data",
+      "limit": "too many requests"
+    },
+    "meta_titulo": "Oxact · React with a Rust server",
+    "meta_descricao": "Write React and TypeScript. Serve HTML from a single Rust binary and hydrate only the pages that need JavaScript.",
+    "hero_selo": "Web framework · Rust + V8",
+    "hero_h1": "React on the page.<br><em>Rust</em> on the server.",
+    "hero_lead": "Write React and TypeScript. Serve HTML from a single Rust binary and hydrate only the pages that need JavaScript.",
+    "hero_criar": "Get started",
+    "hero_migrar": "Migrate from Next.js",
+    "video_rotulo": "04 / Overview",
+    "com_titulo": "Try a real route",
+    "com_sub": "Repository access is required. If you have a clone, try the tutorial. When opening an issue, include the version, expected result and a minimal example without private data. Fixes in either language are welcome.",
+    "com_tutorial": "SQLite tutorial",
+    "com_instalacao": "Installation",
+    "rod_sobre": "React and TypeScript on Rust and V8.",
+    "rod_colunas": [
+      [
+        "Documentation",
+        [
+          [
+            "book",
+            "Introduction",
+            "docs/"
+          ],
+          [
+            "rocket",
+            "Tutorial",
+            "docs/tutorial"
+          ],
+          [
+            "route",
+            "Migrate from Next",
+            "docs/migrar-do-next"
+          ]
+        ]
+      ],
+      [
+        "More",
+        [
+          [
+            "chart",
+            "Benchmarks",
+            "#benchmarks"
+          ],
+          [
+            "play",
+            "Video",
+            "#video"
+          ]
+        ]
+      ],
+      [
+        "Project",
+        [
+          [
+            "book",
+            "API",
+            "docs/api"
+          ],
+          [
+            "globo",
+            "Português",
+            "{{url_outro}}#sem-redirecionar"
+          ]
+        ]
+      ]
+    ],
+    "rod_data": "Local measurements · 18 Dec 2026",
+    "nav_bench": "Benchmarks",
+    "pr_rotulo": "01 / Interactive example",
+    "bench_rotulo": "02 / Benchmarks",
+    "bench_titulo": "One table, six frameworks",
+    "bench_sub": "300 rows with filtering and sorting, without page caching. Round two measured production HTML over 32 connections. External JavaScript was measured separately on cold visits.",
+    "dentro_rotulo": "03 / Guides",
+    "dentro_titulo": "What runs where",
+    "dentro_sub": "Choose a rendering strategy, configure caching and decide who can run an action.",
+    "dentro_itens": [
+      [
+        "corte",
+        "Only the JS and CSS you need",
+        "Check route assets with <code>npm run build -- --analyze</code>.",
+        "so-o-necessario"
+      ],
+      [
+        "react",
+        "Server Components",
+        "Enable <code>rsc: true</code> for the app and mark interactive boundaries with <code>\"use client\"</code>.",
+        "rsc"
+      ],
+      [
+        "database",
+        "Cache on Redis",
+        "Use ISR for public content and keep private data out of shared caches.",
+        "cache"
+      ],
+      [
+        "escudo",
+        "Security before JS",
+        "Origin, session, permission, rate limit and schema checked before the action runs.",
+        "seguranca"
+      ],
+      [
+        "route",
+        "Route handlers and proxy",
+        "<code>route.ts</code> with SSE, <code>proxy.ts</code>, redirects and rewrites applied in Rust.",
+        "route-handlers"
+      ],
+      [
+        "chart",
+        "OpenTelemetry",
+        "OTLP traces emitted by Rust, from HTTP to render.",
+        "observabilidade"
+      ]
+    ],
+    "dentro_migrar_titulo": "Already using Next.js?",
+    "dentro_migrar_texto": "Preview with <code>migrate</code>. Review outstanding changes before generating a copy.",
+    "dentro_migrar_botao": "Migration guide",
+    "dentro_ler": "Read",
+    "com_rotulo": "05 / Community",
+    "skip": "Skip to content",
+    "example": "Example",
+    "community": "Community",
+    "paths": "Featured guides",
+    "js": "Reduce JavaScript",
+    "deploy": "Ship a binary",
+    "caveat": "Rex had lower p99 and less JS than Oxact SSR. Throughput order changed in four-connection tests. The physical core was shared.",
+    "method": "Read the method and all five rounds",
+    "delivery": "Delivery to the browser",
+    "reading": "Read only",
+    "acting": "Interactive",
+    "html_only": "HTML · <b>0 B</b> of JS",
+    "with_js": "HTML + <b>{{bytes}} B</b> of JS",
+    "sample": "SSR table · 300 rows · external JS gzip",
+    "caption": "English",
+    "watch": "Watch video",
+    "script_title": "Read the transcript",
+    "video_titulo": "Find Ana in a list of 300.",
+    "video_sub": "Follow a real search, sort and profile view. The numbers come from this demo, with external scripts compressed using gzip. Synthetic narration in English.",
+    "start_movie": "Play · 32 s"
+  }
+}

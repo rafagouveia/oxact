@@ -1,0 +1,26 @@
+{
+  "name": "rsc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cargo run -q -p oxact-cli -- dev --app .",
+    "build": "cargo run -q --release -p oxact-cli -- build --app .",
+    "start": "cargo run -q --release -p oxact-cli -- start --dist dist"
+  },
+  "dependencies": {
+    "@oxact/client": "workspace:*",
+    "@oxact/router": "workspace:*",
+    "@oxact/server": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@oxact/vite": "workspace:*",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

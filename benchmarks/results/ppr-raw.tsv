@@ -1,0 +1,55 @@
+round	target	scenario	mode	ttfb_p50	ttfb_p99	total_p50	total_p99	rps	cpu_ms_per_req
+1	oxact	isr	serie	0.12	0.30	0.12	0.31		
+1	oxact	isr	serie-sem-compressao	0.17	0.66	0.21	0.68		
+1	oxact	isr	16conn	0.79	1.97	0.79	1.97	17511	0.024
+1	oxact	ppr	serie	0.58	3.47	51.06	54.71		
+1	oxact	ppr	serie-sem-compressao	0.21	0.76	51.42	52.26		
+1	oxact	ppr	16conn	0.66	6.25	52.35	59.52	301	0.734
+1	next	ssr	serie	16.39	51.83	56.94	90.50		
+1	next	ssr	serie-sem-compressao	14.54	56.59	56.20	67.93		
+1	next	ssr	16conn	118.92	421.61	287.39	599.34	53	18.741
+1	next	ppr	serie	1.87	16.16	61.00	89.60		
+1	next	ppr	serie-sem-compressao	1.21	5.59	59.18	84.26		
+1	next	ppr	16conn	28.54	259.18	245.86	491.02	64	15.508
+1	vinext	ssr	serie	13.78	43.13	57.68	86.46		
+1	vinext	ssr	serie-sem-compressao	12.64	30.25	57.04	66.75		
+1	vinext	ssr	16conn	111.01	327.02	237.94	447.63	63	15.750
+1	oxact	ssr	serie	2.03	6.16	53.28	54.44		
+1	oxact	ssr	serie-sem-compressao	1.64	3.14	52.93	54.27		
+1	oxact	ssr	16conn	2.01	25.79	52.82	62.90	298	2.122
+2	oxact	ppr	serie	0.60	2.62	51.01	53.84		
+2	oxact	ppr	serie-sem-compressao	0.16	0.39	51.34	51.90		
+2	oxact	ppr	16conn	0.68	4.60	52.40	57.77	302	0.700
+2	next	ssr	serie	15.25	69.67	56.61	80.83		
+2	next	ssr	serie-sem-compressao	13.72	55.37	55.77	77.52		
+2	next	ssr	16conn	108.09	341.66	265.13	509.85	58	17.158
+2	next	ppr	serie	1.59	12.23	58.97	92.06		
+2	next	ppr	serie-sem-compressao	1.16	3.44	57.93	71.14		
+2	next	ppr	16conn	29.89	168.82	235.83	370.10	66	14.941
+2	vinext	ssr	serie	13.03	42.66	57.02	69.77		
+2	vinext	ssr	serie-sem-compressao	12.43	27.61	57.04	61.03		
+2	vinext	ssr	16conn	92.21	310.75	236.80	423.64	65	15.347
+2	oxact	ssr	serie	2.03	4.78	53.07	55.25		
+2	oxact	ssr	serie-sem-compressao	1.64	2.85	52.91	54.69		
+2	oxact	ssr	16conn	2.02	9.66	52.75	59.02	299	2.106
+2	oxact	isr	serie	0.08	0.16	0.09	0.17		
+2	oxact	isr	serie-sem-compressao	0.10	0.18	0.11	0.20		
+2	oxact	isr	16conn	0.95	2.01	0.95	2.01	15412	0.025
+3	next	ssr	serie	11.12	46.35	55.79	62.19		
+3	next	ssr	serie-sem-compressao	10.69	41.77	55.17	60.57		
+3	next	ssr	16conn	131.93	251.07	256.24	432.60	60	16.678
+3	next	ppr	serie	1.50	6.31	58.53	62.46		
+3	next	ppr	serie-sem-compressao	1.10	3.57	57.81	81.62		
+3	next	ppr	16conn	28.87	167.82	231.77	384.30	69	14.413
+3	vinext	ssr	serie	12.37	21.27	56.83	59.15		
+3	vinext	ssr	serie-sem-compressao	12.20	22.97	56.70	62.01		
+3	vinext	ssr	16conn	91.71	273.07	239.61	374.59	65	15.182
+3	oxact	ssr	serie	2.03	3.97	53.24	54.28		
+3	oxact	ssr	serie-sem-compressao	1.64	2.78	52.92	55.14		
+3	oxact	ssr	16conn	2.04	19.91	52.81	63.01	298	2.149
+3	oxact	isr	serie	0.08	0.20	0.08	0.21		
+3	oxact	isr	serie-sem-compressao	0.10	0.17	0.11	0.19		
+3	oxact	isr	16conn	0.89	1.93	0.89	1.93	16155	0.025
+3	oxact	ppr	serie	0.58	2.20	50.97	53.51		
+3	oxact	ppr	serie-sem-compressao	0.16	0.61	51.40	52.59		
+3	oxact	ppr	16conn	0.67	6.65	52.29	63.61	302	0.702

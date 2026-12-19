@@ -1,0 +1,36 @@
+{
+  "name": "@oxact/migrate",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "Codemod de migração do Next.js para o oxact: npx oxact migrate <pasta>.",
+  "type": "module",
+  "bin": {
+    "oxact-migrate": "bin/oxact-migrate.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@oxact/next": "workspace:*",
+    "rolldown": "1.2.19"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  }
+}

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions and forms · Oxact Docs</title>
+<meta name="description" content="Server functions called from the browser, with validation, policy and rate limit enforced by Rust before your code runs.">
+<link rel="alternate" hreflang="pt" href="../../docs/actions">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/actions" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/actions#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions" aria-current="page">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Pages and data</p>
+    <h1>Actions and forms</h1>
+    <p class="descricao">Server functions called from the browser, with validation, policy and rate limit enforced by Rust before your code runs.</p>
+    <article class="prosa">
+<p>On this page you'll write a server action, call it from the browser with types and see what Rust checks before your code runs. An action is a TypeScript function that runs on the server; in the browser it becomes an HTTP call.</p>
+<h2 id="writing-an-action"><a class="ancora" href="#writing-an-action" aria-label="Link para esta seção">#</a>Writing an action</h2>
+<p>Actions live in files that start with <code>&quot;use server&quot;</code>. Each export is created with <code>action()</code>, which takes the input schema (Zod 4), the policy and, optionally, a rate limit.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/actions.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+
+<span class="tk-k">import</span> { ActionError, action } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { revalidateTag } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/cache&quot;</span>;
+<span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> criarTarefa = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({ titulo: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">3</span>).<span class="tk-f">max</span>(<span class="tk-n">80</span>) }),
+    policy: <span class="tk-s">&quot;authenticated&quot;</span>,
+    rateLimit: { max: <span class="tk-n">10</span>, perSeconds: <span class="tk-n">60</span> },
+  },
+  <span class="tk-k">async</span> ({ titulo }, { session }) =&gt; {
+    <span class="tk-k">if</span> (titulo.<span class="tk-f">toLowerCase</span>() === <span class="tk-s">&quot;forbidden&quot;</span>) <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-f">ActionError</span>(<span class="tk-s">&quot;title not allowed&quot;</span>);
+    <span class="tk-k">const</span> { lastInsertId } = <span class="tk-k">await</span> db.<span class="tk-f">execute</span>(
+      <span class="tk-s">&quot;insert into tarefas (titulo, autor) values (?, ?)&quot;</span>,
+      [titulo, session.user],
+    );
+    <span class="tk-f">revalidateTag</span>(<span class="tk-s">&quot;tarefas&quot;</span>);
+    <span class="tk-k">return</span> { id: lastInsertId, titulo };
+  },
+);</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Option</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>input</code></td><td>Zod 4 schema</td><td>Becomes a JSON Schema for Rust and is validated again in JS.</td></tr><tr><td><code>policy</code></td><td><code>&quot;public&quot;</code>, <code>&quot;authenticated&quot;</code> or <code>{ roles: [&quot;admin&quot;] }</code></td><td>Who can call it. Required: there's no action without a policy.</td></tr><tr><td><code>rateLimit</code></td><td><code>{ max, perSeconds }</code></td><td>Calls per IP to this action. Default: 60 per 60 seconds.</td></tr></tbody></table></div>
+<p>The handler receives the already-validated input and <code>{ session }</code>. The session has <code>user</code>, <code>data</code>, <code>signIn()</code> and <code>signOut()</code> (see <a href="sessao">Session and login</a>). Whatever it returns becomes JSON.</p>
+<p>Rules for a <code>&quot;use server&quot;</code> file: only <code>export const name = action(…)</code>. <code>export default</code>, <code>export *</code> and re-exporting from another module are build errors.</p>
+<h3 id="schema-limits"><a class="ancora" href="#schema-limits" aria-label="Link para esta seção">#</a>Schema limits</h3>
+<p>Rust validates the JSON Schema generated from Zod. Because of that:</p>
+<ul><li><code>.transform()</code> can't be represented in JSON Schema: in production the server won't start; in dev, the call returns 500.</li><li><code>z.coerce.number()</code> becomes <code>{ &quot;type&quot;: &quot;number&quot; }</code>: a string <code>&quot;5&quot;</code> is rejected with 422. Convert it on the client before calling.</li><li>Fields with <code>.default()</code> are still required for Rust. For an optional field, use <code>.optional()</code> and handle the missing value in the handler.</li><li>Objects don't accept extra fields (<code>additionalProperties: false</code>).</li><li><code>.trim()</code> and refinements run in JS, after Rust.</li></ul>
+<h2 id="calling-from-the-browser"><a class="ancora" href="#calling-from-the-browser" aria-label="Link para esta seção">#</a>Calling from the browser</h2>
+<p>Import the action in a component and call it like a function. The input and return types come from the definition.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/tarefas/nova-tarefa.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { isActionError } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+<span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+<span class="tk-k">import</span> { criarTarefa } <span class="tk-k">from</span> <span class="tk-s">&quot;./actions&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">NovaTarefa</span>() {
+  <span class="tk-k">const</span> [mensagem, setMensagem] = useState&lt;string | <span class="tk-k">null</span><span class="tk-o">&gt;</span>(<span class="tk-k">null</span>);
+
+  <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">criar</span>(form: FormData) {
+    <span class="tk-k">try</span> {
+      <span class="tk-k">const</span> tarefa = <span class="tk-k">await</span> <span class="tk-f">criarTarefa</span>({ titulo: <span class="tk-f">String</span>(form.<span class="tk-f">get</span>(<span class="tk-s">&quot;titulo&quot;</span>) ?? <span class="tk-s">&quot;&quot;</span>) });
+      <span class="tk-f">setMensagem</span>(<span class="tk-s">`&quot;${tarefa.titulo}&quot; created`</span>);
+    } <span class="tk-k">catch</span> (erro) {
+      <span class="tk-f">setMensagem</span>(<span class="tk-f">isActionError</span>(erro) ? erro.message : <span class="tk-s">&quot;unexpected error&quot;</span>);
+    }
+  }
+
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">form</span> <span class="tk-a">action</span>={criar}<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;titulo&quot;</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;submit&quot;</span><span class="tk-o">&gt;</span>Create&lt;/button<span class="tk-o">&gt;</span>
+      {mensagem ? <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>{mensagem}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span> : <span class="tk-k">null</span>}
+    <span class="tk-o">&lt;/</span><span class="tk-t">form</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<p>You can also pass the action directly: <code>&lt;form action={criarTarefa}&gt;</code>. The <code>FormData</code> becomes an object (repeated fields become a list) and the values arrive as strings. That fits string-only schemas; for numbers, convert first as in the example. The same goes for <code>useActionState</code>: the last <code>FormData</code> among the arguments is the input.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>The action's code doesn't ship to the browser</span></div><p>In the client bundle, the entire <code>&quot;use server&quot;</code> module is replaced with a stub: a function that sends <code>POST /_oxact/action/&lt;id&gt;</code> with the <code>x-oxact-action: 1</code> header. The action's code and its imports (database, secrets) stay on the server.</p></aside>
+<p>The call rejects with an <code>ActionError</code>. Use <code>isActionError(erro)</code> to check it and read:</p>
+<ul><li><code>erro.code</code>: <code>validation</code>, <code>unauthenticated</code>, <code>forbidden</code>, <code>rate_limited</code>, <code>csrf</code>, <code>not_found</code>, <code>bad_request</code>, <code>payload_too_large</code>, <code>action</code> or <code>internal</code>;</li><li><code>erro.message</code>: the message you threw with <code>new ActionError(&quot;…&quot;)</code>;</li><li><code>erro.issues</code>: a list of <code>{ path, message }</code> for validation errors, with <code>path</code> in the form <code>/titulo</code>.</li></ul>
+<p>Errors that aren't an <code>ActionError</code> show up in the server log and reach the browser only as <code>internal</code>, with no details.</p>
+<h2 id="what-rust-checks-first"><a class="ancora" href="#what-rust-checks-first" aria-label="Link para esta seção">#</a>What Rust checks first</h2>
+<div data-widget="action"></div>
+<p>Not a single line of your JS runs before these checks, in this order:</p>
+<div class="tabela"><table><thead><tr><th>#</th><th>Check</th><th>If it fails</th></tr></thead><tbody><tr><td>1</td><td><code>Content-Length</code> up to 1 MiB (JSON)</td><td>413</td></tr><tr><td>2</td><td>CSRF: <code>x-oxact-action: 1</code> header and same origin (<code>Sec-Fetch-Site: same-origin</code> or, without it, <code>Origin</code> matching <code>Host</code>)</td><td>403 <code>csrf</code></td></tr><tr><td>3</td><td>The action exists</td><td>404 <code>not_found</code></td></tr><tr><td>4</td><td>Session: the <code>rr_session</code> cookie is read and its signature verified. A missing, tampered or expired cookie counts as &quot;no session&quot;</td><td>—</td></tr><tr><td>5</td><td>The action's policy</td><td>401 <code>unauthenticated</code> (no session) or 403 <code>forbidden</code> (missing role)</td></tr><tr><td>6</td><td>Rate limit per IP and per action</td><td>429 <code>rate_limited</code></td></tr><tr><td>7</td><td>Only now is the body read: up to 1 MiB of JSON, or the action's <code>upload</code> for multipart</td><td>413 <code>payload_too_large</code></td></tr><tr><td>8</td><td>Input against the JSON Schema (with files, only the text fields)</td><td>422 <code>validation</code>, with <code>issues</code></td></tr></tbody></table></div>
+<p>Up to step 6, not a single byte of the body has been read. Two format checks sit between them: a <code>content-type</code> other than <code>application/json</code> (or <code>multipart/form-data</code> on an action with <code>upload</code>) returns 415, and a body that isn't JSON with <code>input</code> returns 400. The client stub always sends the right format. Files and forms without JavaScript are in <a href="actions#formularios">Forms</a>.</p>
+<p>After that, JS runs. An <code>ActionError</code> thrown in the handler becomes a 400 with code <code>action</code>; a validation error from Zod itself (a <code>.refine</code>, for example) becomes a 422.</p>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Rate limit behind a proxy</span></div><p>The IP used is the TCP connection's. <code>X-Forwarded-For</code> isn't read yet: behind a reverse proxy, all clients share the same limit.</p></aside>
+<p>The 413 comes as JSON, with code <code>payload_too_large</code>: in the browser it arrives as an <code>ActionError</code> with that code.</p>
+<h2 id="updating-the-screen-afterwards"><a class="ancora" href="#updating-the-screen-afterwards" aria-label="Link para esta seção">#</a>Updating the screen afterwards</h2>
+<p>When the action succeeds, the client reloads the current route's data (the loader runs again). You don't need to do anything for the page to show what changed.</p>
+<p>For cached pages and fragments, invalidate explicitly:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { revalidatePath, revalidateTag } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/cache&quot;</span>;
+
+<span class="tk-f">revalidateTag</span>(<span class="tk-s">&quot;tarefas&quot;</span>);    <span class="tk-c">// ISR pages, &lt;Cached&gt; and data cache with this tag</span>
+<span class="tk-f">revalidatePath</span>(<span class="tk-s">&quot;/tarefas&quot;</span>);  <span class="tk-c">// ISR pages for this path, with any query</span></code></pre></div>
+<p>Details in <a href="cache#invalidation">Cache and ISR</a>.</p>
+<h2 id="a-hook-for-forms"><a class="ancora" href="#a-hook-for-forms" aria-label="Link para esta seção">#</a>A hook for forms</h2>
+<p>In an app with several forms, it pays to gather &quot;submitting…&quot; and the errors into a hook. This is the pattern from the inventory example:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/_lib/use-acao.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { isActionError } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+<span class="tk-k">import</span> { useCallback, useState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+
+<span class="tk-k">interface</span> Estado {
+  pendente: boolean;
+  erro: string | <span class="tk-k">null</span>;
+  <span class="tk-c">/** Message per field: &quot;titulo&quot; → &quot;too short&quot;. */</span>
+  campos: Record&lt;string, string&gt;;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> useAcao&lt;I, R&gt;(acao: (input: I) =&gt; Promise&lt;R&gt;) {
+  <span class="tk-k">const</span> [estado, setEstado] = useState&lt;Estado&gt;({ pendente: <span class="tk-k">false</span>, erro: <span class="tk-k">null</span>, campos: {} });
+
+  <span class="tk-k">const</span> executar = <span class="tk-f">useCallback</span>(
+    <span class="tk-k">async</span> (input: I): Promise&lt;R | <span class="tk-k">undefined</span>&gt; =&gt; {
+      <span class="tk-f">setEstado</span>({ pendente: <span class="tk-k">true</span>, erro: <span class="tk-k">null</span>, campos: {} });
+      <span class="tk-k">try</span> {
+        <span class="tk-k">const</span> resultado = <span class="tk-k">await</span> <span class="tk-f">acao</span>(input);
+        <span class="tk-f">setEstado</span>({ pendente: <span class="tk-k">false</span>, erro: <span class="tk-k">null</span>, campos: {} });
+        <span class="tk-k">return</span> resultado;
+      } <span class="tk-k">catch</span> (erro) {
+        <span class="tk-k">if</span> (!<span class="tk-f">isActionError</span>(erro)) {
+          <span class="tk-f">setEstado</span>({ pendente: <span class="tk-k">false</span>, erro: <span class="tk-s">&quot;Unexpected error. Please try again.&quot;</span>, campos: {} });
+          <span class="tk-k">return</span> <span class="tk-k">undefined</span>;
+        }
+        <span class="tk-k">const</span> campos = Object.<span class="tk-f">fromEntries</span>(erro.issues.<span class="tk-f">map</span>((i) =&gt; [i.path.<span class="tk-f">replace</span>(/^\<span class="tk-c">//, &quot;&quot;), i.message]));</span>
+        <span class="tk-k">const</span> mensagens: Record&lt;string, string&gt; = {
+          unauthenticated: <span class="tk-s">&quot;Sign in to continue.&quot;</span>,
+          validation: <span class="tk-s">&quot;Check the highlighted fields.&quot;</span>,
+          rate_limited: <span class="tk-s">&quot;Too many attempts. Please wait a moment.&quot;</span>,
+        };
+        <span class="tk-f">setEstado</span>({ pendente: <span class="tk-k">false</span>, erro: mensagens[erro.code] ?? erro.message, campos });
+        <span class="tk-k">return</span> <span class="tk-k">undefined</span>;
+      }
+    },
+    [acao],
+  );
+
+  <span class="tk-k">return</span> { ...estado, executar };
+}</code></pre></div>
+<p>In the component:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">const</span> criar = <span class="tk-f">useAcao</span>(criarTarefa);
+
+<span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">disabled</span>={criar.pendente} <span class="tk-a">onClick</span>={() =<span class="tk-o">&gt;</span> criar.<span class="tk-f">executar</span>({ titulo })}<span class="tk-o">&gt;</span>
+  {criar.pendente ? <span class="tk-s">&quot;Creating…&quot;</span> : <span class="tk-s">&quot;Create&quot;</span>}
+<span class="tk-o">&lt;/</span><span class="tk-t">button</span><span class="tk-o">&gt;</span>
+{criar.campos.titulo ? <span class="tk-o">&lt;</span><span class="tk-t">span</span> <span class="tk-a">className</span>=<span class="tk-s">&quot;erro&quot;</span><span class="tk-o">&gt;</span>{criar.campos.titulo}<span class="tk-o">&lt;/</span><span class="tk-t">span</span><span class="tk-o">&gt;</span> : <span class="tk-k">null</span>}
+{criar.erro ? <span class="tk-o">&lt;</span><span class="tk-t">p</span> <span class="tk-a">role</span>=<span class="tk-s">&quot;alert&quot;</span><span class="tk-o">&gt;</span>{criar.erro}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span> : <span class="tk-k">null</span>}</code></pre></div>
+<h2 id="formularios"><a class="ancora" href="#formularios" aria-label="Link para esta seção">#</a>Forms</h2>
+<p>This part wires a <code>&lt;form&gt;</code> to an action in a way that works with and without JavaScript, shows errors with <code>useActionState</code>, receives files and runs searches with <code>&lt;Form&gt;</code>.</p>
+<h3 id="a-form-that-works-without-javascript"><a class="ancora" href="#a-form-that-works-without-javascript" aria-label="Link para esta seção">#</a>A form that works without JavaScript</h3>
+<p>Pass the action straight to the form's <code>action</code>:</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-21-t0" aria-controls="abas-21-p0" aria-selected="true" data-valor="app/notes/actions.ts">app/notes/actions.ts</button><button type="button" role="tab" id="abas-21-t1" aria-controls="abas-21-p1" aria-selected="false" data-valor="app/notes/page.tsx">app/notes/page.tsx</button></div><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><div class="aba-painel" role="tabpanel" id="abas-21-p0" aria-labelledby="abas-21-t0"><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+
+<span class="tk-k">import</span> { redirect } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+<span class="tk-k">import</span> { action } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> leaveNote = <span class="tk-f">action</span>(
+  { input: z.<span class="tk-f">object</span>({ text: z.<span class="tk-f">string</span>().<span class="tk-f">trim</span>().<span class="tk-f">min</span>(<span class="tk-n">3</span>).<span class="tk-f">max</span>(<span class="tk-n">80</span>) }), policy: <span class="tk-s">&quot;public&quot;</span> },
+  <span class="tk-k">async</span> ({ text }) =&gt; {
+    <span class="tk-c">// ... store the note</span>
+    <span class="tk-f">redirect</span>(<span class="tk-s">`/notes?new=${encodeURIComponent(text)}`</span>);
+  },
+);</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-21-p1" aria-labelledby="abas-21-t1" hidden><pre><code class="lang-tsx"><span class="tk-k">import</span> { useActionState } <span class="tk-k">from</span> <span class="tk-s">&quot;react&quot;</span>;
+<span class="tk-k">import</span> { leaveNote } <span class="tk-k">from</span> <span class="tk-s">&quot;./actions&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Notes</span>() {
+  <span class="tk-k">const</span> [state, submit, pending] = <span class="tk-f">useActionState</span>(leaveNote, <span class="tk-k">null</span>);
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">form</span> <span class="tk-a">action</span>={submit}<span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;text&quot;</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span> <span class="tk-a">disabled</span>={pending}<span class="tk-o">&gt;</span>Send&lt;/button<span class="tk-o">&gt;</span>
+      {state &amp;&amp; !state.ok ? <span class="tk-o">&lt;</span><span class="tk-t">p</span> <span class="tk-a">role</span>=<span class="tk-s">&quot;alert&quot;</span><span class="tk-o">&gt;</span>{state.error.issues?.[<span class="tk-n">0</span>]?.message ?? state.error.message}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span> : <span class="tk-k">null</span>}
+    <span class="tk-o">&lt;/</span><span class="tk-t">form</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div></div>
+<p>The same form has two paths:</p>
+<ul><li><strong>With JavaScript</strong>, React intercepts the submit and calls the action the usual way (<code>POST /_oxact/action/&lt;id&gt;</code>, JSON or multipart). The page does not reload.</li><li><strong>Without JavaScript</strong> (JS disabled, a script that has not loaded yet, a bad connection), the browser posts the form to the page's own URL. The SSR rendered <code>method=&quot;post&quot;</code>, <code>action=&quot;&quot;</code> and a hidden <code>$ACTION_ID_&lt;id&gt;</code> field.</li></ul>
+<p>Rust handles the no-JS post with the same rules as the JSON path:</p>
+<div class="tabela"><table><thead><tr><th>#</th><th>Check</th><th>If it fails</th></tr></thead><tbody><tr><td>1</td><td>Same origin (<code>Sec-Fetch-Site</code>, or <code>Origin</code> equal to <code>Host</code>). Without JS the <code>x-oxact-action</code> header cannot be sent</td><td>403</td></tr><tr><td>2</td><td>The action id: only the first field is read (up to 512 bytes)</td><td>no id (or Flight's <code>$ACTION_REF_</code>): <code>405</code>, no JS; a page only accepts POSTs from actions</td></tr><tr><td>3</td><td>The action exists, session, policy and rate limit</td><td>404, 401/403, 429</td></tr><tr><td>4</td><td>Body limit (1 MiB, or the action's <code>upload</code>) and the JSON Schema of the fields</td><td>413, or the page again with the error</td></tr></tbody></table></div>
+<p>Success: <strong>303</strong> to the same page (same query) or to the target of the action's <code>redirect()</code>, with <code>Set-Cookie</code> if the session changed. That is the POST/redirect/GET pattern: reloading the page does not resubmit the form.</p>
+<p>Validation failed: the page renders again, with the action state in <code>useActionState</code>. It is the same value the hook gets with JavaScript, so the same JSX shows the error in both cases. That response never comes from or goes to the cache.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>No Flight</span></div><p>Next uses React's Flight format (<code>decodeAction</code>/<code>decodeFormState</code>) for this. Oxact does not: the format is its own, validated in Rust before any JS (see <code>docs/adr/0014-react-server-components.md</code>).</p></aside>
+<h3 id="useactionstate"><a class="ancora" href="#useactionstate" aria-label="Link para esta seção">#</a><code>useActionState</code></h3>
+<p>With <code>useActionState(action, null)</code>, the action <strong>returns</strong> a state instead of throwing:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">type</span> ActionState&lt;R&gt; =
+  | { ok: <span class="tk-k">true</span>; data: R }
+  | { ok: <span class="tk-k">false</span>; error: { code: string; message: string; issues?: { path: string; message: string }[] } };</code></pre></div>
+<ul><li><code>issues</code> has one item per field, with the path as a JSON Pointer (<code>/text</code>).</li><li>Calling the action directly (<code>await leaveNote({ text })</code>) still returns the value or throws an <code>ActionError</code>, as in <a href="actions">Server actions</a>.</li><li><code>redirect()</code> inside the action navigates on the client (with JS) or becomes the 303 (without JS).</li><li>Without <code>useActionState</code> (<code>&lt;form action={leaveNote}&gt;</code>) the form works the same, but without JS a validation error only comes back as the page again, without the message.</li></ul>
+<p>The <code>issues</code> messages come from the validation in Rust (the JSON Schema generated from Zod), in English. For your own wording, validate again in the handler and throw an <code>ActionError</code> with your <code>issues</code>.</p>
+<h3 id="file-uploads"><a class="ancora" href="#file-uploads" aria-label="Link para esta seção">#</a>File uploads</h3>
+<p>Declare <code>upload</code> on the action and use <code>z.file()</code> in the schema:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/profile/actions.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+
+<span class="tk-k">import</span> { action } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> changePhoto = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({ caption: z.<span class="tk-f">string</span>().<span class="tk-f">max</span>(<span class="tk-n">60</span>), photo: z.<span class="tk-f">file</span>() }),
+    policy: <span class="tk-s">&quot;authenticated&quot;</span>,
+    upload: { maxBytes: <span class="tk-n">2</span> * <span class="tk-n">1024</span> * <span class="tk-n">1024</span>, maxFiles: <span class="tk-n">1</span>, types: [<span class="tk-s">&quot;image/png&quot;</span>, <span class="tk-s">&quot;image/jpeg&quot;</span>, <span class="tk-s">&quot;image/webp&quot;</span>] },
+  },
+  <span class="tk-k">async</span> ({ caption, photo }, { session }) =&gt; {
+    <span class="tk-k">const</span> bytes = <span class="tk-k">await</span> photo.<span class="tk-f">bytes</span>();   <span class="tk-c">// read now, from disk</span>
+    <span class="tk-c">// ... store it in your storage</span>
+    <span class="tk-k">return</span> { name: photo.name, <span class="tk-k">type</span>: photo.<span class="tk-k">type</span>, size: photo.size };
+  },
+);</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="lang">tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-o">&lt;</span><span class="tk-t">form</span> <span class="tk-a">action</span>={changePhoto}<span class="tk-o">&gt;</span>
+  <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;caption&quot;</span> <span class="tk-o">/&gt;</span>
+  <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;file&quot;</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;photo&quot;</span> <span class="tk-a">accept</span>=<span class="tk-s">&quot;image/*&quot;</span> <span class="tk-o">/&gt;</span>
+  <span class="tk-o">&lt;</span><span class="tk-t">button</span><span class="tk-o">&gt;</span>Send&lt;/button<span class="tk-o">&gt;</span>
+<span class="tk-o">&lt;/</span><span class="tk-t">form</span><span class="tk-o">&gt;</span></code></pre></div>
+<p>With a file in the <code>FormData</code>, the client sends <code>multipart/form-data</code> (without one, it stays JSON). Without JS, the form is already rendered with <code>enctype=&quot;multipart/form-data&quot;</code>.</p>
+<div class="tabela"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>maxBytes</code></td><td>10 MiB</td><td>Bytes of all files together</td></tr><tr><td><code>maxFiles</code></td><td>10</td><td>Number of files</td></tr><tr><td><code>types</code></td><td>any</td><td>Accepted types: <code>&quot;image/png&quot;</code>, <code>&quot;image/*&quot;</code>, <code>&quot;application/pdf&quot;</code>…</td></tr></tbody></table></div>
+<p>Before any JS:</p>
+<ul><li><strong>The gate comes before the body.</strong> CSRF, session, policy and rate limit run without reading a single byte of the body. A <code>Content-Length</code> over the limit is a 413 right away.</li><li><strong>The type comes from the bytes</strong>, not from the header the browser sent. A PDF renamed to <code>.png</code> is refused (422, <code>issues</code> at <code>/photo</code>). The <code>File.type</code> the action receives is the detected one. SVG only passes if <code>image/svg+xml</code> is listed: <code>image/*</code> does not include it.</li><li><strong>Files go to disk</strong>, in a temporary folder of the request (mode 0700), deleted when the action finishes. JS gets a real <code>File</code> (<code>instanceof File</code>, <code>z.file().max()</code> and <code>.mime()</code> work), but the bytes are only read when you call <code>bytes()</code>, <code>text()</code>, <code>arrayBuffer()</code> or <code>stream()</code>.</li><li><strong>The schema validates the text fields</strong> in Rust; file fields are checked by the limits above and by Zod in JS.</li></ul>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Read the file inside the action</span></div><p>Once the action responds, the temporary file is gone. Keeping the <code>File</code> to read later (in an <code>after()</code>, for example) fails.</p></aside>
+<p>An action without <code>upload</code> refuses <code>multipart/form-data</code> (415).</p>
+<h3 id="searches-and-filters"><a class="ancora" href="#searches-and-filters" aria-label="Link para esta seção">#</a><code>&lt;Form&gt;</code>: searches and filters</h3>
+<p>For forms that only change the URL (search, filters, pagination), use <code>&lt;Form&gt;</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/products/page.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { Form, useSearchParams } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Products</span>() {
+  <span class="tk-k">const</span> query = <span class="tk-f">useSearchParams</span>().<span class="tk-f">get</span>(<span class="tk-s">&quot;q&quot;</span>) ?? <span class="tk-s">&quot;&quot;</span>;
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">Form</span> <span class="tk-a">action</span>=<span class="tk-s">&quot;/products&quot;</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">input</span> <span class="tk-a">name</span>=<span class="tk-s">&quot;q&quot;</span> <span class="tk-a">defaultValue</span>={query} <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">button</span><span class="tk-o">&gt;</span>Search&lt;/button<span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">Form</span><span class="tk-o">&gt;</span>
+  );
+}</code></pre></div>
+<ul><li>Without JS, it is a plain <code>&lt;form method=&quot;get&quot;&gt;</code>.</li><li>With JS, the submit becomes a client-side navigation (no reload), with the fields in the query, like <code>next/form</code>.</li><li>The target route is fetched ahead, when the form shows up on screen (<code>prefetch={false}</code> turns it off). <code>replace</code> replaces the history entry.</li><li>With a server action as <code>action</code>, <code>&lt;Form&gt;</code> is just a <code>&lt;form&gt;</code>.</li></ul>
+<h2 id="calling-an-action-on-the-server"><a class="ancora" href="#calling-an-action-on-the-server" aria-label="Link para esta seção">#</a>Calling an action on the server</h2>
+<p>An action can also be called directly from other server code (another action, for example). In that case the input is validated by Zod, but there are no Rust checks and the session is empty (<code>user</code> is <code>null</code>).</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="dados"><span>Previous</span><b>Database</b></a><a class="prox" href="sessao"><span>Next</span><b>Session and sign-in</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/actions.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#writing-an-action">Writing an action</a></li><li class="n3"><a href="#schema-limits">Schema limits</a></li><li class="n2"><a href="#calling-from-the-browser">Calling from the browser</a></li><li class="n2"><a href="#what-rust-checks-first">What Rust checks first</a></li><li class="n2"><a href="#updating-the-screen-afterwards">Updating the screen afterwards</a></li><li class="n2"><a href="#a-hook-for-forms">A hook for forms</a></li><li class="n2"><a href="#formularios">Forms</a></li><li class="n3"><a href="#a-form-that-works-without-javascript">A form that works without JavaScript</a></li><li class="n3"><a href="#useactionstate">useActionState</a></li><li class="n3"><a href="#file-uploads">File uploads</a></li><li class="n3"><a href="#searches-and-filters">&lt;Form&gt;: searches and filters</a></li><li class="n2"><a href="#calling-an-action-on-the-server">Calling an action on the server</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

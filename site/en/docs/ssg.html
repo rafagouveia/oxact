@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static pages · Oxact Docs</title>
+<meta name="description" content="generateStaticParams, prerendered HTML inside the executable, dynamicParams and build --static for a site without a server.">
+<link rel="alternate" hreflang="pt" href="../../docs/ssg">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/ssg" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/ssg#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg" aria-current="page">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Rendering</p>
+    <h1>Static pages</h1>
+    <p class="descricao">generateStaticParams, prerendered HTML inside the executable, dynamicParams and build --static for a site without a server.</p>
+    <article class="prosa">
+<p>On this page you will prerender pages at build time, see where the HTML goes and export a whole static site with <code>npm run build -- --static</code>.</p>
+<h2 id="what-the-build-prerenders"><a class="ancora" href="#what-the-build-prerenders" aria-label="Link para esta seção">#</a>What the build prerenders</h2>
+<p>At the end of <code>npm run build</code>, the app's own snapshot renders the routes that can already be served from the cache:</p>
+<ul><li>routes without parameters that have <a href="cache#isr">undefined</a> (ISR);</li><li>routes with <code>export const dynamic = &quot;force-static&quot;</code>;</li><li>the URLs listed by <code>generateStaticParams</code>.</li></ul>
+<p>Everything else stays as before: rendered on each request, streamed. Routes with a <code>policy</code> are skipped (they depend on the session).</p>
+<div class="codigo abas-codigo"><div class="codigo-topo"><div class="abas-botoes" role="tablist"><button type="button" role="tab" id="abas-28-t0" aria-controls="abas-28-p0" aria-selected="true" data-valor="app/blog/[slug]/page.server.ts">app/blog/[slug]/page.server.ts</button><button type="button" role="tab" id="abas-28-t1" aria-controls="abas-28-p1" aria-selected="false" data-valor="app/about/page.server.ts">app/about/page.server.ts</button></div><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><div class="aba-painel" role="tabpanel" id="abas-28-p0" aria-labelledby="abas-28-t0"><pre><code class="lang-ts"><span class="tk-k">import</span> { posts } <span class="tk-k">from</span> <span class="tk-s">&quot;../_posts&quot;</span>;
+
+<span class="tk-c">// The URLs the build prerenders.</span>
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">generateStaticParams</span>() {
+  <span class="tk-k">return</span> posts.<span class="tk-f">map</span>((post) =&gt; ({ slug: post.slug }));
+}
+
+<span class="tk-c">// Not in the list: 404 (the loader does not run).</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> dynamicParams = <span class="tk-k">false</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>({ params }: { params: { slug: string } }) {
+  <span class="tk-k">return</span> posts.<span class="tk-f">find</span>((post) =&gt; post.slug === params.slug);
+}</code></pre></div><div class="aba-painel" role="tabpanel" id="abas-28-p1" aria-labelledby="abas-28-t1" hidden><pre><code class="lang-ts"><span class="tk-c">// No parameters and no loader: static.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> dynamic = <span class="tk-s">&quot;force-static&quot;</span>;</code></pre></div></div>
+<p>The build summary shows what was prerendered and what stayed dynamic:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">  páginas estáticas       4     6.2 KB → 2.8 KB em brotli (97 ms)
+    dinâmicas (13): /admin/financeiro, /tarefas/[id], /docs/[...slug], …
+    aviso: /tarefas: respondeu 500 (fica de fora; renderizada na primeira requisição)</code></pre></div>
+<p>A page that fails at build time (a loader that needs the database without <code>DATABASE_URL</code>, for example) is just left out, with a warning. The build passes <code>DATABASE_URL</code> and <code>OXACT_ALLOW_NET</code> to the loaders when they are set. <code>OXACT_SSG_VERBOSE=1</code> shows why each route stayed dynamic.</p>
+<h2 id="where-the-html-goes"><a class="ancora" href="#where-the-html-goes" aria-label="Link para esta seção">#</a>Where the HTML goes</h2>
+<ul><li>The HTML goes <strong>already compressed</strong> (brotli level 11 and gzip) to <code>dist/server/prerender/</code>, with a <code>manifest.json</code>.</li><li><code>npm run build -- --binary</code> puts the pages <strong>inside the single executable</strong>.</li><li>On boot, the pages enter the <a href="cache#isr">ISR</a> <strong>already warm</strong>: the first request to each one is already a <code>HIT</code>, without touching V8.</li></ul>
+<p>A listed page without <code>cache</code> stays cached until a <code>revalidatePath</code>/<code>revalidateTag</code> or a new build. With <code>cache = { revalidate: 60 }</code>, it is regenerated in the background after the deadline, like any ISR page. The CSP repeats the nonce the build put in the scripts.</p>
+<h2 id="page-server-ts-options"><a class="ancora" href="#page-server-ts-options" aria-label="Link para esta seção">#</a><code>page.server.ts</code> options</h2>
+<div class="tabela"><table><thead><tr><th>Export</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>generateStaticParams</code></td><td><code>() =&gt; Params[]</code> (may be <code>async</code>)</td><td>URLs to prerender. A catch-all takes a list: <code>{ slug: [&quot;guide&quot;, &quot;routes&quot;] }</code></td></tr><tr><td><code>dynamicParams</code></td><td><code>true</code> (default), <code>false</code></td><td><code>false</code>: a parameter not in the list is a 404, in SSR and in client navigation</td></tr><tr><td><code>dynamic</code></td><td><code>&quot;auto&quot;</code> (default), <code>&quot;force-static&quot;</code>, <code>&quot;force-dynamic&quot;</code></td><td><code>force-static</code>: prerender and keep in the cache. <code>force-dynamic</code>: never, not even with <code>--static</code></td></tr></tbody></table></div>
+<p>With the default <code>dynamicParams</code>, a parameter not in the list is rendered on the first request and also cached.</p>
+<h2 id="static-site-build-static"><a class="ancora" href="#static-site-build-static" aria-label="Link para esta seção">#</a>Static site: <code>build --static</code></h2>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>oxact build <span class="tk-a">--static</span> site/
+<span class="tk-saida">  site estático           5 páginas + 8 arquivos, 13.7 KB de HTML (30 ms)  site/</span></code></pre></div>
+<p>Like Next's <code>output: 'export'</code>: every page becomes HTML, and the folder can go to any static host (Nginx, GitHub Pages, a bucket behind a CDN).</p>
+<div class="tabela"><table><thead><tr><th>File</th><th>Comes from</th></tr></thead><tbody><tr><td><code>index.html</code>, <code>about.html</code>, <code>blog/first.html</code></td><td>Each page (with <code>trailingSlash: true</code>, <code>about/index.html</code>)</td></tr><tr><td><code>404.html</code></td><td><code>not-found.tsx</code></td></tr><tr><td><code>robots.txt</code>, <code>sitemap.xml</code>, <code>manifest.webmanifest</code></td><td>The metadata files</td></tr><tr><td><code>feed.json</code></td><td>A <code>route.ts</code> with only <code>GET</code> and <code>export const dynamic = &quot;force-static&quot;</code></td></tr><tr><td><code>assets/…</code></td><td>The client JS and CSS</td></tr></tbody></table></div>
+<p>Pages hydrate normally. Client navigation asks the server for the route data; on a static site that request fails and the browser loads the whole page, which already exists as HTML.</p>
+<p>The build <strong>fails with the list</strong> of what needs a server:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">Error: o app precisa de servidor; `--static` não consegue exportar:
+  - /api/eco: route handler dinâmico (só GET com `export const dynamic = &quot;force-static&quot;` e sem parâmetros vira arquivo)
+  - /tarefas/[id]: rota com parâmetros sem generateStaticParams
+  - /admin: tem policy (depende da sessão)
+  - server actions (app/tarefas/actions.ts#criarTarefa)
+  - app/proxy.ts roda a cada requisição
+  - oxact.config: redirects, rewrites ou headers precisam do servidor</code></pre></div>
+<p>A page that reads <code>headers()</code>, <code>cookies()</code> or calls <code>connection()</code> is refused too. Images with <code>&lt;Image&gt;</code> go through <code>/_oxact/image</code>, which needs the server: the build warns, and <code>images: { unoptimized: true }</code> in <code>oxact.config.ts</code> fixes it.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Numbers</span></div><p>In an app with 500 blog pages (release binary): prerendering takes about 0.3 s of the build (688 KB of HTML → 162 KB in brotli), boot time does not change measurably, and the first request to a post is served in 0.4 to 1.5 ms (<code>HIT</code>), against about 29 ms without SSG (<code>MISS</code>, the first render on a fresh isolate).</p></aside>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="ppr"><span>Previous</span><b>PPR</b></a><a class="prox" href="desempenho"><span>Next</span><b>Performance</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/ssg.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#what-the-build-prerenders">What the build prerenders</a></li><li class="n2"><a href="#where-the-html-goes">Where the HTML goes</a></li><li class="n2"><a href="#page-server-ts-options">page.server.ts options</a></li><li class="n2"><a href="#static-site-build-static">Static site: build --static</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

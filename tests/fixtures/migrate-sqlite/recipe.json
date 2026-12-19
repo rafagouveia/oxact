@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "files": {
+    "app/actions.ts": "c976eb7f5dc80b4517a8d11ef8061b9c1ff9cf0af5ddae43fc48bd50470e3edb",
+    "app/ajuda/page.tsx": "3ec0d09c59be5f65731bc80b5fc959a01812a68ed123d69046db659868d2c5fe",
+    "app/layout.tsx": "58c81bbad7750c1498f4d0d3a54880a423ae51bd37972b69307dd712fe3615c5",
+    "app/notas/page.tsx": "41e90f6ab16bd3982ddec2b2bfb856bf3cab0b168dc6f70ce0e4ec29e8eb556e",
+    "app/page.tsx": "0c4d2c8ad9ab4e18d13bfab27891b66a4ed33d9ce28aac48b25344b6e7f678bc",
+    "app/store.ts": "81e7f16e878c871a0b91577e7aa012a4a192b980d885c48f93733e0104d7b6e0",
+    "app/style.css": "47561954779b33dd37b623fb0335e0eeff6a2f00395defaaab6e7da649886cf3",
+    "app/ui.tsx": "9a5d1fda379ac15c132d54a34e432fee6fd7963f89aed21b1b33eedcb1792969",
+    "package.json": "57998cc1126cc4d576b3bcd4ce55f4412e74e99e21159a1914b8d80152959e36",
+    "tsconfig.json": "ffc876a60d68872c8765e26b2840f493fdb6395d6ead84a9bf991a8d1a39a7b8"
+  },
+  "page": "app/notas/page.tsx",
+  "actions": "app/actions.ts",
+  "store": "app/store.ts",
+  "redirect": "/",
+  "zod": "4.6.7",
+  "adapter": "269efc03d1e6c8f7c12684c4abe125999f7ee40c8029238176451d98b506757c"
+}

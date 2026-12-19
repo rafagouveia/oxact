@@ -1,0 +1,9 @@
+[
+  {"grupo": "Primeiros passos", "paginas": [["index", "Introdução"], ["instalacao", "Instalação"], ["tutorial", "Tutorial"], ["estrutura", "Arquivos do projeto"], ["migrar-do-next", "Migrar do Next.js"]]},
+  {"grupo": "Páginas e dados", "paginas": [["rotas", "Rotas"], ["dados", "Banco de dados"], ["actions", "Actions e formulários"], ["sessao", "Sessão e login"], ["seguranca", "Segurança"], ["route-handlers", "APIs HTTP"]]},
+  {"grupo": "Interface", "paginas": [["estilos", "Estilos"], ["imagens", "Imagens"], ["fontes", "Fontes"], ["i18n", "Idiomas"], ["metadata", "SEO"]]},
+  {"grupo": "Renderização", "paginas": [["so-o-necessario", "Menos JavaScript"], ["rsc", "Server Components"], ["cache", "Cache"], ["ppr", "PPR"], ["ssg", "Páginas estáticas"], ["desempenho", "Desempenho"], ["benchmarks", "Benchmarks"]]},
+  {"grupo": "Produção", "paginas": [["configuracao", "Configuração"], ["deploy", "Deploy"], ["observabilidade", "Observabilidade"], ["depuracao", "Depurar"], ["cron", "Tarefas agendadas"]]},
+  {"grupo": "Arquitetura", "paginas": [["arquitetura", "Por dentro"], ["rotas-paralelas", "Rotas paralelas"], ["proxy", "Proxy"], ["agentes", "Agentes (MCP)"]]},
+  {"grupo": "Referência", "paginas": [["cli", "CLI"], ["api", "API"], ["compatibilidade", "Bibliotecas"], ["next-api", "APIs do Next"]]}
+]

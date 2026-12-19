@@ -1,0 +1,53 @@
+[package]
+name = "oxact-runtime"
+description = "Pool de isolates V8 que executa o SSR do React e o código de servidor."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-channel.workspace = true
+bytes.workspace = true
+deno_core.workspace = true
+deno_crypto.workspace = true
+deno_error.workspace = true
+deno_fetch.workspace = true
+deno_permissions.workspace = true
+deno_tls.workspace = true
+deno_web.workspace = true
+deno_webidl.workspace = true
+futures.workspace = true
+moka.workspace = true
+reqwest.workspace = true
+oxact-db.workspace = true
+oxact-security.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sys_traits.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+oxact-telemetry.workspace = true
+sha2.workspace = true
+fred = { version = "10", optional = true, default-features = false, features = ["i-keys", "i-sets", "i-hashes", "i-pubsub", "subscriber-client", "enable-rustls"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+oxact-db.workspace = true
+axum.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix = { version = "0.31", default-features = false, features = ["sched"] }
+
+[features]
+# `CacheStore` no Redis (fred). Sem ela, só memória e disco. Ligada no
+# binário (crates/cli) pela feature `redis` do servidor.
+redis = ["dep:fred"]

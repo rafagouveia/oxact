@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarefas agendadas · Oxact Docs</title>
+<meta name="description" content="Tarefas agendadas em app/cron/: agendador em Rust, prazo, sem sobreposição e uma réplica só com --cron-lock.">
+<link rel="alternate" hreflang="en" href="../en/docs/cron">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/cron" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/cron#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron" aria-current="page">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Produção</p>
+    <h1>Tarefas agendadas</h1>
+    <p class="descricao">Tarefas agendadas em app/cron/: agendador em Rust, prazo, sem sobreposição e uma réplica só com --cron-lock.</p>
+    <article class="prosa">
+<p>Cada arquivo em <code>app/cron/</code> é uma tarefa, com o nome do arquivo. O agendador é do Rust; o JS roda só no horário da tarefa. Decisões em <code>docs/adr/0016-websocket-cron-restart-e-sessao.md</code>.</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/cron/limpar-envios.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { db } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/db&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-k">type</span> { CronContext } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/cron&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> schedule = <span class="tk-s">&quot;*/15 * * * *&quot;</span>; <span class="tk-c">// a cada 15 minutos (UTC)</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> timeout = <span class="tk-n">120</span>; <span class="tk-c">// segundos; padrão 60, máximo 3600</span>
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">async</span> <span class="tk-k">function</span> ({ scheduledAt, signal }: CronContext) {
+  <span class="tk-k">await</span> db.<span class="tk-f">execute</span>(<span class="tk-s">&quot;DELETE FROM envios WHERE criado_em &lt; ?&quot;</span>, [scheduledAt.<span class="tk-f">getTime</span>() - <span class="tk-n">86_400_000</span>]);
+}</code></pre></div>
+<h2 id="expressoes"><a class="ancora" href="#expressoes" aria-label="Link para esta seção">#</a>Expressões</h2>
+<div class="tabela"><table><thead><tr><th>Formato</th><th>Campos</th></tr></thead><tbody><tr><td>5 campos</td><td><code>minuto hora dia mês dia-da-semana</code></td></tr><tr><td>6 campos</td><td><code>segundo minuto hora dia mês dia-da-semana</code></td></tr></tbody></table></div>
+<p>Os horários são sempre em <strong>UTC</strong>. A expressão aceita:</p>
+<div class="tabela"><table><thead><tr><th>Forma</th><th>Exemplo</th></tr></thead><tbody><tr><td>Qualquer valor</td><td><code>*</code> ou <code>?</code></td></tr><tr><td>Intervalo</td><td><code>1-5</code></td></tr><tr><td>Passo</td><td><code>*/15</code>, <code>10-40/10</code>, <code>5/10</code></td></tr><tr><td>Lista</td><td><code>1,15,30</code></td></tr><tr><td>Mês por nome</td><td><code>jan</code> a <code>dec</code></td></tr><tr><td>Dia da semana por nome</td><td><code>sun</code> a <code>sat</code> (domingo também é <code>0</code> ou <code>7</code>)</td></tr><tr><td>Atalho</td><td><code>@hourly</code>, <code>@daily</code>, <code>@weekly</code>, <code>@monthly</code>, <code>@yearly</code></td></tr></tbody></table></div>
+<p>Com o dia do mês <strong>e</strong> o dia da semana restritos, vale qualquer um dos dois, como no cron do Linux. Uma expressão inválida impede o servidor de subir.</p>
+<h2 id="garantias"><a class="ancora" href="#garantias" aria-label="Link para esta seção">#</a>Garantias</h2>
+<ul><li><strong>Sem sobreposição:</strong> se a execução anterior ainda roda, o horário é pulado, contado e logado (<code>cron: execução anterior ainda rodando</code>).</li><li><strong>Prazo:</strong> passou do <code>timeout</code>, a execução é abortada e conta como falha. O <code>signal</code> avisa a tarefa para soltar o que estiver fazendo.</li><li><strong>Logs:</strong> cada execução registra a duração; falhas e totais aparecem no encerramento (<code>cron: totais</code>).</li></ul>
+<h2 id="varias-replicas"><a class="ancora" href="#varias-replicas" aria-label="Link para esta seção">#</a>Várias réplicas</h2>
+<div class="tabela"><table><thead><tr><th>Opção</th><th>Efeito</th></tr></thead><tbody><tr><td><code>--cron off</code> (ou <code>OXACT_CRON=off</code>)</td><td>Esta réplica não roda as tarefas</td></tr><tr><td><code>--cron-lock &lt;pasta&gt;</code></td><td>Cada horário roda numa só das réplicas que enxergam a pasta</td></tr></tbody></table></div>
+<p>O <code>--cron-lock</code> guarda, sob <code>flock</code>, o último horário rodado de cada tarefa. Serve para réplicas na mesma máquina ou num disco compartilhado com <code>flock</code>.</p>
+<p>Com o <a href="cache#entre-replicas-e-restarts">cache no Redis</a> não precisa de nada: cada horário vira um <code>SET NX PX</code>, e só a réplica que o criou roda; uma segunda trava, pelo <code>timeout</code>, impede que o horário seguinte comece em outra réplica com este ainda rodando. Se o Redis não responde, o horário é pulado: melhor perder uma execução que rodar duas.</p>
+<h2 id="fora-de-uma-requisicao"><a class="ancora" href="#fora-de-uma-requisicao" aria-label="Link para esta seção">#</a>Fora de uma requisição</h2>
+<p>A tarefa não tem requisição: <code>headers()</code>, <code>cookies()</code>, <code>getLocale()</code> e <code>draftMode()</code> lançam, e <code>isDraftRequest()</code> é <code>false</code>. O cache é o normal, nunca o do preview, mesmo que a tarefa rode no meio de uma requisição em draft no mesmo isolate (o contexto segue a cadeia de <code>await</code> de cada um). Para um idioma específico, passe o locale explicitamente.</p>
+<h2 id="onde-roda"><a class="ancora" href="#onde-roda" aria-label="Link para esta seção">#</a>Onde roda</h2>
+<p>O cron roda em <code>npm start</code> e no executável único. Não roda em <code>npm run dev</code>.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="depuracao"><span>Anterior</span><b>Depurar</b></a><a class="prox" href="arquitetura"><span>Próxima</span><b>Por dentro</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/cron.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#expressoes">Expressões</a></li><li class="n2"><a href="#garantias">Garantias</a></li><li class="n2"><a href="#varias-replicas">Várias réplicas</a></li><li class="n2"><a href="#fora-de-uma-requisicao">Fora de uma requisição</a></li><li class="n2"><a href="#onde-roda">Onde roda</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "@oxact/cli",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "description": "CLI do oxact: dev, build e start. Baixa o binário pré-compilado da sua plataforma.",
+  "type": "module",
+  "bin": {
+    "oxact": "bin/oxact.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "dependencies": {
+    "@oxact/migrate": "workspace:*"
+  },
+  "optionalDependencies": {
+    "@oxact/cli-darwin-arm64": "workspace:*",
+    "@oxact/cli-linux-arm64-gnu": "workspace:*",
+    "@oxact/cli-linux-x64-gnu": "workspace:*",
+    "@oxact/cli-win32-x64": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

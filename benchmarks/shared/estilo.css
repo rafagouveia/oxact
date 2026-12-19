@@ -1,0 +1,106 @@
+/* Folha da rota /interativa (copiada para cada app por benchmarks/shared/preparar.mjs):
+   mede o CSS que cada framework manda, inline ou em <link>. */
+:root {
+  --fundo: #ffffff;
+  --texto: #1b1f24;
+  --suave: #5b6472;
+  --borda: #d8dee6;
+  --destaque: #2a78d6;
+  --destaque-escuro: #1d5aa3;
+  --raio: 0.5rem;
+  --espaco: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #111418;
+    --texto: #e6e9ee;
+    --suave: #9aa4b2;
+    --borda: #2c333d;
+    --destaque: #5b9df0;
+    --destaque-escuro: #8ab9f5;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 2) var(--espaco);
+}
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 var(--espaco);
+  letter-spacing: -0.02em;
+}
+p {
+  color: var(--suave);
+  margin: 0 0 calc(var(--espaco) * 1.5);
+  max-width: 60ch;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--destaque);
+  background: var(--destaque);
+  color: #fff;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+button:hover {
+  background: var(--destaque-escuro);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--destaque) 40%, transparent);
+  outline-offset: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--borda);
+}
+th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--suave);
+}
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  margin-right: 0.25rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid var(--borda);
+}
+@media (max-width: 40rem) {
+  main {
+    padding: var(--espaco);
+  }
+  th:nth-child(3),
+  td:nth-child(3) {
+    display: none;
+  }
+}

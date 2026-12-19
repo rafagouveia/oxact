@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPR · Oxact Docs</title>
+<meta name="description" content="O shell da página sai do cache do Rust no primeiro byte, mesmo com sessão; só os buracos rodam a cada requisição. E o aquecimento pelo tráfego depois de um restart.">
+<link rel="alternate" hreflang="en" href="../en/docs/ppr">
+<link rel="icon" href="../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "pt");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "pt" && !location.hash) location.replace("../en/docs/ppr" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../assets/tema.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Abrir o menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Buscar na documentação" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Buscar na documentação</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Principal">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migração</a>
+      <a class="idioma" href="../en/docs/ppr#sem-redirecionar" data-idioma="en" hreflang="en" aria-label="English">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Alternar tema claro e escuro">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Páginas da documentação">
+    <nav><div class="menu-grupo"><p>Primeiros passos</p><ul><li><a href="./">Introdução</a></li><li><a href="instalacao">Instalação</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Arquivos do projeto</a></li><li><a href="migrar-do-next">Migrar do Next.js</a></li></ul></div><div class="menu-grupo"><p>Páginas e dados</p><ul><li><a href="rotas">Rotas</a></li><li><a href="dados">Banco de dados</a></li><li><a href="actions">Actions e formulários</a></li><li><a href="sessao">Sessão e login</a></li><li><a href="seguranca">Segurança</a></li><li><a href="route-handlers">APIs HTTP</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Estilos</a></li><li><a href="imagens">Imagens</a></li><li><a href="fontes">Fontes</a></li><li><a href="i18n">Idiomas</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Renderização</p><ul><li><a href="so-o-necessario">Menos JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr" aria-current="page">PPR</a></li><li><a href="ssg">Páginas estáticas</a></li><li><a href="desempenho">Desempenho</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Produção</p><ul><li><a href="configuracao">Configuração</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observabilidade</a></li><li><a href="depuracao">Depurar</a></li><li><a href="cron">Tarefas agendadas</a></li></ul></div><div class="menu-grupo"><p>Arquitetura</p><ul><li><a href="arquitetura">Por dentro</a></li><li><a href="rotas-paralelas">Rotas paralelas</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agentes (MCP)</a></li></ul></div><div class="menu-grupo"><p>Referência</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Bibliotecas</a></li><li><a href="next-api">APIs do Next</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Renderização</p>
+    <h1>PPR</h1>
+    <p class="descricao">O shell da página sai do cache do Rust no primeiro byte, mesmo com sessão; só os buracos rodam a cada requisição. E o aquecimento pelo tráfego depois de um restart.</p>
+    <article class="prosa">
+<p>Uma página com PPR (<em>partial prerendering</em>) tem duas partes:</p>
+<ul><li>o <strong>shell</strong>: tudo o que é igual para todos (layout, navegação, a vitrine, o rodapé). É pré-renderizado uma vez, <strong>sem sessão nem headers</strong>, e fica no cache do Rust;</li><li>os <strong>buracos</strong>: os <code>&lt;Suspense&gt;</code> que leem a requisição (sessão, <code>cookies()</code>, <code>headers()</code>, <code>connection()</code>) ou um <code>&lt;Dynamic&gt;</code>. Rodam a cada requisição.</li></ul>
+<p>Na requisição, o Rust manda o shell no primeiro byte, sem rodar JS, e em paralelo pede ao isolate só os buracos, que chegam no mesmo stream.</p>
+<h2 id="ligar-numa-rota"><a class="ancora" href="#ligar-numa-rota" aria-label="Link para esta seção">#</a>Ligar numa rota</h2>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/vitrine/page.server.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">const</span> ppr = <span class="tk-k">true</span>;
+<span class="tk-c">// Opcional: prazo, tags e query do shell (sem isto, vale até um revalidate).</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> cache = { revalidate: <span class="tk-n">3600</span>, tags: [<span class="tk-s">&quot;vitrine&quot;</span>] };
+
+<span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loader</span>() {
+  <span class="tk-k">return</span> { produtos: <span class="tk-k">await</span> <span class="tk-f">listarProdutos</span>() }; <span class="tk-c">// roda no prerender, sem sessão</span>
+}</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/vitrine/page.tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { Dynamic, useSession } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-k">function</span> <span class="tk-f">Vitrine</span>({ data }: PageProps&lt;Data<span class="tk-o">&gt;</span>) {
+  <span class="tk-k">return</span> (
+    <span class="tk-o">&lt;</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+      <span class="tk-o">&lt;</span><span class="tk-t">Lista</span> <span class="tk-a">produtos</span>={data.produtos} <span class="tk-o">/&gt;</span>            {<span class="tk-c">/* shell */</span>}
+      <span class="tk-o">&lt;</span><span class="tk-t">Dynamic</span> <span class="tk-a">fallback</span>={<span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>carregando…<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>}<span class="tk-o">&gt;</span>       {<span class="tk-c">/* buraco */</span>}
+        <span class="tk-o">&lt;</span><span class="tk-t">Saudacao</span> <span class="tk-o">/&gt;</span>
+      <span class="tk-o">&lt;/</span><span class="tk-t">Dynamic</span><span class="tk-o">&gt;</span>
+    <span class="tk-o">&lt;/</span><span class="tk-t">main</span><span class="tk-o">&gt;</span>
+  );
+}
+
+<span class="tk-k">function</span> <span class="tk-f">Saudacao</span>() {
+  <span class="tk-k">const</span> session = <span class="tk-f">useSession</span>();
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>{session ? <span class="tk-s">`Olá, ${session.user}`</span> : <span class="tk-s">&quot;Olá, visitante&quot;</span>}<span class="tk-o">&lt;/</span><span class="tk-t">p</span><span class="tk-o">&gt;</span>;
+}</code></pre></div>
+<h2 id="como-os-buracos-sao-marcados"><a class="ancora" href="#como-os-buracos-sao-marcados" aria-label="Link para esta seção">#</a>Como os buracos são marcados</h2>
+<div class="tabela"><table><thead><tr><th>No shell (prerender)</th><th>O que acontece</th></tr></thead><tbody><tr><td><code>useSession()</code>, <code>headers()</code>, <code>cookies()</code>, <code>connection()</code> num componente</td><td>o <code>&lt;Suspense&gt;</code>/<code>&lt;Dynamic&gt;</code> mais próximo vira buraco</td></tr><tr><td><code>&lt;Dynamic fallback&gt;…&lt;/Dynamic&gt;</code></td><td>buraco explícito, sem ler nada</td></tr><tr><td><code>&lt;Suspense&gt;</code> que espera I/O (fetch, banco)</td><td>buraco (o prerender não espera I/O)</td></tr><tr><td><code>cache.wrap</code>, <code>&quot;use cache&quot;</code>, <code>&lt;Cached&gt;</code></td><td>entra no shell (o prerender espera o cálculo e renderiza de novo)</td></tr><tr><td>leitura da requisição <strong>fora</strong> de qualquer <code>&lt;Suspense&gt;</code></td><td><strong>erro de build</strong>: o shell não completa</td></tr><tr><td><code>headers()</code>/<code>cookies()</code> no <strong>loader</strong> ou no <code>generateMetadata</code></td><td><strong>erro</strong>: eles rodam no prerender</td></tr></tbody></table></div>
+<p>O fallback do <code>&lt;Suspense&gt;</code> vai no shell, então ele também não pode ler a requisição. Um padrão comum é o crachá do usuário no layout:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">tsx</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-tsx"><span class="tk-o">&lt;</span><span class="tk-t">Dynamic</span> <span class="tk-a">fallback</span>={<span class="tk-o">&lt;</span><span class="tk-t">Link</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;/conta&quot;</span><span class="tk-o">&gt;</span>Entrar&lt;/Link<span class="tk-o">&gt;</span>}<span class="tk-o">&gt;</span>
+  <span class="tk-o">&lt;</span><span class="tk-t">UserBadge</span> <span class="tk-o">/&gt;</span>
+<span class="tk-o">&lt;/</span><span class="tk-t">Dynamic</span><span class="tk-o">&gt;</span></code></pre></div>
+<p>Nas rotas sem <code>ppr</code>, <code>&lt;Dynamic&gt;</code> é um <code>&lt;Suspense&gt;</code> comum: renderiza na hora.</p>
+<h2 id="seguranca-o-shell-nunca-ve-a-requisicao"><a class="ancora" href="#seguranca-o-shell-nunca-ve-a-requisicao" aria-label="Link para esta seção">#</a>Segurança: o shell nunca vê a requisição</h2>
+<p>O prerender recebe só a URL canônica (a query fora de <code>cache.query</code> some), o marcador do nonce e os módulos do cliente. Não há sessão, cookie nem header para vazar, mesmo que o código tente lê-los: quem lê vira buraco. O teste <code>tests/smoke/ppr.mjs</code> confere que o shell é byte a byte o mesmo com e sem sessão, cookie e header.</p>
+<p><strong>CSP</strong>: o shell é compartilhado, o nonce não. O prerender usa um marcador aleatório, e o Rust troca pelo nonce de cada resposta ao enviar.</p>
+<h2 id="cache-invalidacao-e-headers"><a class="ancora" href="#cache-invalidacao-e-headers" aria-label="Link para esta seção">#</a>Cache, invalidação e headers</h2>
+<ul><li><code>revalidateTag(&quot;vitrine&quot;)</code> e <code>revalidatePath(&quot;/vitrine&quot;)</code> derrubam o shell, como no ISR. A próxima requisição segue o SSR (MISS) e o shell é refeito em segundo plano.</li><li>A resposta com buracos é <code>private, no-store</code>, com <code>x-oxact-cache: HIT|STALE|MISS</code> e <code>x-oxact-ppr: resume</code>.</li><li>O header <code>Link</code> (preload de CSS, fontes, imagem <code>priority</code>) vem do shell.</li><li>A compressão em streaming vale para o shell e os buracos juntos.</li><li>O <code>npm run build</code> pré-renderiza o shell de cada rota com <code>ppr</code> para conferir; o shell guardado nasce no primeiro acesso (ou no aquecimento).</li><li>Em <code>npm run dev</code>, cada requisição faz o prerender e o resume (nada é guardado), e <code>x-oxact-cache</code> é <code>DEV</code>.</li></ul>
+<h2 id="limites"><a class="ancora" href="#limites" aria-label="Link para esta seção">#</a>Limites</h2>
+<ul><li>No modo RSC (<code>rsc: true</code>), <code>ppr</code> é erro de build.</li><li><code>notFound()</code>/<code>redirect()</code> num buraco não mudam o status (o shell já saiu).</li><li>Uma página que lê <code>searchParams</code> fora da lista <code>cache.query</code> vê só a lista.</li><li><code>&lt;Script&gt;</code> registrado dentro de um buraco não entra no <code>&lt;head&gt;</code>.</li></ul>
+<h2 id="aquecimento-pelo-trafego"><a class="ancora" href="#aquecimento-pelo-trafego" aria-label="Link para esta seção">#</a>Aquecimento pelo tráfego</h2>
+<p>Depois de um restart, o ISR e os shells começam frios. Com <code>server.warm</code>, o binário conta os hits das URLs cacheáveis (ISR, SSG ou PPR), grava as mais acessadas em <code>warm.json</code> e, no boot seguinte, as renderiza <strong>antes de ouvir a porta</strong>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">oxact.config.ts</span><button type="button" class="copiar" aria-label="Copiar código">Copiar</button></div><pre><code class="lang-ts"><span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineConfig</span>({
+  server: {
+    warm: { dir: <span class="tk-s">&quot;.oxact&quot;</span>, top: <span class="tk-n">100</span>, interval: <span class="tk-n">60</span>, budgetMs: <span class="tk-n">10000</span> },
+  },
+});</code></pre></div>
+<div class="tabela"><table><thead><tr><th>Opção</th><th>Padrão</th><th></th></tr></thead><tbody><tr><td><code>dir</code></td><td><code>.oxact</code></td><td>onde fica o <code>warm.json</code> (<code>OXACT_WARM_DIR</code> troca e liga)</td></tr><tr><td><code>top</code></td><td>100</td><td>quantas URLs gravar e aquecer (<code>OXACT_WARM_TOP</code> troca)</td></tr><tr><td><code>interval</code></td><td>60</td><td>segundos entre gravações (o SIGTERM também grava)</td></tr><tr><td><code>budgetMs</code></td><td>10000</td><td>teto do aquecimento no boot; <code>0</code> aquece em segundo plano</td></tr><tr><td><code>record</code></td><td><code>true</code></td><td><code>false</code>: só aquece, não conta nem grava</td></tr></tbody></table></div>
+<ul><li>Só entram requisições <strong>sem sessão</strong> e a URL <strong>canônica</strong> (a query fora de <code>cache.query</code> da rota já foi descartada).</li><li>A memória é limitada: no máximo <code>8 × top</code> contadores; cheio, os contadores caem pela metade e as URLs frias saem.</li><li>O aquecimento passa pela borda inteira (regras da config, proxy, policies) como uma requisição anônima.</li><li><code>npm run build -- --warm warm.json</code> faz o mesmo no build: as URLs cacheáveis do arquivo entram no executável e o primeiro acesso já é HIT.</li></ul>
+<p>Os números (TTFB, CPU por requisição e taxa de HIT depois de um restart) estão no <code>docs/BENCHMARKS.md#ppr-e-aquecimento-fase-15</code>.</p>
+<h2 id="com-o-resto-do-oxact"><a class="ancora" href="#com-o-resto-do-oxact" aria-label="Link para esta seção">#</a>Com o resto do Oxact</h2>
+<p>O porquê das escolhas está no <code>docs/adr/0017-ppr-nativo.md</code>.</p>
+<ul><li><strong>Draft mode</strong> (<a href="cache#rascunho">preview</a>): em preview não há PPR (a página sai inteira, renderizada na hora e <code>private, no-store</code>), o warm não conta a requisição e o <code>&quot;use cache&quot;</code> calcula na hora, sem ler nem gravar o cache. <code>draftMode()</code> no loader de uma rota com <code>ppr</code> vale <code>false</code> no prerender.</li><li><strong>i18n</strong>: o shell é um por locale (o caminho interno já leva o locale, <code>/pt/vitrine</code>). <code>getLocale()</code> funciona no shell, e o <code>&quot;use cache&quot;</code> põe o locale na chave.</li><li><strong>Cache distribuído</strong> (<a href="cache#entre-replicas-e-restarts">Redis e disco</a>): o shell vai para o L1 e o L2 com o hash do build, como as páginas ISR. Outra réplica (ou o próximo boot, com disco) o serve sem pré-renderizar de novo, e a rota com PPR chega a ela pelo mesmo canal das rotas ISR. <code>revalidateTag</code> propaga entre réplicas.</li><li><strong>Restart sem downtime</strong> (<code>--handoff</code>): a instância antiga grava o <code>warm.json</code> e manda as URLs quentes no socket de controle; a nova aquece o cache com elas antes de assumir (até 20 s), enquanto a antiga ainda atende.</li><li><strong>Sessão</strong> com renovação deslizante: o <code>Set-Cookie</code> da renovação sai nos headers, antes do shell; os buracos veem a mesma sessão.</li><li><strong>OpenTelemetry</strong>: spans <code>ppr shell</code> (com <code>HIT</code>, <code>STALE</code>, <code>MISS</code> ou <code>DEV</code>) e <code>ppr resume</code> (até o último pedaço dos buracos), filhos da requisição.</li></ul>
+    </article>
+    <nav class="anterior-proxima" aria-label="Navegação entre páginas"><a class="ant" href="cache"><span>Anterior</span><b>Cache</b></a><a class="prox" href="ssg"><span>Próxima</span><b>Páginas estáticas</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Fonte desta página: <code>site/src/docs/ppr.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="Nesta página">
+    <div class="sumario-dentro">
+      <p>Nesta página</p>
+      <ul><li class="n2"><a href="#ligar-numa-rota">Ligar numa rota</a></li><li class="n2"><a href="#como-os-buracos-sao-marcados">Como os buracos são marcados</a></li><li class="n2"><a href="#seguranca-o-shell-nunca-ve-a-requisicao">Segurança: o shell nunca vê a requisição</a></li><li class="n2"><a href="#cache-invalidacao-e-headers">Cache, invalidação e headers</a></li><li class="n2"><a href="#limites">Limites</a></li><li class="n2"><a href="#aquecimento-pelo-trafego">Aquecimento pelo tráfego</a></li><li class="n2"><a href="#com-o-resto-do-oxact">Com o resto do Oxact</a></li></ul>
+      <a href="#" class="topo-link">Voltar ao topo ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Buscar na documentação">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Buscar na documentação" placeholder="Buscar: rotas, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span></p>
+</dialog>
+
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>

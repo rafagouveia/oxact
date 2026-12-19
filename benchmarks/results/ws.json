@@ -1,0 +1,39 @@
+{
+  "info": {
+    "date": "2026-11-22T06:01Z",
+    "load": "1.00 3.17 7.88",
+    "workers": 1,
+    "seconds": 5,
+    "client": "WebSocket e fetch do Node v24.18.0, sem taskset",
+    "load_end": "1.64 3.14 7.75"
+  },
+  "idle": {
+    "connections": 10000,
+    "openPerSec": 1619,
+    "rssMiB": [
+      68,
+      228
+    ],
+    "kibPerConnection": 16.4,
+    "sampled": 20,
+    "answered": 20
+  },
+  "echo": {
+    "msgsPerSec": 61232,
+    "connections": 64,
+    "inFlight": 16,
+    "payloadBytes": 64,
+    "serverCpuPct": 104
+  },
+  "fanout": {
+    "deliveriesPerSec": 846284,
+    "subscribers": 1000,
+    "serverCpuPct": 98
+  },
+  "sse": {
+    "clients": 64,
+    "eventBytes": 64,
+    "eventsPerSec": 460543,
+    "serverCpuPct": 44
+  }
+}

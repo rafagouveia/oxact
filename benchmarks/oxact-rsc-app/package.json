@@ -1,0 +1,19 @@
+{
+  "name": "bench-oxact-rsc",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@oxact/client": "workspace:*",
+    "@oxact/router": "workspace:*",
+    "@oxact/server": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@oxact/vite": "workspace:*",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.3.8"
+  }
+}

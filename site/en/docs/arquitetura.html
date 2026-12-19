@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the hood · Oxact Docs</title>
+<meta name="description" content="One Rust process with V8 isolates, a snapshot, HTTP on the isolate's thread, and what lives on each side.">
+<link rel="alternate" hreflang="pt" href="../../docs/arquitetura">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/arquitetura" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/arquitetura#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura" aria-current="page">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Architecture</p>
+    <h1>Under the hood</h1>
+    <p class="descricao">One Rust process with V8 isolates, a snapshot, HTTP on the isolate's thread, and what lives on each side.</p>
+    <article class="prosa">
+<p>This page walks through the path a request takes inside Oxact and explains why it is fast. You don't need any of this to write an app, but it helps you decide where to spend your time and how to read the numbers in the <a href="desempenho">performance guide</a>.</p>
+<h2 id="one-process-many-isolates"><a class="ancora" href="#one-process-many-isolates" aria-label="Link para esta seção">#</a>One process, many isolates</h2>
+<p>The server is a single Rust binary. It embeds V8 (through <code>deno_core</code>) and creates <strong>one isolate per thread</strong>: each isolate has its own heap, its own event loop and its own copy of the app. By default there is one isolate per available core (<code>OXACT_WORKERS</code> changes that).</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">┌─────────────────────── 1 process (Rust binary) ─────────────────────────┐
+│                                                                         │
+│   thread 1                  thread 2                  thread N          │
+│   ┌───────────────────┐     ┌───────────────────┐                       │
+│   │ HTTP (hyper)      │     │ HTTP (hyper)      │        …              │
+│   │  ├─ static        │     │  ├─ static        │                       │
+│   │  ├─ ISR HIT       │     │  ├─ ISR HIT       │   (served by Rust,    │
+│   │  └─ SSR           │     │  └─ SSR           │    never touch V8)    │
+│   │      ▼            │     │      ▼            │                       │
+│   │  V8 isolate       │     │  V8 isolate       │                       │
+│   │  React · loader   │     │  React · loader   │                       │
+│   │  · action         │     │  · action         │                       │
+│   └─────────┬─────────┘     └─────────┬─────────┘                       │
+│             │ ops                     │ ops                             │
+│             ▼                         ▼                                 │
+│   ┌──────────────────────── shared (Rust) ───────────────────────────┐  │
+│   │ cache (moka) · database pool (sqlx) · fetch with allowlist       │  │
+│   │ Argon2 · session · CSRF · rate limit · JSON Schema               │  │
+│   └──────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<p>Each request goes to the isolate of the thread that received it. If that isolate has more than 2 renders in flight above the least busy isolate, the request is handed to another one.</p>
+<h2 id="http-on-the-isolate-s-thread"><a class="ancora" href="#http-on-the-isolate-s-thread" aria-label="Link para esta seção">#</a>HTTP on the isolate's thread</h2>
+<p>On Linux, each isolate thread opens its own socket with <code>SO_REUSEPORT</code>, and the kernel spreads connections across them. The request is read, rendered and answered on the same thread, with no context switch. On one core, the same render done from another thread took 47 µs instead of 24 µs (ADR-0012).</p>
+<ul><li>GET and HEAD for pages and files go straight from hyper to SSR or to the in-memory files.</li><li>Actions and <code>/_oxact/data</code> go through the axum router.</li><li>A page with no pending Suspense is sent as a single body, with <code>Content-Length</code>. Everything else is streamed.</li><li>Request headers have 30 s to arrive.</li></ul>
+<p><code>--http shared</code> (or <code>OXACT_HTTP=shared</code>) switches back to a separate HTTP server. Outside Linux, with more than one isolate, that is the mode in use. There is no plaintext HTTP/2: in production, TLS and HTTP/2 live in the proxy.</p>
+<h2 id="snapshot-startup-in-milliseconds"><a class="ancora" href="#snapshot-startup-in-milliseconds" aria-label="Link para esta seção">#</a>Snapshot: startup in milliseconds</h2>
+<p>During <code>npm run build</code>, a subprocess evaluates the server bundle (React and the whole app) and writes the V8 state to <code>dist/server/snapshot.bin</code>. In production, every isolate starts from that snapshot instead of interpreting the JavaScript again.</p>
+<ul><li>Starting 4 isolates from the snapshot takes 12 ms (README).</li><li>From launch to first response: 72 to 90 ms in the benchmark; Next.js took 477 to 655 ms.</li></ul>
+<p>That's why module-level code cannot touch the database, the cache or the network: it runs at build time, where none of those exist. <code>Intl</code> objects created at that point are lazy and are only built on first use. Without <code>snapshot.bin</code>, the server evaluates the bundle at startup.</p>
+<h2 id="ssr-with-react-s-string-build"><a class="ancora" href="#ssr-with-react-s-string-build" aria-label="Link para esta seção">#</a>SSR with React's string build</h2>
+<p>Oxact uses <code>renderToPipeableStream</code> from <code>react-dom/server.bun</code>, React's official build that writes strings instead of bytes. On every <code>flush</code>, the text goes to Rust in a single call, already in UTF-8 (ADR-0011).</p>
+<p>What this removes from the hot path:</p>
+<ul><li>converting every tag to a <code>Uint8Array</code> in JS, which was about 26% of the JS time on the light page;</li><li>0 ms timers, which made every React pass wait for the next millisecond;</li><li>one promise per request to detect disconnects: Rust checks every 50 ms whether the client has gone away and aborts the render.</li></ul>
+<p>The build applies two small patches to React's file and fails if it starts using some other Node API.</p>
+<h2 id="what-lives-in-rust-and-what-lives-in-js"><a class="ancora" href="#what-lives-in-rust-and-what-lives-in-js" aria-label="Link para esta seção">#</a>What lives in Rust and what lives in JS</h2>
+<div class="tabela"><table><thead><tr><th>Rust</th><th>JavaScript (in V8)</th></tr></thead><tbody><tr><td>HTTP and compression (brotli/gzip)</td><td>React rendering (SSR)</td></tr><tr><td>Static files in memory, precompressed</td><td>Router, layouts, <code>notFound</code>/<code>redirect</code></td></tr><tr><td>ISR: stores, serves and regenerates pages</td><td>Loaders (<code>page.server.ts</code>)</td></tr><tr><td>CSRF, signed session, policy, rate limit, JSON Schema</td><td>Action code and Zod (transforms, refinements)</td></tr><tr><td>Password hashing (Argon2id)</td><td>Application components and hooks</td></tr><tr><td>Database pool (Postgres, SQLite, MySQL), with TLS and credentials</td><td>Drizzle and Kysely, which only build SQL</td></tr><tr><td>Shared cache (moka), <code>fetch</code> with allowlist</td><td></td></tr><tr><td>CPU and memory watchdog</td><td></td></tr></tbody></table></div>
+<p>JS can only reach what Rust exposes. Application code doesn't see <code>Deno</code>, the file system or processes. Headers set from JS go through an allowlist (<code>cache-control</code>, <code>content-language</code>, <code>link</code>, <code>location</code>, <code>vary</code>, <code>x-robots-tag</code>), and cookies only go out through the session.</p>
+<h2 id="per-isolate-limits"><a class="ancora" href="#per-isolate-limits" aria-label="Link para esta seção">#</a>Per-isolate limits</h2>
+<div class="tabela"><table><thead><tr><th>Limit</th><th>Default</th><th>What happens</th></tr></thead><tbody><tr><td>V8 heap</td><td>512 MiB</td><td>Near the limit, JS is interrupted.</td></tr><tr><td>Synchronous JS without yielding</td><td>5 s</td><td>The watchdog interrupts JS (an infinite loop, for example).</td></tr><tr><td>Time for one render, from start to last byte</td><td>30 s</td><td>The render is aborted.</td></tr><tr><td>Concurrent renders per isolate</td><td>64</td><td>The rest wait.</td></tr></tbody></table></div>
+<p>When an isolate is interrupted for CPU or memory, the renders in progress on it fail with 500, and it is recreated on the same thread from the snapshot. The other threads keep serving. These values are fixed for now.</p>
+<p>Because HTTP runs on the isolate's thread, long synchronous JS also delays accepting connections on that thread until the watchdog steps in. Keep renders short (see the <a href="desempenho">performance guide</a>).</p>
+<h2 id="dev-and-production"><a class="ancora" href="#dev-and-production" aria-label="Link para esta seção">#</a>Dev and production</h2>
+<div class="tabela"><table><thead><tr><th></th><th><code>npm run dev</code></th><th>Production (<code>npm run build</code> + <code>start</code> or binary)</th></tr></thead><tbody><tr><td>Server code</td><td>Modules come from Vite, one by one, through a <code>ModuleRunner</code> inside the isolate</td><td>Minified bundle, restored from the snapshot</td></tr><tr><td>A file changed</td><td>Only the changed module and its importers are re-evaluated; Fast Refresh in the browser</td><td>New build</td></tr><tr><td>ISR</td><td>Off: every page is rendered</td><td>On (<code>x-oxact-cache</code>)</td></tr><tr><td><code>&lt;Cached&gt;</code></td><td>Always renders, stores nothing</td><td>Stores the HTML in the cache</td></tr><tr><td><code>hydrate = false</code></td><td>Ignored (HMR keeps working)</td><td>The page ships without JS</td></tr><tr><td>Actions manifest</td><td>Read on every call</td><td>Read once at startup</td></tr><tr><td>Session cookie</td><td>Without <code>Secure</code></td><td>With <code>Secure</code> (turn off with <code>--insecure-cookies</code>)</td></tr><tr><td>Client files</td><td>Served by Vite</td><td>In memory, precompressed</td></tr></tbody></table></div>
+<p>Always test performance on a production build: in dev, the cache and the snapshot are off on purpose.</p>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="cron"><span>Previous</span><b>Scheduled tasks</b></a><a class="prox" href="rotas-paralelas"><span>Next</span><b>Parallel routes</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/arquitetura.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#one-process-many-isolates">One process, many isolates</a></li><li class="n2"><a href="#http-on-the-isolate-s-thread">HTTP on the isolate's thread</a></li><li class="n2"><a href="#snapshot-startup-in-milliseconds">Snapshot: startup in milliseconds</a></li><li class="n2"><a href="#ssr-with-react-s-string-build">SSR with React's string build</a></li><li class="n2"><a href="#what-lives-in-rust-and-what-lives-in-js">What lives in Rust and what lives in JS</a></li><li class="n2"><a href="#per-isolate-limits">Per-isolate limits</a></li><li class="n2"><a href="#dev-and-production">Dev and production</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>

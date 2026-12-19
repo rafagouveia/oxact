@@ -1,0 +1,89 @@
+{
+  "name": "@oxact/client",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafagouveia/oxact.git"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "react-server": "./src/index.server.ts",
+      "default": "./src/index.ts"
+    },
+    "./start": "./src/start.tsx",
+    "./actions": "./src/actions.ts",
+    "./image": {
+      "react-server": "./src/image.server.tsx",
+      "default": "./src/image.ts"
+    },
+    "./script": {
+      "react-server": "./src/script.server.ts",
+      "default": "./src/script.ts"
+    },
+    "./font": "./src/font.ts",
+    "./rsc-client": "./src/rsc-client.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "@oxact/router": "workspace:*"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "react-server": {
+          "types": "./dist/index.server.d.ts",
+          "default": "./dist/index.server.js"
+        },
+        "default": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        }
+      },
+      "./start": {
+        "types": "./dist/start.d.ts",
+        "default": "./dist/start.js"
+      },
+      "./actions": {
+        "types": "./dist/actions.d.ts",
+        "default": "./dist/actions.js"
+      },
+      "./image": {
+        "react-server": {
+          "types": "./dist/image.server.d.ts",
+          "default": "./dist/image.server.js"
+        },
+        "default": {
+          "types": "./dist/image.d.ts",
+          "default": "./dist/image.js"
+        }
+      },
+      "./script": {
+        "react-server": {
+          "types": "./dist/script.server.d.ts",
+          "default": "./dist/script.server.js"
+        },
+        "default": {
+          "types": "./dist/script.d.ts",
+          "default": "./dist/script.js"
+        }
+      },
+      "./font": {
+        "types": "./dist/font.d.ts",
+        "default": "./dist/font.js"
+      },
+      "./rsc-client": {
+        "types": "./dist/rsc-client.d.ts",
+        "default": "./dist/rsc-client.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

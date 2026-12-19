@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Oxact Docs</title>
+<meta name="description" content="What the framework guarantees without you writing any code, and what to check before going to production.">
+<link rel="alternate" hreflang="pt" href="../../docs/seguranca">
+<link rel="icon" href="../../assets/oxact-icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t;
+    if (location.hash === "#sem-redirecionar") localStorage.setItem("idioma", "en");
+    const escolhido = localStorage.getItem("idioma"), nav = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    if ((escolhido || nav) !== "en" && !location.hash) location.replace("../../docs/seguranca" + location.hash);
+  } catch {}
+</script>
+<link rel="stylesheet" href="../../assets/tema.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo fixa">
+  <div class="topo-dentro">
+    <button type="button" class="icone-botao menu-botao" aria-label="Open the menu" aria-controls="lateral" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca oxact" aria-label="Oxact" href="../"></a>
+    <a class="selo-docs" href="./">Docs</a>
+    <button type="button" aria-label="Search the docs" class="busca-botao" id="abrir-busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search the docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="benchmarks" class="opcional">Benchmarks</a>
+      <a href="migrar-do-next" class="opcional">Migration</a>
+      <a class="idioma" href="../../docs/seguranca#sem-redirecionar" data-idioma="pt" hreflang="pt" aria-label="Português">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>PT
+      </a>
+      <button type="button" class="icone-botao" data-tema aria-label="Toggle light and dark theme">
+        <svg class="sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="lateral" id="lateral" aria-label="Documentation pages">
+    <nav><div class="menu-grupo"><p>Get started</p><ul><li><a href="./">Introduction</a></li><li><a href="instalacao">Installation</a></li><li><a href="tutorial">Tutorial</a></li><li><a href="estrutura">Project files</a></li><li><a href="migrar-do-next">Migrate from Next.js</a></li></ul></div><div class="menu-grupo"><p>Pages and data</p><ul><li><a href="rotas">Routes</a></li><li><a href="dados">Database</a></li><li><a href="actions">Actions and forms</a></li><li><a href="sessao">Session and sign-in</a></li><li><a href="seguranca" aria-current="page">Security</a></li><li><a href="route-handlers">HTTP APIs</a></li></ul></div><div class="menu-grupo"><p>Interface</p><ul><li><a href="estilos">Styles</a></li><li><a href="imagens">Images</a></li><li><a href="fontes">Fonts</a></li><li><a href="i18n">Languages</a></li><li><a href="metadata">SEO</a></li></ul></div><div class="menu-grupo"><p>Rendering</p><ul><li><a href="so-o-necessario">Less JavaScript</a></li><li><a href="rsc">Server Components</a></li><li><a href="cache">Cache</a></li><li><a href="ppr">PPR</a></li><li><a href="ssg">Static pages</a></li><li><a href="desempenho">Performance</a></li><li><a href="benchmarks">Benchmarks</a></li></ul></div><div class="menu-grupo"><p>Production</p><ul><li><a href="configuracao">Configuration</a></li><li><a href="deploy">Deploy</a></li><li><a href="observabilidade">Observability</a></li><li><a href="depuracao">Debugging</a></li><li><a href="cron">Scheduled tasks</a></li></ul></div><div class="menu-grupo"><p>Architecture</p><ul><li><a href="arquitetura">Under the hood</a></li><li><a href="rotas-paralelas">Parallel routes</a></li><li><a href="proxy">Proxy</a></li><li><a href="agentes">Agents (MCP)</a></li></ul></div><div class="menu-grupo"><p>Reference</p><ul><li><a href="cli">CLI</a></li><li><a href="api">API</a></li><li><a href="compatibilidade">Libraries</a></li><li><a href="next-api">Next APIs</a></li></ul></div></nav>
+  </aside>
+  <div class="veu" data-fechar-menu></div>
+
+  <main class="conteudo" id="conteudo">
+    <p class="trilha"><a href="./">Docs</a> / Pages and data</p>
+    <h1>Security</h1>
+    <p class="descricao">What the framework guarantees without you writing any code, and what to check before going to production.</p>
+    <article class="prosa">
+<p>This page separates two things: what Oxact already does for you (in Rust, before your JavaScript runs) and what remains the app's responsibility. At the end there is a production checklist.</p>
+<h2 id="what-the-framework-guarantees"><a class="ancora" href="#what-the-framework-guarantees" aria-label="Link para esta seção">#</a>What the framework guarantees</h2>
+<h3 id="checks-before-the-action"><a class="ancora" href="#checks-before-the-action" aria-label="Link para esta seção">#</a>Checks before the action</h3>
+<p>Every call to a server action goes through these checks in Rust. The action's code only runs if all of them pass:</p>
+<div class="tabela"><table><thead><tr><th>Order</th><th>Check</th><th>On failure</th></tr></thead><tbody><tr><td>1</td><td>Body up to 1 MiB</td><td><code>413</code>, code <code>payload_too_large</code></td></tr><tr><td>2</td><td>CSRF: <code>x-oxact-action: 1</code> header and same origin (<code>Sec-Fetch-Site: same-origin</code> or, without it, <code>Origin</code> equal to <code>Host</code>)</td><td><code>403</code>, code <code>csrf</code></td></tr><tr><td>3</td><td><code>Content-Type: application/json</code></td><td><code>415</code>, code <code>bad_request</code></td></tr><tr><td>4</td><td>The action exists</td><td><code>404</code>, code <code>not_found</code></td></tr><tr><td>5</td><td>Session and the action's policy</td><td><code>401</code> <code>unauthenticated</code> or <code>403</code> <code>forbidden</code></td></tr><tr><td>6</td><td>Rate limit per IP and per action (behind a proxy, see <a href="#client-ip-behind-a-proxy">Client IP</a>)</td><td><code>429</code>, code <code>rate_limited</code></td></tr><tr><td>7</td><td>Body is JSON with <code>input</code></td><td><code>400</code>, code <code>bad_request</code></td></tr><tr><td>8</td><td><code>input</code> against the JSON Schema generated from your Zod schema</td><td><code>422</code>, code <code>validation</code>, with <code>issues</code></td></tr></tbody></table></div>
+<p>The JSON Schema is generated with <code>additionalProperties: false</code>: fields the schema doesn't declare are rejected. After that, your schema still runs in JS, to apply transforms and default values.</p>
+<p>Every action declares a <code>policy</code>. There is no action without a policy: <code>action()</code> throws <code>toda action precisa declarar uma policy</code> (&quot;every action must declare a policy&quot;).</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/admin/actions.ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-s">&quot;use server&quot;</span>;
+<span class="tk-k">import</span> { action } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+<span class="tk-k">import</span> { z } <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> apagarUsuario = <span class="tk-f">action</span>(
+  {
+    input: z.<span class="tk-f">object</span>({ id: z.<span class="tk-f">number</span>().<span class="tk-f">int</span>().<span class="tk-f">positive</span>() }),
+    policy: { roles: [<span class="tk-s">&quot;admin&quot;</span>] },
+    rateLimit: { max: <span class="tk-n">5</span>, perSeconds: <span class="tk-n">60</span> },
+  },
+  <span class="tk-k">async</span> ({ id }) =&gt; {
+    <span class="tk-c">// only reached by users with &quot;admin&quot; in session.data.roles</span>
+  },
+);</code></pre></div>
+<p>See the full path of a call in <a href="actions">Server actions</a>.</p>
+<h3 id="signed-session"><a class="ancora" href="#signed-session" aria-label="Link para esta seção">#</a>Signed session</h3>
+<ul><li>The <code>rr_session</code> cookie is signed with HMAC-SHA256 using a key derived from <code>OXACT_SECRET</code>. A tampered cookie counts as &quot;no session&quot;.</li><li>It goes out with <code>HttpOnly</code> (the page's JS can't read it), <code>SameSite=Lax</code>, <code>Path=/</code> and, in production, <code>Secure</code>.</li><li>It expires in 7 days.</li><li>Only Rust writes the cookie, when an action calls <code>session.signIn()</code> or <code>session.signOut()</code>.</li><li>Pages rendered for requests with a session go out with <code>Cache-Control: private, no-cache</code> and never enter the page cache (ISR).</li></ul>
+<aside class="destaque aviso"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>Signed, not encrypted</span></div><p>The user can read the session's contents (it's base64). They can't change them. Don't store secrets, API tokens or sensitive data in <code>session.data</code>.</p></aside>
+<h3 id="passwords"><a class="ancora" href="#passwords" aria-label="Link para esta seção">#</a>Passwords</h3>
+<p><code>hashPassword</code> and <code>verifyPassword</code> (from <code>@oxact/server/actions</code>) use Argon2id in Rust, off the isolate's event loop. The comparison is constant-time.</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts"><span class="tk-k">import</span> { hashPassword, verifyPassword } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/server/actions&quot;</span>;
+
+<span class="tk-k">const</span> hash = <span class="tk-k">await</span> <span class="tk-f">hashPassword</span>(senha);
+<span class="tk-k">const</span> ok = <span class="tk-k">await</span> <span class="tk-f">verifyPassword</span>(senha, hash);</code></pre></div>
+<h3 id="server-network-access-by-allowlist"><a class="ancora" href="#server-network-access-by-allowlist" aria-label="Link para esta seção">#</a>Server network access by allowlist</h3>
+<p>Server-side <code>fetch</code> can only reach the hosts in <code>OXACT_ALLOW_NET</code>. By default the list is empty: no <code>fetch</code> goes out. This limits what a compromised dependency or a user-supplied URL can reach (for example, your cloud's internal network).</p>
+<h3 id="javascript-isolation"><a class="ancora" href="#javascript-isolation" aria-label="Link para esta seção">#</a>JavaScript isolation</h3>
+<ul><li>Server code runs in a V8 without Node APIs: no <code>fs</code>, <code>net</code>, <code>child_process</code>, <code>process</code> or <code>require</code>. Deno's internal APIs are hidden too.</li><li>Whatever JS reaches outside V8 goes through Rust operations: database (<code>db</code>), cache, <code>fetch</code> with allowlist, Web Crypto and passwords.</li><li>Each isolate has a memory limit (512 MiB), a synchronous JS limit (5 s) and a per-render time limit (30 s). An isolate that exceeds a limit is interrupted and recreated; the process stays up.</li><li>A <code>&quot;use server&quot;</code> module becomes a stub in the browser: the action's code and whatever it imports (database, keys) never end up in the client bundle. The same goes for <code>page.server.ts</code>.</li></ul>
+<h3 id="route-policies-in-rust"><a class="ancora" href="#route-policies-in-rust" aria-label="Link para esta seção">#</a>Route policies in Rust</h3>
+<p><code>export const policy</code> in a layout, <code>page.server.ts</code> or <code>route.ts</code> is checked in Rust before any JS of the route: <code>401</code> without a session (or a redirect), <code>403</code> without the role. It applies on load, on client-side navigation and to route handlers. See <a href="rotas#who-can-see-it-policy">routes</a>.</p>
+<h3 id="route-handlers"><a class="ancora" href="#route-handlers" aria-label="Link para esta seção">#</a>Route handlers</h3>
+<p>Before <code>route.ts</code> runs, Rust checks the method (<code>405</code>), the body size (1 MiB by default, <code>413</code>), the rate limit per IP (<code>429</code>) and, with <code>export const csrf = true</code>, the same origin (<code>403</code>). See <a href="route-handlers#what-rust-checks-first">route handlers</a>.</p>
+<h3 id="headers-by-allowlist"><a class="ancora" href="#headers-by-allowlist" aria-label="Link para esta seção">#</a>Headers by allowlist</h3>
+<p>A page can only set these response headers: <code>cache-control</code>, <code>content-language</code>, <code>link</code>, <code>location</code>, <code>vary</code> and <code>x-robots-tag</code>. Values with line breaks are rejected. Route handlers and the proxy choose their response headers, except the transport ones (<code>content-length</code>, <code>transfer-encoding</code>, <code>connection</code>...). Security headers aren't on the list, on purpose: they are configured on the server, and a <code>page.server.ts</code> can't turn off the CSP for a route.</p>
+<h3 id="cookies-built-by-rust"><a class="ancora" href="#cookies-built-by-rust" aria-label="Link para esta seção">#</a>Cookies built by Rust</h3>
+<p>Cookies set by the app (<code>cookies().set()</code> or <code>Set-Cookie</code> in a route handler or in the proxy) are built by Rust: <code>HttpOnly</code> and <code>SameSite=Lax</code> by default, <code>Secure</code> like the session cookies, name, value and attributes validated (no attribute injection), and <code>rr_session</code> refused. The session cookie doesn't show up in <code>headers()</code> or <code>cookies()</code> either, and the proxy can't swap it.</p>
+<h3 id="security-headers"><a class="ancora" href="#security-headers" aria-label="Link para esta seção">#</a>Security headers</h3>
+<p>Every response goes out with these headers, including route handlers, the proxy and the <code>401</code>/<code>403</code>/<code>405</code>/<code>413</code>/<code>429</code> answered by Rust:</p>
+<div class="tabela"><table><thead><tr><th>Header</th><th>Value</th><th>How to change</th></tr></thead><tbody><tr><td><code>X-Content-Type-Options</code></td><td><code>nosniff</code></td><td>—</td></tr><tr><td><code>Referrer-Policy</code></td><td><code>strict-origin-when-cross-origin</code></td><td>—</td></tr><tr><td><code>X-Frame-Options</code></td><td><code>SAMEORIGIN</code></td><td><code>--frame-options deny|sameorigin|off</code></td></tr><tr><td><code>Strict-Transport-Security</code></td><td>not sent</td><td><code>--hsts &lt;seconds&gt;</code></td></tr><tr><td><code>Content-Security-Policy</code> (pages)</td><td>with a nonce, see below</td><td><code>--csp strict|report-only|off</code>, <code>--csp-policy</code></td></tr></tbody></table></div>
+<p>All of them can also come from the <code>server</code> section of <a href="configuracao#oxact-config-ts">undefined</a> (<code>csp</code>, <code>frameOptions</code>, <code>referrerPolicy</code>, <code>hsts</code>, <code>rateLimit</code>, <code>compression</code>); a flag or environment variable wins over the config.</p>
+<p>Only turn on HSTS if the whole domain has HTTPS: the browser refuses HTTP for the length of <code>max-age</code>.</p>
+<h3 id="content-security-policy-with-a-nonce"><a class="ancora" href="#content-security-policy-with-a-nonce" aria-label="Link para esta seção">#</a>Content-Security-Policy with a nonce</h3>
+<p>Each page goes out with a new nonce, generated in Rust and passed to React. React puts it on every script it generates: the client entry, the hydration script and the scripts that complete each Suspense boundary. The default policy:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">text</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-text">script-src 'self' 'nonce-…'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'</code></pre></div>
+<p>It blocks injected inline scripts (the usual path of an XSS) and scripts from other domains. Styles, images, fonts and <code>fetch</code> stay open. For an inline script of your own, use the nonce:</p>
+<div class="codigo"><div class="codigo-topo"><span class="arquivo">app/layout.tsx</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-tsx"><span class="tk-k">import</span> { useNonce } <span class="tk-k">from</span> <span class="tk-s">&quot;@oxact/client&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">Theme</span>() {
+  <span class="tk-k">return</span> <span class="tk-o">&lt;</span><span class="tk-t">script</span> <span class="tk-a">nonce</span>={<span class="tk-f">useNonce</span>()} <span class="tk-a">dangerouslySetInnerHTML</span>={{ __html: <span class="tk-s">&quot;document.documentElement.dataset.theme = localStorage.theme ?? 'light'&quot;</span> }} <span class="tk-o">/&gt;</span>;
+}</code></pre></div>
+<p>To allow a third-party script or lock the policy down further, pass your own; <code>{nonce}</code> becomes the response's nonce:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--csp-policy</span> <span class="tk-s">&quot;script-src 'self' 'nonce-{nonce}' https://plausible.io; img-src 'self' data:; object-src 'none'&quot;</span></code></pre></div>
+<p><code>--csp report-only</code> sends the same policy as <code>Content-Security-Policy-Report-Only</code>: the browser only warns in the console, which is good for testing before turning it on. In <code>npm run dev</code> the CSP is off, because Vite injects scripts for HMR.</p>
+<aside class="destaque nota"><div class="destaque-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Cached pages (ISR)</span></div><p>The stored HTML carries the nonce of the render that produced it, and cached responses repeat the CSP with that same nonce until the page is regenerated. Every visitor sees that nonce. Protection against injected scripts still holds, but the nonce doesn't change on each response. It's the same limitation as in Next, where using a nonce forces dynamic rendering.</p></aside>
+<h3 id="client-ip-behind-a-proxy"><a class="ancora" href="#client-ip-behind-a-proxy" aria-label="Link para esta seção">#</a>Client IP behind a proxy</h3>
+<p>Rate limiting counts by IP. Without configuration, the IP is the TCP connection's. Behind a proxy or load balancer, every request comes from its IP and they would all share one quota. Tell the server which proxies to trust:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>env <span class="tk-n">OXACT_TRUSTED_PROXIES</span>=10.0.0.0/8,127.0.0.1 ./app</code></pre></div>
+<p>The server reads <code>X-Forwarded-For</code> from right to left and stops at the first IP that isn't on the list: that's the client. Whatever comes before it may have been written by the client itself and is ignored. Connections that don't come from a listed proxy use the socket IP. Don't use <code>0.0.0.0/0</code>: anyone could pick their own IP.</p>
+<h3 id="rate-limiting-on-every-route"><a class="ancora" href="#rate-limiting-on-every-route" aria-label="Link para esta seção">#</a>Rate limiting on every route</h3>
+<p>Each action's <code>rateLimit</code> always applies. To also limit pages and <code>/_oxact/data</code>, turn on the global per-IP limit:</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">bash</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-bash"><span class="tk-p">$ </span>./app <span class="tk-a">--rate-limit</span> 300/60</code></pre></div>
+<p>That's 300 requests per minute per IP, counting pages, data and actions together. Static files don't count. Over the limit, pages answer <code>429</code> and actions answer with the code <code>rate_limited</code>.</p>
+<h3 id="errors-without-details"><a class="ancora" href="#errors-without-details" aria-label="Link para esta seção">#</a>Errors without details</h3>
+<ul><li>Error on a page: the response is a <code>500</code> with the closest <code>error.tsx</code>; in production, <code>error.message</code> is generic and <code>error.digest</code> points to the stack trace, which only goes to the server log.</li><li>Unexpected error in an action: the response is a <code>500</code> with <code>{ &quot;code&quot;: &quot;internal&quot; }</code>. Only an <code>ActionError</code> you throw carries its message to the client.</li><li>Runtime failure before the HTML goes out: <code>500</code> with the text <code>Internal Server Error</code>.</li></ul>
+<h2 id="what-stays-with-the-app"><a class="ancora" href="#what-stays-with-the-app" aria-label="Link para esta seção">#</a>What stays with the app</h2>
+<p>The framework doesn't do these for you:</p>
+<ul><li><strong>Per-record authorization.</strong> The policy says who can call the action. If task 42 belongs to user <code>ana</code>, check that in the action (<code>where autor = ${session.user}</code>).</li><li><strong>Business rules on the input.</strong> The schema validates shape. Limits that depend on the database (balance, stock) are your code.</li><li><strong>User-supplied HTML.</strong> React escapes text. <code>dangerouslySetInnerHTML</code> with user content is XSS.</li><li><strong>Third-party scripts in the CSP.</strong> The default policy only accepts scripts from your own site or with the nonce. Analytics and widgets have to go into <code>--csp-policy</code>.</li></ul>
+<h2 id="production-checklist"><a class="ancora" href="#production-checklist" aria-label="Link para esta seção">#</a>Production checklist</h2>
+<ol class="passos"><li><h3 id="set-a-strong-oxactsecret"><a class="ancora" href="#set-a-strong-oxactsecret" aria-label="Link para esta seção">#</a>Set a strong <code>OXACT_SECRET</code></h3><p>Generate it with <code>openssl rand -base64 48</code>, keep it out of the repository and use the same value on every replica. Without it, the server generates a random key on every start and warns in the log: <code>OXACT_SECRET não definido: sessões não sobrevivem a um restart</code> (&quot;not set: sessions don't survive a restart&quot;).</p></li><li><h3 id="serve-over-https-only"><a class="ancora" href="#serve-over-https-only" aria-label="Link para esta seção">#</a>Serve over HTTPS only</h3><p>Put a TLS proxy in front and don't use <code>--insecure-cookies</code>. Turn on HSTS with <code>--hsts 31536000</code> (or in the proxy). See <a href="deploy">Deploy</a>.</p></li><li><h3 id="tell-the-server-which-proxies-to-trust"><a class="ancora" href="#tell-the-server-which-proxies-to-trust" aria-label="Link para esta seção">#</a>Tell the server which proxies to trust</h3><p>Behind a proxy, set <code>OXACT_TRUSTED_PROXIES</code> to its IP or range. Without it, rate limiting counts all users as one.</p></li><li><h3 id="pick-the-most-restrictive-policy-that-works"><a class="ancora" href="#pick-the-most-restrictive-policy-that-works" aria-label="Link para esta seção">#</a>Pick the most restrictive policy that works</h3><p><code>&quot;public&quot;</code> only for what an anonymous visitor may do. Use <code>&quot;authenticated&quot;</code> or <code>{ roles: [...] }</code> everywhere else, and check the record's owner inside the action.</p></li><li><h3 id="tune-ratelimit-on-sensitive-actions"><a class="ancora" href="#tune-ratelimit-on-sensitive-actions" aria-label="Link para esta seção">#</a>Tune <code>rateLimit</code> on sensitive actions</h3><p>Sign-in, sign-up, sending e-mail and any expensive action call for a lower limit than the default (60 per minute):</p>
+<div class="codigo"><div class="codigo-topo"><span class="lang">ts</span><button type="button" class="copiar" aria-label="Copy code">Copy</button></div><pre><code class="lang-ts">rateLimit: { max: <span class="tk-n">5</span>, perSeconds: <span class="tk-n">60</span> }</code></pre></div></li><li><h3 id="validate-input-with-strict-schemas"><a class="ancora" href="#validate-input-with-strict-schemas" aria-label="Link para esta seção">#</a>Validate input with strict schemas</h3><p>Limit sizes (<code>.max()</code>), formats (<code>.email()</code>, <code>.uuid()</code>) and ranges. Rust rejects anything that doesn't match the schema before your code runs.</p></li><li><h3 id="don-t-store-secrets-in-the-session"><a class="ancora" href="#don-t-store-secrets-in-the-session" aria-label="Link para esta seção">#</a>Don't store secrets in the session</h3><p><code>session.data</code> is readable by the user. Store only identifiers and roles (<code>roles</code>), and fetch the rest from the database.</p></li><li><h3 id="allow-the-minimum-in-oxactallownet"><a class="ancora" href="#allow-the-minimum-in-oxactallownet" aria-label="Link para esta seção">#</a>Allow the minimum in <code>OXACT_ALLOW_NET</code></h3><p>List each host the server needs to reach. Avoid <code>*</code>.</p></li><li><h3 id="use-parameters-in-sql"><a class="ancora" href="#use-parameters-in-sql" aria-label="Link para esta seção">#</a>Use parameters in SQL</h3><p><code>db.sql</code> turns each <code>${value}</code> into a parameter. Never build SQL by concatenating user text into <code>db.query</code> or <code>db.execute</code>.</p></li></ol>
+    </article>
+    <nav class="anterior-proxima" aria-label="Page navigation"><a class="ant" href="sessao"><span>Previous</span><b>Session and sign-in</b></a><a class="prox" href="route-handlers"><span>Next</span><b>HTTP APIs</b></a></nav>
+    <footer class="pe">
+      <span>Oxact · MIT</span>
+      <span>Source of this page: <code>site/src/docs/en/seguranca.md</code></span>
+    </footer>
+  </main>
+
+  <aside class="sumario" aria-label="On this page">
+    <div class="sumario-dentro">
+      <p>On this page</p>
+      <ul><li class="n2"><a href="#what-the-framework-guarantees">What the framework guarantees</a></li><li class="n3"><a href="#checks-before-the-action">Checks before the action</a></li><li class="n3"><a href="#signed-session">Signed session</a></li><li class="n3"><a href="#passwords">Passwords</a></li><li class="n3"><a href="#server-network-access-by-allowlist">Server network access by allowlist</a></li><li class="n3"><a href="#javascript-isolation">JavaScript isolation</a></li><li class="n3"><a href="#route-policies-in-rust">Route policies in Rust</a></li><li class="n3"><a href="#route-handlers">Route handlers</a></li><li class="n3"><a href="#headers-by-allowlist">Headers by allowlist</a></li><li class="n3"><a href="#cookies-built-by-rust">Cookies built by Rust</a></li><li class="n3"><a href="#security-headers">Security headers</a></li><li class="n3"><a href="#content-security-policy-with-a-nonce">Content-Security-Policy with a nonce</a></li><li class="n3"><a href="#client-ip-behind-a-proxy">Client IP behind a proxy</a></li><li class="n3"><a href="#rate-limiting-on-every-route">Rate limiting on every route</a></li><li class="n3"><a href="#errors-without-details">Errors without details</a></li><li class="n2"><a href="#what-stays-with-the-app">What stays with the app</a></li><li class="n2"><a href="#production-checklist">Production checklist</a></li><li class="n3"><a href="#set-a-strong-oxactsecret">Set a strong OXACT_SECRET</a></li><li class="n3"><a href="#serve-over-https-only">Serve over HTTPS only</a></li><li class="n3"><a href="#tell-the-server-which-proxies-to-trust">Tell the server which proxies to trust</a></li><li class="n3"><a href="#pick-the-most-restrictive-policy-that-works">Pick the most restrictive policy that works</a></li><li class="n3"><a href="#tune-ratelimit-on-sensitive-actions">Tune rateLimit on sensitive actions</a></li><li class="n3"><a href="#validate-input-with-strict-schemas">Validate input with strict schemas</a></li><li class="n3"><a href="#don-t-store-secrets-in-the-session">Don't store secrets in the session</a></li><li class="n3"><a href="#allow-the-minimum-in-oxactallownet">Allow the minimum in OXACT_ALLOW_NET</a></li><li class="n3"><a href="#use-parameters-in-sql">Use parameters in SQL</a></li></ul>
+      <a href="#" class="topo-link">Back to top ↑</a>
+    </div>
+  </aside>
+</div>
+
+<dialog class="busca" id="busca" aria-label="Search the docs">
+  <div class="busca-campo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search the docs" placeholder="Search: routes, ISR, deploy, 422…" autocomplete="off" spellcheck="false" aria-controls="busca-resultados">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="busca-resultados" id="busca-resultados" role="listbox"></ul>
+  <p class="busca-rodape"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></p>
+</dialog>
+
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>
