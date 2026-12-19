@@ -11,6 +11,7 @@
 //   ... --link <clone>
 //     liga as pastas do clone (só pnpm; edições no framework valem na hora)
 import { cpSync, existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,6 +79,33 @@ for (const field of ["dependencies", "devDependencies"]) {
     if (tarballs) pkg[field][dep] = tarballs[dep];
     else if (link) pkg[field][dep] = `link:${resolve(link, "packages", dep.slice("@oxact/".length))}`;
     else pkg[field][dep] = version.includes("-") ? version : `^${version}`;
+  }
+}
+if (link && !tarballs) {
+  // O TypeScript também verifica os fontes do workspace ligados ao app.
+  const tsconfigPath = join(target, "tsconfig.json");
+  const tsconfig = JSON.parse(readFileSync(tsconfigPath, "utf8"));
+  tsconfig.compilerOptions.allowImportingTsExtensions = true;
+  writeFileSync(tsconfigPath, `${JSON.stringify(tsconfig, null, 2)}\n`);
+
+  // Mesma instância de tipos do Vite: no pnpm, os peers instalados
+  // também entram na identidade do pacote.
+  const fromClone = createRequire(resolve(link, "package.json"));
+  const readManifest = (require, name) => {
+    try {
+      return require(`${name}/package.json`);
+    } catch (error) {
+      if (error.code !== "MODULE_NOT_FOUND" && error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") throw error;
+    }
+  };
+  const vite = readManifest(fromClone, "vite");
+  if (vite) {
+    pkg.devDependencies.vite = vite.version;
+    const fromVite = createRequire(fromClone.resolve("vite/package.json"));
+    for (const peer of Object.keys(vite.peerDependencies ?? {})) {
+      const installed = readManifest(fromVite, peer);
+      if (installed) pkg.devDependencies[peer] = installed.version;
+    }
   }
 }
 if (tarballs) {
