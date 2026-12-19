@@ -25,8 +25,8 @@ function binary() {
   if (existsSync(clone)) return clone;
   const key = `${process.platform}-${process.arch}`;
   const pkg = PLATFORMS[key];
-  if (!pkg) {
-    console.error(`oxact: plataforma ${key} ainda não tem binário pré-compilado.`);
+  if (!pkg || !require("../package.json").optionalDependencies?.[pkg]) {
+    console.error(`oxact: plataforma ${key} não tem binário pré-compilado nesta versão. Use uma compilação a partir do código-fonte.`);
     process.exit(1);
   }
   try {

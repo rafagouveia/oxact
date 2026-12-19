@@ -1,6 +1,6 @@
 {
   "name": "@oxact/migrate",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.1",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -31,6 +31,7 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       }
-    }
+    },
+    "tag": "beta"
   }
 }

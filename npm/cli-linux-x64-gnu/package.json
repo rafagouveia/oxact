@@ -1,6 +1,6 @@
 {
   "name": "@oxact/cli-linux-x64-gnu",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.1",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -19,5 +19,8 @@
   "files": [
     "bin"
   ],
-  "preferUnplugged": true
+  "preferUnplugged": true,
+  "publishConfig": {
+    "tag": "beta"
+  }
 }

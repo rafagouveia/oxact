@@ -1,12 +1,11 @@
 {
   "name": "@oxact/client",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.1",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rafagouveia/oxact.git"
   },
-  "private": true,
   "type": "module",
   "exports": {
     ".": {
@@ -81,7 +80,8 @@
         "types": "./dist/rsc-client.d.ts",
         "default": "./dist/rsc-client.js"
       }
-    }
+    },
+    "tag": "beta"
   },
   "files": [
     "dist"

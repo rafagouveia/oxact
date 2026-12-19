@@ -508,18 +508,9 @@ importers:
         specifier: workspace:*
         version: link:../migrate
     optionalDependencies:
-      '@oxact/cli-darwin-arm64':
-        specifier: workspace:*
-        version: link:../../npm/cli-darwin-arm64
-      '@oxact/cli-linux-arm64-gnu':
-        specifier: workspace:*
-        version: link:../../npm/cli-linux-arm64-gnu
       '@oxact/cli-linux-x64-gnu':
         specifier: workspace:*
         version: link:../../npm/cli-linux-x64-gnu
-      '@oxact/cli-win32-x64':
-        specifier: workspace:*
-        version: link:../../npm/cli-win32-x64
 
   packages/client:
     dependencies:

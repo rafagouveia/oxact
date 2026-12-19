@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cria um app oxact com o gerenciador de pacotes que você preferir:
-//   npm create oxact@latest meu-app
+//   npm create oxact@beta meu-app
 //   pnpm create oxact meu-app
 //   yarn create oxact meu-app
 //   bun create oxact meu-app
@@ -77,7 +77,7 @@ for (const field of ["dependencies", "devDependencies"]) {
     if (!dep.startsWith("@oxact/")) continue;
     if (tarballs) pkg[field][dep] = tarballs[dep];
     else if (link) pkg[field][dep] = `link:${resolve(link, "packages", dep.slice("@oxact/".length))}`;
-    else pkg[field][dep] = `^${version}`;
+    else pkg[field][dep] = version.includes("-") ? version : `^${version}`;
   }
 }
 if (tarballs) {

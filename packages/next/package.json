@@ -1,13 +1,12 @@
 {
   "name": "@oxact/next",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.1",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rafagouveia/oxact.git"
   },
   "description": "Camada de compatibilidade next/* do oxact: next/link, next/navigation, next/image, next/font... sobre as APIs nativas.",
-  "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -116,6 +115,7 @@
         "types": "./dist/page.d.ts",
         "default": "./dist/page.js"
       }
-    }
+    },
+    "tag": "beta"
   }
 }
